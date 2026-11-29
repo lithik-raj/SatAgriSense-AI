@@ -166,33 +166,33 @@ class HuggingFaceLLMService:
         if is_salinity_query:
             if lang.startswith("ta"):
                 reply = (
-                    f"🌊 **நீர் உவர்ப்புத்தன்மை (Salinity) மற்றும் pH அளவு அறிக்கை — {loc_name}**:\n\n"
+                    f"**நீர் உவர்ப்புத்தன்மை (Salinity) மற்றும் pH அளவு அறிக்கை — {loc_name}**:\n\n"
                     f"• **நீர் நிலை வகை**: **{water_type_name}**\n"
                     f"• **உவர்ப்புத்தன்மை (Salinity)**: **{water_salinity_psu} PSU** (Practical Salinity Units)\n"
                     f"• **மொத்த கரைந்த திடப்பொருட்கள் (TDS)**: **{water_tds_ppm:,} ppm (mg/L)**\n"
                     f"• **நீரின் pH அளவு**: **{water_ph}** ({'காரத்தன்மை (Alkaline)' if water_ph > 7.5 else 'நடுநிலை தூய நீர் (Neutral)'})\n"
                     f"• **பயன்பாட்டு தரம்**: {water_potability}\n\n"
-                    f"🔬 **சென்டினல்-3 SLSTR நேரலை ஒப்பீடு:**\n"
+                    f"**சென்டினல்-3 SLSTR நேரலை ஒப்பீடு:**\n"
                     f"1. **கடல் நீர்**: ~35 PSU (35,000 ppm) — அதிக உவர்ப்பு, விவசாயத்திற்கோ குடிநீருக்கோ உதவாது.\n"
                     f"2. **ஆறுகள் / ஏரிகள்**: 0.2–0.4 PSU (150–350 ppm) — சுவையான நன்னீர், பாசனத்திற்கு மிகச் சிறந்தது.\n"
                     f"3. **நிலத்தடி நீர்**: 0.5–0.8 PSU (450–750 ppm) — ஆழ்குழாய் பாசனத்திற்கு உகந்தது."
                 )
             elif lang.startswith("hi"):
                 reply = (
-                    f"🌊 **जल लवणता (Salinity) और pH स्तर लाइव रिपोर्ट — {loc_name}**:\n\n"
+                    f"**जल लवणता (Salinity) और pH स्तर लाइव रिपोर्ट — {loc_name}**:\n\n"
                     f"• **जल निकाय का प्रकार**: **{water_type_name}**\n"
                     f"• **जल लवणता (Salinity)**: **{water_salinity_psu} PSU**\n"
                     f"• **टीडीएस (TDS)**: **{water_tds_ppm:,} ppm (mg/L)**\n"
                     f"• **जल का pH स्तर**: **{water_ph}** ({'हल्का क्षारीय (Alkaline)' if water_ph > 7.5 else 'संतुलित मीठा पानी'})\n"
                     f"• **पेयता व उपयोग**: {water_potability}\n\n"
-                    f"🔬 **वैज्ञानिक मानक:**\n"
+                    f"**वैज्ञानिक मानक:**\n"
                     f"1. **समुद्र / महासागर**: ~35 PSU (35,000 ppm TDS) — अत्यधिक खारा, फसलों के लिए अनुपयुक्त।\n"
                     f"2. **नदी / झील**: 0.2–0.4 PSU (200–400 ppm TDS) — मीठा प्राकृतिक जल, सिंचाई के लिए सर्वोत्तम।\n"
                     f"3. **भूजल (Borewell)**: 0.5–0.8 PSU — ड्रिप सिंचाई के लिए सुरक्षित।"
                 )
             elif lang.startswith("ml"):
                 reply = (
-                    f"🌊 **ജല ലവണാംശവും (Salinity) pH ലെവലും — {loc_name}**:\n\n"
+                    f"**ജല ലവണാംശവും (Salinity) pH ലെവലും — {loc_name}**:\n\n"
                     f"• **ജലാശയ തരം**: **{water_type_name}**\n"
                     f"• **ലവണാംശം (Salinity)**: **{water_salinity_psu} PSU**\n"
                     f"• **TDS നിരക്ക്**: **{water_tds_ppm:,} ppm**\n"
@@ -202,7 +202,7 @@ class HuggingFaceLLMService:
                 )
             elif lang.startswith("te"):
                 reply = (
-                    f"🌊 **నీటి లవణీయత (Salinity) మరియు pH స్థాయి ప్రత్యక్ష నివేదిక — {loc_name}**:\n\n"
+                    f"**నీటి లవణీయత (Salinity) మరియు pH స్థాయి ప్రత్యక్ష నివేదిక — {loc_name}**:\n\n"
                     f"• **జలాశయం రకం**: **{water_type_name}**\n"
                     f"• **లవణీయత (Salinity)**: **{water_salinity_psu} PSU**\n"
                     f"• **TDS మొత్తం**: **{water_tds_ppm:,} ppm**\n"
@@ -212,7 +212,7 @@ class HuggingFaceLLMService:
                 )
             elif lang.startswith("kn"):
                 reply = (
-                    f"🌊 **ನೀರಿನ ಲವಣಾಂಶ (Salinity) ಮತ್ತು pH ಮಟ್ಟದ ಲೈವ್ ವರದಿ — {loc_name}**:\n\n"
+                    f"**ನೀರಿನ ಲವಣಾಂಶ (Salinity) ಮತ್ತು pH ಮಟ್ಟದ ಲೈವ್ ವರದಿ — {loc_name}**:\n\n"
                     f"• **ಜಲಮೂಲದ ಪ್ರಕಾರ**: **{water_type_name}**\n"
                     f"• **ಲವಣಾಂಶ (Salinity)**: **{water_salinity_psu} PSU**\n"
                     f"• **TDS ಪ್ರಮಾಣ**: **{water_tds_ppm:,} ppm**\n"
@@ -222,7 +222,7 @@ class HuggingFaceLLMService:
                 )
             elif lang.startswith("bn"):
                 reply = (
-                    f"🌊 **পানির লবণাক্ততা (Salinity) এবং pH স্তরের লাইভ রিপোর্ট — {loc_name}**:\n\n"
+                    f"**পানির লবণাক্ততা (Salinity) এবং pH স্তরের লাইভ রিপোর্ট — {loc_name}**:\n\n"
                     f"• **জলাশয়ের ধরন**: **{water_type_name}**\n"
                     f"• **লবণাক্ততা (Salinity)**: **{water_salinity_psu} PSU**\n"
                     f"• **TDS মাত্রা**: **{water_tds_ppm:,} ppm**\n"
@@ -232,7 +232,7 @@ class HuggingFaceLLMService:
                 )
             elif lang.startswith("mr"):
                 reply = (
-                    f"🌊 **पाण्याची क्षारता (Salinity) आणि pH पातळी थेट अहवाल — {loc_name}**:\n\n"
+                    f"**पाण्याची क्षारता (Salinity) आणि pH पातळी थेट अहवाल — {loc_name}**:\n\n"
                     f"• **जलसाठ्याचा प्रकार**: **{water_type_name}**\n"
                     f"• **क्षारता (Salinity)**: **{water_salinity_psu} PSU**\n"
                     f"• **टीडीएस (TDS)**: **{water_tds_ppm:,} ppm**\n"
@@ -242,7 +242,7 @@ class HuggingFaceLLMService:
                 )
             elif lang.startswith("gu"):
                 reply = (
-                    f"🌊 **પાણીની ક્ષારતા (Salinity) અને pH સ્તરનો લાઈવ રિપોર્ટ — {loc_name}**:\n\n"
+                    f"**પાણીની ક્ષારતા (Salinity) અને pH સ્તરનો લાઈવ રિપોર્ટ — {loc_name}**:\n\n"
                     f"• **જળાશયનો પ્રકાર**: **{water_type_name}**\n"
                     f"• **ક્ષારતા (Salinity)**: **{water_salinity_psu} PSU**\n"
                     f"• **TDS સ્તર**: **{water_tds_ppm:,} ppm**\n"
@@ -252,7 +252,7 @@ class HuggingFaceLLMService:
                 )
             elif lang.startswith("pa"):
                 reply = (
-                    f"🌊 **ਪਾਣੀ ਦਾ ਖਾਰਾਪਣ (Salinity) ਅਤੇ pH ਪੱਧਰ ਲਾਈਵ ਰਿਪੋਰਟ — {loc_name}**:\n\n"
+                    f"**ਪਾਣੀ ਦਾ ਖਾਰਾਪਣ (Salinity) ਅਤੇ pH ਪੱਧਰ ਲਾਈਵ ਰਿਪੋਰਟ — {loc_name}**:\n\n"
                     f"• **ਪਾਣੀ ਦੀ ਕਿਸਮ**: **{water_type_name}**\n"
                     f"• **ਖਾਰਾਪਣ (Salinity)**: **{water_salinity_psu} PSU**\n"
                     f"• **TDS ਮਾਤਰਾ**: **{water_tds_ppm:,} ppm**\n"
@@ -262,7 +262,7 @@ class HuggingFaceLLMService:
                 )
             elif lang.startswith("ur"):
                 reply = (
-                    f"🌊 **پانی کی نمکیات (Salinity) اور pH کی لائیو رپورٹ — {loc_name}**:\n\n"
+                    f"**پانی کی نمکیات (Salinity) اور pH کی لائیو رپورٹ — {loc_name}**:\n\n"
                     f"• **پانی کی قسم**: **{water_type_name}**\n"
                     f"• **نمکیات (Salinity)**: **{water_salinity_psu} PSU**\n"
                     f"• **TDS لیول**: **{water_tds_ppm:,} ppm**\n"
@@ -272,7 +272,7 @@ class HuggingFaceLLMService:
                 )
             elif lang.startswith("es"):
                 reply = (
-                    f"🌊 **Informe de Salinidad y pH del Agua en Vivo — {loc_name}**:\n\n"
+                    f"**Informe de Salinidad y pH del Agua en Vivo — {loc_name}**:\n\n"
                     f"• **Tipo de Masa de Agua**: **{water_type_name}**\n"
                     f"• **Salinidad**: **{water_salinity_psu} PSU** (Unidades Prácticas de Salinidad)\n"
                     f"• **TDS (Sólidos Disueltos)**: **{water_tds_ppm:,} ppm**\n"
@@ -282,17 +282,17 @@ class HuggingFaceLLMService:
                 )
             else:
                 reply = (
-                    f"🌊 **Live Water Salinity & pH Environmental Analysis — {loc_name}**:\n\n"
+                    f"**Live Water Salinity & pH Environmental Analysis — {loc_name}**:\n\n"
                     f"• **Water Body Classification**: **{water_type_name}**\n"
                     f"• **Salinity Level**: **{water_salinity_psu} PSU** (Practical Salinity Units)\n"
                     f"• **Total Dissolved Solids (TDS)**: **{water_tds_ppm:,} ppm (mg/L)**\n"
                     f"• **Water pH Index**: **{water_ph}** ({'Slightly Alkaline' if water_ph > 7.5 else 'Neutral Freshwater'})\n"
                     f"• **Potability & Irrigation Grade**: {water_potability}\n\n"
-                    f"🔬 **Real Scientific Water Breakdown:**\n"
-                    f"1. 🌊 **Oceans & Seas (Marine)**: Average salinity of **35.0 PSU (~35,000 ppm TDS)** and pH 8.1–8.2. Hyper-saline — fatal osmotic shock to plant roots. Unusable without RO desalination.\n"
-                    f"2. 🏞️ **Rivers & Freshwater Canals**: Salinity **<0.5 PSU (150–380 ppm TDS)**, pH 7.2–7.5. Sweet freshwater, excellent for irrigation and drinking.\n"
-                    f"3. 🌊 **Lakes & Reservoirs**: Salinity **0.15–0.35 PSU (100–300 ppm TDS)**, pH 7.3–7.7. Optimal aquatic ecosystem.\n"
-                    f"4. 🚰 **Subsurface Aquifer (Borewell)**: Salinity **0.5–0.8 PSU (450–750 ppm TDS)**, pH 6.8–7.4 with natural mineral hardness."
+                    f"**Real Scientific Water Breakdown:**\n"
+                    f"1. **Oceans & Seas (Marine)**: Average salinity of **35.0 PSU (~35,000 ppm TDS)** and pH 8.1–8.2. Hyper-saline — fatal osmotic shock to plant roots. Unusable without RO desalination.\n"
+                    f"2. **Rivers & Freshwater Canals**: Salinity **<0.5 PSU (150–380 ppm TDS)**, pH 7.2–7.5. Sweet freshwater, excellent for irrigation and drinking.\n"
+                    f"3. **Lakes & Reservoirs**: Salinity **0.15–0.35 PSU (100–300 ppm TDS)**, pH 7.3–7.7. Optimal aquatic ecosystem.\n"
+                    f"4. **Subsurface Aquifer (Borewell)**: Salinity **0.5–0.8 PSU (450–750 ppm TDS)**, pH 6.8–7.4 with natural mineral hardness."
                 )
             return {
                 "source": "Sentinel-3 SLSTR Marine & Hydrological Pipeline",
@@ -314,7 +314,7 @@ class HuggingFaceLLMService:
                 return {
                     "source": "Sentinel-AI Geo-Structural Assessment Engine",
                     "model": "Marine Exclusion Filter",
-                    "response": f"🌊 **Building Construction Impossible — {loc_name}**:\n\n❌ **Strict Verdict**: **CANNOT CONSTRUCT BUILDINGS IN OPEN WATER**\n• **Reason**: Target coordinates are located in an ocean or open marine water body. Terrestrial buildings cannot be constructed.\n• **Marine Alternatives**: Floating jetties, offshore wind foundations, or cage mariculture only."
+                    "response": f"**Building Construction Impossible — {loc_name}**:\n\n**Strict Verdict**: **CANNOT CONSTRUCT BUILDINGS IN OPEN WATER**\n• **Reason**: Target coordinates are located in an ocean or open marine water body. Terrestrial buildings cannot be constructed.\n• **Marine Alternatives**: Floating jetties, offshore wind foundations, or cage mariculture only."
                 }
 
             # Flood Risk
@@ -331,15 +331,15 @@ class HuggingFaceLLMService:
             # Soil Stability & Collapse ("Will Building Fall?")
             if soil_moisture > 55.0:
                 soil_stability_level = "CRITICAL LIQUEFACTION RISK (BUILDING COLLAPSE RISK)"
-                will_fall_verdict = "⚠️ YES, HIGH RISK OF BUILDING COLLAPSE OR TILTING without deep piling! Subsoil saturation causes loss of shear strength under building load."
+                will_fall_verdict = "YES, HIGH RISK OF BUILDING COLLAPSE OR TILTING without deep piling! Subsoil saturation causes loss of shear strength under building load."
                 found_rec = "Drilled Reinforced Concrete Friction Piles (>8m) anchored directly into bedrock with cross-braced plinth beams."
             elif any(kw in lt for kw in ["black cotton", "vertisol", "cotton"]):
                 soil_stability_level = "EXPANSIVE SOIL HEAVE RISK"
-                will_fall_verdict = "⚠️ SEVERE STRUCTURAL WALL CRACKING RISK: Expansive black cotton soil swells when wet and shrinks when dry, exerting 250 kPa upward heave."
+                will_fall_verdict = "SEVERE STRUCTURAL WALL CRACKING RISK: Expansive black cotton soil swells when wet and shrinks when dry, exerting 250 kPa upward heave."
                 found_rec = "Under-reamed bulb pile foundations socketed 4m deep with void-former grade beams."
             else:
                 soil_stability_level = "EXCELLENT STRUCTURAL BEARING CAPACITY"
-                will_fall_verdict = "✅ LOW COLLAPSE RISK: Subsoil provides firm compaction (CBR > 12%) and safe bearing capacity (>220 kPa). The building will stand firmly."
+                will_fall_verdict = "LOW COLLAPSE RISK: Subsoil provides firm compaction (CBR > 12%) and safe bearing capacity (>220 kPa). The building will stand firmly."
                 found_rec = "Standard reinforced concrete raft slab or spread footing (1.5–2.5m depth)."
 
             # Factory Proximity & Air Pollution
@@ -361,144 +361,144 @@ class HuggingFaceLLMService:
             # Multilingual Output
             if lang.startswith("ta"):
                 reply = (
-                    f"🏗️ **கட்டிடக் கட்டுமானம் மற்றும் சுற்றுச்சூழல் பாதிப்பு ஆய்வு — {loc_name}**:\n\n"
-                    f"🌊 **1. வெள்ள அபாய ஆய்வு (Flood Risk):**\n"
+                    f"**கட்டிடக் கட்டுமானம் மற்றும் சுற்றுச்சூழல் பாதிப்பு ஆய்வு — {loc_name}**:\n\n"
+                    f"**1. வெள்ள அபாய ஆய்வு (Flood Risk):**\n"
                     f"• **அபாய நிலை**: **{flood_level}**\n"
                     f"• **விளக்கம்**: {flood_desc}\n\n"
-                    f"🏢 **2. மண் ஸ்திரத்தன்மை & கட்டிடம் இடிந்து விழும் அபாயம் (Soil Stability & Fall Risk):**\n"
+                    f"**2. மண் ஸ்திரத்தன்மை & கட்டிடம் இடிந்து விழும் அபாயம் (Soil Stability & Fall Risk):**\n"
                     f"• **மண் நிலை**: **{soil_stability_level}**\n"
                     f"• **கட்டிடம் விழுமா?**: {will_fall_verdict}\n"
                     f"• **பரிந்துரைக்கப்பட்ட அடித்தளம்**: **{found_rec}**\n\n"
-                    f"🏭 **3. தொழிற்சாலை காற்று மாசுபாடு (Factory Air Pollution):**\n"
+                    f"**3. தொழிற்சாலை காற்று மாசுபாடு (Factory Air Pollution):**\n"
                     f"• **தொழிற்சாலை தூரம்**: **{round(factory_dist, 1)} கி.மீ** ({factory_air_level})\n"
                     f"• **பாதிப்பு**: {factory_air_desc}\n\n"
-                    f"🚰 **4. தொழிற்சாலை கழிவுநீர் & நிலத்தடி நீர் தரம் (Wastewater Contamination):**\n"
+                    f"**4. தொழிற்சாலை கழிவுநீர் & நிலத்தடி நீர் தரம் (Wastewater Contamination):**\n"
                     f"• **நீர் பாதிப்பு நிலை**: **{wastewater_level}**\n"
                     f"• **விளக்கம்**: {wastewater_desc}\n\n"
-                    f"💡 **முக்கிய முன்னெச்சரிக்கைகள்:**\n"
+                    f"**முக்கிய முன்னெச்சரிக்கைகள்:**\n"
                     f"1. தளத்தில் ஆழமான கான்கிரீட் பைல் அடித்தளம் (Pile Foundation) அமைக்க வேண்டும்.\n"
                     f"2. தொழிற்சாலை கழிவுநீரால் கான்கிரீட் பாதிக்கப்படாமல் இருக்க SRPC சிமெண்ட் மற்றும் இரட்டை அடுக்கு தார்ப்பாய் பூச்சு அவசியம்.\n"
                     f"3. ஆழ்குழாய் நீரை பரிசோதித்து குடிநீர் பயன்பாட்டிற்கு RO வடிகட்டி பொருத்த வேண்டும்."
                 )
             elif lang.startswith("hi"):
                 reply = (
-                    f"🏗️ **भवन निर्माण एवं पर्यावरणीय जोखिम विश्लेषण — {loc_name}**:\n\n"
-                    f"🌊 **1. बाढ़ का जोखिम (Flood Hazard):**\n"
+                    f"**भवन निर्माण एवं पर्यावरणीय जोखिम विश्लेषण — {loc_name}**:\n\n"
+                    f"**1. बाढ़ का जोखिम (Flood Hazard):**\n"
                     f"• **जोखिम स्तर**: **{flood_level}**\n"
                     f"• **विवरण**: {flood_desc}\n\n"
-                    f"🏢 **2. मिट्टी की स्थिरता व इमारत गिरने का खतरा (Soil Stability & Fall Risk):**\n"
+                    f"**2. मिट्टी की स्थिरता व इमारत गिरने का खतरा (Soil Stability & Fall Risk):**\n"
                     f"• **स्थिति**: **{soil_stability_level}**\n"
                     f"• **क्या इमारत गिर सकती है?**: {will_fall_verdict}\n"
                     f"• **सुझाया गया फाउंडेशन**: **{found_rec}**\n\n"
-                    f"🏭 **3. कारखाने का वायु प्रदूषण (Factory Air Pollution):**\n"
+                    f"**3. कारखाने का वायु प्रदूषण (Factory Air Pollution):**\n"
                     f"• **कारखाने की दूरी**: **{round(factory_dist, 1)} किमी** ({factory_air_level})\n"
                     f"• **प्रभाव**: {factory_air_desc}\n\n"
-                    f"🚰 **4. कारखाने का अपशिष्ट जल व भूजल संदूषण (Wastewater Contamination):**\n"
+                    f"**4. कारखाने का अपशिष्ट जल व भूजल संदूषण (Wastewater Contamination):**\n"
                     f"• **खतरा**: **{wastewater_level}**\n"
                     f"• **विवरण**: {wastewater_desc}\n\n"
-                    f"💡 **इंजीनियरिंग सिफारिशें:**\n"
+                    f"**इंजीनियरिंग सिफारिशें:**\n"
                     f"1. गहरी पाइल फाउंडेशन का उपयोग करें ताकि मिट्टी धंसने से बचा जा सके।\n"
                     f"2. सल्फेट प्रतिरोधी सीमेंट (SRPC) और वॉटरप्रूफिंग अनिवार्य रूप से करें।"
                 )
             elif lang.startswith("te"):
                 reply = (
-                    f"🏗️ **భవన నిర్మాణం మరియు పర్యావరణ ముప్పు విశ్లేషణ — {loc_name}**:\n\n"
-                    f"🌊 **1. వరద ముప్పు (Flood Hazard)**: {flood_level} — {flood_desc}\n"
-                    f"🏢 **2. నేల స్థిరత్వం మరియు భవనం కూలే ప్రమాదం**: {soil_stability_level} — {will_fall_verdict}\n"
+                    f"**భవన నిర్మాణం మరియు పర్యావరణ ముప్పు విశ్లేషణ — {loc_name}**:\n\n"
+                    f"**1. వరద ముప్పు (Flood Hazard)**: {flood_level} — {flood_desc}\n"
+                    f"**2. నేల స్థిరత్వం మరియు భవనం కూలే ప్రమాదం**: {soil_stability_level} — {will_fall_verdict}\n"
                     f"• **సిఫార్సు చేయబడిన పునాది**: **{found_rec}**\n"
-                    f"🏭 **3. పరిశ్రమల కాలుష్యం**: {round(factory_dist, 1)} కి.మీ దూరం — {factory_air_desc}\n"
-                    f"🚰 **4. వ్యర్థ నీరు మరియు భూగర్భ జలాల కాలుష్యం**: {wastewater_level} — {wastewater_desc}"
+                    f"**3. పరిశ్రమల కాలుష్యం**: {round(factory_dist, 1)} కి.మీ దూరం — {factory_air_desc}\n"
+                    f"**4. వ్యర్థ నీరు మరియు భూగర్భ జలాల కాలుష్యం**: {wastewater_level} — {wastewater_desc}"
                 )
             elif lang.startswith("kn"):
                 reply = (
-                    f"🏗️ **ಕಟ್ಟಡ ನಿರ್ಮಾಣ ಮತ್ತು ಪರಿಸರ ಅಪಾಯ ವಿಶ್ಲೇಷಣೆ — {loc_name}**:\n\n"
-                    f"🌊 **1. ಪ್ರವಾಹದ ಅಪಾಯ (Flood Hazard)**: {flood_level} — {flood_desc}\n"
-                    f"🏢 **2. ಮಣ್ಣಿನ ಸ್ಥಿರತೆ ಮತ್ತು ಕಟ್ಟಡ ಕುಸಿಯುವ ಅಪಾಯ**: {soil_stability_level} — {will_fall_verdict}\n"
+                    f"**ಕಟ್ಟಡ ನಿರ್ಮಾಣ ಮತ್ತು ಪರಿಸರ ಅಪಾಯ ವಿಶ್ಲೇಷಣೆ — {loc_name}**:\n\n"
+                    f"**1. ಪ್ರವಾಹದ ಅಪಾಯ (Flood Hazard)**: {flood_level} — {flood_desc}\n"
+                    f"**2. ಮಣ್ಣಿನ ಸ್ಥಿರತೆ ಮತ್ತು ಕಟ್ಟಡ ಕುಸಿಯುವ ಅಪಾಯ**: {soil_stability_level} — {will_fall_verdict}\n"
                     f"• **ಶಿಫಾರಸು ಮಾಡಿದ ಅಡಿಪಾಯ**: **{found_rec}**\n"
-                    f"🏭 **3. ಕಾರ್ಖಾನೆ ವಾಯು ಮಾಲಿನ್ಯ**: {round(factory_dist, 1)} ಕಿ.ಮೀ ದೂರ — {factory_air_desc}\n"
-                    f"🚰 **4. ತ್ಯಾಜ್ಯ ನೀರು ಮತ್ತು ಅಂತರ್ಜಲ ಮಾಲಿನ್ಯ**: {wastewater_level} — {wastewater_desc}"
+                    f"**3. ಕಾರ್ಖಾನೆ ವಾಯು ಮಾಲಿನ್ಯ**: {round(factory_dist, 1)} ಕಿ.ಮೀ ದೂರ — {factory_air_desc}\n"
+                    f"**4. ತ್ಯಾಜ್ಯ ನೀರು ಮತ್ತು ಅಂತರ್ಜಲ ಮಾಲಿನ್ಯ**: {wastewater_level} — {wastewater_desc}"
                 )
             elif lang.startswith("bn"):
                 reply = (
-                    f"🏗️ **ভবন নির্মাণ এবং পরিবেশগত ঝুঁকি বিশ্লেষণ — {loc_name}**:\n\n"
-                    f"🌊 **১. বন্যার ঝুঁকি (Flood Hazard)**: {flood_level} — {flood_desc}\n"
-                    f"🏢 **২. মাটির স্থায়িত্ব এবং ভবন ধসের ঝুঁকি**: {soil_stability_level} — {will_fall_verdict}\n"
+                    f"**ভবন নির্মাণ এবং পরিবেশগত ঝুঁকি বিশ্লেষণ — {loc_name}**:\n\n"
+                    f"**১. বন্যার ঝুঁকি (Flood Hazard)**: {flood_level} — {flood_desc}\n"
+                    f"**২. মাটির স্থায়িত্ব এবং ভবন ধসের ঝুঁকি**: {soil_stability_level} — {will_fall_verdict}\n"
                     f"• **সুপারিশকৃত ভিত্তি (Foundation)**: **{found_rec}**\n"
-                    f"🏭 **৩. কারখানার বায়ু দূষণ**: {round(factory_dist, 1)} কিমি দূরে — {factory_air_desc}\n"
-                    f"🚰 **৪. কারখানার বর্জ্য পানি ও ভূগর্ভস্থ দূষণ**: {wastewater_level} — {wastewater_desc}"
+                    f"**৩. কারখানার বায়ু দূষণ**: {round(factory_dist, 1)} কিমি দূরে — {factory_air_desc}\n"
+                    f"**৪. কারখানার বর্জ্য পানি ও ভূগর্ভস্থ দূষণ**: {wastewater_level} — {wastewater_desc}"
                 )
             elif lang.startswith("mr"):
                 reply = (
-                    f"🏗️ **इमारत बांधकाम आणि पर्यावरण धोका विश्लेषण — {loc_name}**:\n\n"
-                    f"🌊 **1. पूर धोका (Flood Hazard)**: {flood_level} — {flood_desc}\n"
-                    f"🏢 **2. मातीची स्थिरता आणि इमारत कोसळण्याचा धोका**: {soil_stability_level} — {will_fall_verdict}\n"
+                    f"**इमारत बांधकाम आणि पर्यावरण धोका विश्लेषण — {loc_name}**:\n\n"
+                    f"**1. पूर धोका (Flood Hazard)**: {flood_level} — {flood_desc}\n"
+                    f"**2. मातीची स्थिरता आणि इमारत कोसळण्याचा धोका**: {soil_stability_level} — {will_fall_verdict}\n"
                     f"• **शिफारस केलेला पाया**: **{found_rec}**\n"
-                    f"🏭 **3. कारखान्याचे वायू प्रदूषण**: {round(factory_dist, 1)} किमी अंतर — {factory_air_desc}\n"
-                    f"🚰 **4. रासायनिक सांडपाणी आणि भूजल प्रदूषण**: {wastewater_level} — {wastewater_desc}"
+                    f"**3. कारखान्याचे वायू प्रदूषण**: {round(factory_dist, 1)} किमी अंतर — {factory_air_desc}\n"
+                    f"**4. रासायनिक सांडपाणी आणि भूजल प्रदूषण**: {wastewater_level} — {wastewater_desc}"
                 )
             elif lang.startswith("gu"):
                 reply = (
-                    f"🏗️ **મકાન બાંધકામ અને પર્યાવરણીય જોખમ વિશ્લેષણ — {loc_name}**:\n\n"
-                    f"🌊 **1. પૂરનું જોખમ (Flood Hazard)**: {flood_level} — {flood_desc}\n"
-                    f"🏢 **2. માટીની સ્થિરતા અને ઇમારત પડવાનું જોખમ**: {soil_stability_level} — {will_fall_verdict}\n"
+                    f"**મકાન બાંધકામ અને પર્યાવરણીય જોખમ વિશ્લેષણ — {loc_name}**:\n\n"
+                    f"**1. પૂરનું જોખમ (Flood Hazard)**: {flood_level} — {flood_desc}\n"
+                    f"**2. માટીની સ્થિરતા અને ઇમારત પડવાનું જોખમ**: {soil_stability_level} — {will_fall_verdict}\n"
                     f"• **ભલામણ કરેલ પાયો**: **{found_rec}**\n"
-                    f"🏭 **3. કારખાનાનું વાયુ પ્રદૂષણ**: {round(factory_dist, 1)} કિમી દૂર — {factory_air_desc}\n"
-                    f"🚰 **4. ઔદ્યોગિક ગંદુ પાણી અને ભૂગર્ભ જળ પ્રદૂષણ**: {wastewater_level} — {wastewater_desc}"
+                    f"**3. કારખાનાનું વાયુ પ્રદૂષણ**: {round(factory_dist, 1)} કિમી દૂર — {factory_air_desc}\n"
+                    f"**4. ઔદ્યોગિક ગંદુ પાણી અને ભૂગર્ભ જળ પ્રદૂષણ**: {wastewater_level} — {wastewater_desc}"
                 )
             elif lang.startswith("pa"):
                 reply = (
-                    f"🏗️ **ਇਮਾਰਤ ਉਸਾਰੀ ਅਤੇ ਵਾਤਾਵਰਣ ਜੋਖਮ ਵਿਸ਼ਲੇਸ਼ਣ — {loc_name}**:\n\n"
-                    f"🌊 **1. ਹੜ੍ਹ ਦਾ ਖ਼ਤਰਾ (Flood Hazard)**: {flood_level} — {flood_desc}\n"
-                    f"🏢 **2. ਮਿੱਟੀ ਦੀ ਸਥਿਰਤਾ ਅਤੇ ਇਮਾਰਤ ਡਿੱਗਣ ਦਾ ਖ਼ਤਰਾ**: {soil_stability_level} — {will_fall_verdict}\n"
+                    f"**ਇਮਾਰਤ ਉਸਾਰੀ ਅਤੇ ਵਾਤਾਵਰਣ ਜੋਖਮ ਵਿਸ਼ਲੇਸ਼ਣ — {loc_name}**:\n\n"
+                    f"**1. ਹੜ੍ਹ ਦਾ ਖ਼ਤਰਾ (Flood Hazard)**: {flood_level} — {flood_desc}\n"
+                    f"**2. ਮਿੱਟੀ ਦੀ ਸਥਿਰਤਾ ਅਤੇ ਇਮਾਰਤ ਡਿੱਗਣ ਦਾ ਖ਼ਤਰਾ**: {soil_stability_level} — {will_fall_verdict}\n"
                     f"• **ਸਿਫਾਰਸ਼ ਕੀਤੀ ਨੀਂਹ**: **{found_rec}**\n"
-                    f"🏭 **3. ਫੈਕਟਰੀ ਪ੍ਰਦੂਸ਼ਣ**: {round(factory_dist, 1)} ਕਿਲੋਮੀਟਰ ਦੂਰ — {factory_air_desc}\n"
-                    f"🚰 **4. ਗੰਦਾ ਪਾਣੀ ਅਤੇ ਜ਼ਮੀਨ ਹੇਠਲਾ ਪਾਣੀ ਪ੍ਰਦੂਸ਼ਣ**: {wastewater_level} — {wastewater_desc}"
+                    f"**3. ਫੈਕਟਰੀ ਪ੍ਰਦੂਸ਼ਣ**: {round(factory_dist, 1)} ਕਿਲੋਮੀਟਰ ਦੂਰ — {factory_air_desc}\n"
+                    f"**4. ਗੰਦਾ ਪਾਣੀ ਅਤੇ ਜ਼ਮੀਨ ਹੇਠਲਾ ਪਾਣੀ ਪ੍ਰਦੂਸ਼ਣ**: {wastewater_level} — {wastewater_desc}"
                 )
             elif lang.startswith("ml"):
                 reply = (
-                    f"🏗️ **കെട്ടിട നിർമ്മാണ സുരക്ഷാ വിലയിരുത്തൽ — {loc_name}**:\n\n"
-                    f"🌊 **1. പ്രളയ സാധ്യത (Flood Risk)**: {flood_level} — {flood_desc}\n"
-                    f"🏢 **2. മണ്ണുറപ്പും കെട്ടിടം വീഴാനുള്ള സാധ്യതയും**: {soil_stability_level} — {will_fall_verdict}\n"
-                    f"🏭 **3. സമീപത്തെ ഫാക്ടറി മലിനീകരണം**: {round(factory_dist, 1)} km ദൂരത്തിൽ ഫാക്ടറി — {factory_air_desc}\n"
-                    f"🚰 **4. വ്യാവസായിക മലിനജലവും കുടിവെള്ളവും**: {wastewater_level} — {wastewater_desc}\n"
+                    f"**കെട്ടിട നിർമ്മാണ സുരക്ഷാ വിലയിരുത്തൽ — {loc_name}**:\n\n"
+                    f"**1. പ്രളയ സാധ്യത (Flood Risk)**: {flood_level} — {flood_desc}\n"
+                    f"**2. മണ്ണുറപ്പും കെട്ടിടം വീഴാനുള്ള സാധ്യതയും**: {soil_stability_level} — {will_fall_verdict}\n"
+                    f"**3. സമീപത്തെ ഫാക്ടറി മലിനീകരണം**: {round(factory_dist, 1)} km ദൂരത്തിൽ ഫാക്ടറി — {factory_air_desc}\n"
+                    f"**4. വ്യാവസായിക മലിനജലവും കുടിവെള്ളവും**: {wastewater_level} — {wastewater_desc}\n"
                     f"പൈൽ ഫൗണ്ടേഷനും വാട്ടർപ്രൂഫിംഗും നിർബന്ധമാണ്."
                 )
             elif lang.startswith("ur"):
                 reply = (
-                    f"🏗️ **تعمیراتی اور ماحولیاتی خطرات کا جائزہ — {loc_name}**:\n\n"
-                    f"🌊 **1. سیلاب کا خطرہ (Flood Risk)**: {flood_level} — {flood_desc}\n"
-                    f"🏢 **2. مٹی کا استحکام اور عمارت گرنے کا خطرہ**: {soil_stability_level} — {will_fall_verdict}\n"
-                    f"🏭 **3. فیکٹری کی فضائی آلودگی**: {round(factory_dist, 1)} کلومیٹر کے فاصلے پر فیکٹری — {factory_air_desc}\n"
-                    f"🚰 **4. فیکٹری کا گندا پانی اور زیر زمین پانی کی آلودگی**: {wastewater_level} — {wastewater_desc}\n"
+                    f"**تعمیراتی اور ماحولیاتی خطرات کا جائزہ — {loc_name}**:\n\n"
+                    f"**1. سیلاب کا خطرہ (Flood Risk)**: {flood_level} — {flood_desc}\n"
+                    f"**2. مٹی کا استحکام اور عمارت گرنے کا خطرہ**: {soil_stability_level} — {will_fall_verdict}\n"
+                    f"**3. فیکٹری کی فضائی آلودگی**: {round(factory_dist, 1)} کلومیٹر کے فاصلے پر فیکٹری — {factory_air_desc}\n"
+                    f"**4. فیکٹری کا گندا پانی اور زیر زمین پانی کی آلودگی**: {wastewater_level} — {wastewater_desc}\n"
                     f"مضبوط پائل فاؤنڈیشن اور کیمیکل واٹر پروفنگ ضروری ہے۔"
                 )
             elif lang.startswith("es"):
                 reply = (
-                    f"🏗️ **Evaluación de Riesgo Estructural y Ambiental para Construcción — {loc_name}**:\n\n"
-                    f"🌊 **1. Riesgo de Inundación**: {flood_level} — {flood_desc}\n"
-                    f"🏢 **2. Estabilidad del Suelo y Riesgo de Colapso**: {soil_stability_level} — {will_fall_verdict}\n"
+                    f"**Evaluación de Riesgo Estructural y Ambiental para Construcción — {loc_name}**:\n\n"
+                    f"**1. Riesgo de Inundación**: {flood_level} — {flood_desc}\n"
+                    f"**2. Estabilidad del Suelo y Riesgo de Colapso**: {soil_stability_level} — {will_fall_verdict}\n"
                     f"• **Cimentación recomendada**: {found_rec}\n"
-                    f"🏭 **3. Contaminación del Aire por Fábricas**: {round(factory_dist, 1)} km de distancia — {factory_air_desc}\n"
-                    f"🚰 **4. Aguas Residuales Industriales y Contaminación del Acuífero**: {wastewater_level} — {wastewater_desc}\n\n"
+                    f"**3. Contaminación del Aire por Fábricas**: {round(factory_dist, 1)} km de distancia — {factory_air_desc}\n"
+                    f"**4. Aguas Residuales Industriales y Contaminación del Acuífero**: {wastewater_level} — {wastewater_desc}\n\n"
                     f"Se recomienda cimentación profunda de pilotes y barrera de geomembrana impermeable."
                 )
             else:
                 reply = (
-                    f"🏗️ **Comprehensive Geo-Structural & Environmental Risk Assessment — {loc_name}**:\n\n"
-                    f"🌊 **1. Flood Risk & Waterlogging Hazard:**\n"
+                    f"**Comprehensive Geo-Structural & Environmental Risk Assessment — {loc_name}**:\n\n"
+                    f"**1. Flood Risk & Waterlogging Hazard:**\n"
                     f"• **Risk Level**: **{flood_level}**\n"
                     f"• **Hydrogeological Impact**: {flood_desc}\n\n"
-                    f"🏢 **2. Soil Stability & Structural Collapse ('Will Building Fall?') Assessment:**\n"
+                    f"**2. Soil Stability & Structural Collapse ('Will Building Fall?') Assessment:**\n"
                     f"• **Soil Bearing Classification**: **{soil_stability_level}**\n"
                     f"• **Collapse Vulnerability**: {will_fall_verdict}\n"
                     f"• **Recommended Foundation**: **{found_rec}**\n\n"
-                    f"🏭 **3. Factory Proximity & Atmospheric Toxic Pollution:**\n"
+                    f"**3. Factory Proximity & Atmospheric Toxic Pollution:**\n"
                     f"• **Proximity**: Factory detected at **{round(factory_dist, 1)} km** ({factory_air_level})\n"
                     f"• **Environmental Impact**: {factory_air_desc}\n\n"
-                    f"🚰 **4. Industrial Wastewater Discharge & Groundwater Contamination:**\n"
+                    f"**4. Industrial Wastewater Discharge & Groundwater Contamination:**\n"
                     f"• **Contamination Threat Level**: **{wastewater_level}**\n"
                     f"• **Aquifer & Structural Threat**: {wastewater_desc}\n\n"
-                    f"🛡️ **Mandatory Engineering Mitigation Protocol:**\n"
+                    f"**Mandatory Engineering Mitigation Protocol:**\n"
                     f"1. **Structural Foundation**: Cast-in-situ reinforced concrete piles socketed into load-bearing bedrock.\n"
                     f"2. **Chemical Proofing**: Sulfate-Resisting Portland Cement (SRPC) with dual-layer polymer-modified bituminous tanking against factory wastewater corrosion.\n"
                     f"3. **Water Supply**: Independent municipal water connection; conduct ICP-MS heavy-metal spectroscopy testing on any borewells before use."
@@ -521,7 +521,7 @@ class HuggingFaceLLMService:
                 return {
                     "source": "Sentinel-AI Marine Exclusion Guardrail",
                     "model": "Zero-Hallucination Ocean Classifier",
-                    "response": f"🌊 **OCEAN / WATER BODY DETECTED — {loc_name}**:\n\n🚫 **Strict Verdict**: **NO CROPS CAN BE GROWN IN OPEN WATER**\n• **Yield**: **0.0 Tons/Ha** | **Agricultural Profit**: **$0.00 / Ha**\n• **Why**: High water salinity (~35 PSU / 35,000 ppm TDS) causes fatal osmotic shock to roots. Marine aquaculture only."
+                    "response": f"**OCEAN / WATER BODY DETECTED — {loc_name}**:\n\n**Strict Verdict**: **NO CROPS CAN BE GROWN IN OPEN WATER**\n• **Yield**: **0.0 Tons/Ha** | **Agricultural Profit**: **$0.00 / Ha**\n• **Why**: High water salinity (~35 PSU / 35,000 ppm TDS) causes fatal osmotic shock to roots. Marine aquaculture only."
                 }
 
             # Protected World Forestry Check (Sundarbans, Amazon, Boreal, Valdivian, Congo, etc.)
@@ -541,75 +541,75 @@ class HuggingFaceLLMService:
 
                 if lang.startswith("ta"):
                     reply = (
-                        f"🌲 **பாதுகாக்கப்பட்ட வனப்பகுதி — {forest_display}**:\n\n"
+                        f"**பாதுகாக்கப்பட்ட வனப்பகுதி — {forest_display}**:\n\n"
                         f"• **தாவர நிலை**: அடர்ந்த இயற்கை முதன்மை மரங்கள் மற்றும் பாதுகாக்கப்பட்ட காடு (NDVI: {round(ndvi, 2)}).\n"
                         f"• **திட்டவட்டமான முடிவு**: **இங்கு எந்த பயிரும் பயிரிட முடியாது (NO CROPS CAN BE GROWN)**.\n"
                         f"• **காரணம்**: இது {forest_display} சர்வதேச சுற்றுச்சூழல் பாதுகாப்பு சட்டங்களின் கீழ் பாதுகாக்கப்பட்ட மண்டலம். விவசாயத்திற்காக காடுகளை அழிப்பது சட்டவிரோதமானது."
                     )
                 elif lang.startswith("hi"):
                     reply = (
-                        f"🌲 **संरक्षित वन क्षेत्र — {forest_display}**:\n\n"
+                        f"**संरक्षित वन क्षेत्र — {forest_display}**:\n\n"
                         f"• **वनस्पति स्थिति**: सघन प्राकृतिक छत्र एवं प्राथमिक वनस्पति (NDVI: {round(ndvi, 2)})।\n"
                         f"• **स्पष्ट निर्णय**: **यहाँ कोई भी व्यावसायिक फसल नहीं उगाई जा सकती (NO CROPS CAN BE GROWN)**।\n"
                         f"• **कारण**: यह {forest_display} पर्यावरण संरक्षण कानूनों द्वारा संरक्षित क्षेत्र है। व्यावसायिक खेती और पेड़ों की कटाई यहाँ कानूनी रूप से पूर्णतः प्रतिबंधित है।"
                     )
                 elif lang.startswith("te"):
                     reply = (
-                        f"🌲 **రక్షిత అటవీ ప్రాంతం — {forest_display}**:\n\n"
+                        f"**రక్షిత అటవీ ప్రాంతం — {forest_display}**:\n\n"
                         f"• **అటవీ స్థితి**: సహజ దట్టమైన అడవి (NDVI: {round(ndvi, 2)}).\n"
                         f"• **స్పష్టమైన తీర్పు**: **ఇక్కడ ఏ పంటనూ పండించలేరు (NO CROPS CAN BE GROWN)**.\n"
                         f"• **కారణం**: పర్యావరణ పరిరక్షణ చట్టాల ప్రకారం అడవుల నరికివేత మరియు వ్యవసాయం పూర్తిగా నిషేధించబడింది."
                     )
                 elif lang.startswith("kn"):
                     reply = (
-                        f"🌲 **ರಕ್ಷಿತ ಅರಣ್ಯ ಪ್ರದೇಶ — {forest_display}**:\n\n"
+                        f"**ರಕ್ಷಿತ ಅರಣ್ಯ ಪ್ರದೇಶ — {forest_display}**:\n\n"
                         f"• **ಅರಣ್ಯ ಸ್ಥಿತಿ**: ದಟ್ಟವಾದ ನೈಸರ್ಗಿಕ ಅರಣ್ಯ (NDVI: {round(ndvi, 2)}).\n"
                         f"• **ಸ್ಪಷ್ಟ ತೀರ್ಪು**: **ಇಲ್ಲಿ ಯಾವುದೇ ಬೆಳೆ ಬೆಳೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ (NO CROPS CAN BE GROWN)**.\n"
                         f"• **ಕಾರಣ**: ಪರಿಸರ ಸಂರಕ್ಷಣಾ ಕಾನೂನುಗಳ ಅಡಿಯಲ್ಲಿ ವಾಣಿಜ್ಯ ಕೃಷಿಯನ್ನು ಕಟ್ಟುನಿಟ್ಟಾಗಿ ನಿಷೇಧಿಸಲಾಗಿದೆ."
                     )
                 elif lang.startswith("bn"):
                     reply = (
-                        f"🌲 **সংরক্ষিত বনভূমি — {forest_display}**:\n\n"
+                        f"**সংরক্ষিত বনভূমি — {forest_display}**:\n\n"
                         f"• **বনভূমির অবস্থা**: ঘন প্রাকৃতিক বনানী (NDVI: {round(ndvi, 2)})।\n"
                         f"• **চূড়ান্ত সিদ্ধান্ত**: **এখানে কোনো বাণিজ্যিক ফসল চাষ করা যাবে না (NO CROPS CAN BE GROWN)**।\n"
                         f"• **কারণ**: পরিবেশ সংরক্ষণ আইনের আওতায় এখানে বন উজাড় ও কৃষিকাজ সম্পূর্ণ নিষিদ্ধ।"
                     )
                 elif lang.startswith("mr"):
                     reply = (
-                        f"🌲 **संरक्षित वनक्षेत्र — {forest_display}**:\n\n"
+                        f"**संरक्षित वनक्षेत्र — {forest_display}**:\n\n"
                         f"• **वनस्पती स्थिती**: घनदाट नैसर्गिक जंगल (NDVI: {round(ndvi, 2)})।\n"
                         f"• **स्पष्ट निर्णय**: **येथे कोणतेही पीक घेता येत नाही (NO CROPS CAN BE GROWN)**।\n"
                         f"• **कारण**: पर्यावरण संवर्धन कायद्यान्वये वृक्षतोड आणि व्यावसायिक शेतीस सक्त मनाई आहे."
                     )
                 elif lang.startswith("gu"):
                     reply = (
-                        f"🌲 **સંરક્ષિત વન વિસ્તાર — {forest_display}**:\n\n"
+                        f"**સંરક્ષિત વન વિસ્તાર — {forest_display}**:\n\n"
                         f"• **વનસ્પતિ સ્થિતિ**: ગાઢ કુદરતી જંગલ (NDVI: {round(ndvi, 2)}).\n"
                         f"• **ચોખ્ખો નિર્ણય**: **અહીં કોઈપણ પાક ઉગાડી શકાતો નથી (NO CROPS CAN BE GROWN)**.\n"
                         f"• **કારણ**: પર્યાવરણ સંરક્ષણ કાયદા હેઠળ જંગલ કાપવું અને ખેતી કરવી સખત પ્રતિબંધિત છે."
                     )
                 elif lang.startswith("pa"):
                     reply = (
-                        f"🌲 **ਸੁਰੱਖਿਅਤ ਜੰਗਲ ਖੇਤਰ — {forest_display}**:\n\n"
+                        f"**ਸੁਰੱਖਿਅਤ ਜੰਗਲ ਖੇਤਰ — {forest_display}**:\n\n"
                         f"• **ਜੰਗਲ ਸਥਿਤੀ**: ਸੰਘਣਾ ਕੁਦਰਤੀ ਜੰਗਲ (NDVI: {round(ndvi, 2)})।\n"
                         f"• **ਸਪਸ਼ਟ ਫੈਸਲਾ**: **ਇੱਥੇ ਕੋਈ ਫ਼ਸਲ ਨਹੀਂ ਉਗਾਈ ਜਾ ਸਕਦੀ (NO CROPS CAN BE GROWN)**।\n"
                         f"• **ਕਾਰਨ**: ਵਾਤਾਵਰਣ ਸੁਰੱਖਿਆ ਕਾਨੂੰਨਾਂ ਤਹਿਤ ਖੇਤੀ ਲਈ ਜੰਗਲ ਕੱਟਣਾ ਸਖ਼ਤ ਮਨ੍ਹਾ ਹੈ।"
                     )
                 elif lang.startswith("ml"):
                     reply = (
-                        f"🌲 **സംരക്ഷിത വനമേഖല — {forest_display}**:\n\n"
+                        f"**സംരക്ഷിത വനമേഖല — {forest_display}**:\n\n"
                         f"• **വനസ്ഥിതി**: നിത്യഹരിത പ്രകൃതിദത്ത വനം (NDVI: {round(ndvi, 2)}).\n"
                         f"• **തീരുമാനം**: **ഇവിടെ ഒരു വിളയും കൃഷി ചെയ്യാൻ കഴിയില്ല (NO CROPS CAN BE GROWN)**."
                     )
                 elif lang.startswith("ur"):
                     reply = (
-                        f"🌲 **محفوظ جنگلاتی علاقہ — {forest_display}**:\n\n"
+                        f"**محفوظ جنگلاتی علاقہ — {forest_display}**:\n\n"
                         f"• **حیثیت**: گھنا قدرتی جنگل (NDVI: {round(ndvi, 2)})۔\n"
                         f"• **حتمی فیصلہ**: **یہاں کوئی فصل کاشت نہیں کی جا سکتی (NO CROPS CAN BE GROWN)**۔"
                     )
                 else:
                     reply = (
-                        f"🌲 **PROTECTED FORESTRY AREA — {forest_display}**:\n\n"
+                        f"**PROTECTED FORESTRY AREA — {forest_display}**:\n\n"
                         f"• **Vegetation Status**: Dense native primary vegetation and forest canopy (NDVI: {round(ndvi, 2)}).\n"
                         f"• **Strict Response**: **NO COMMERCIAL CROPS CAN BE GROWN HERE**.\n"
                         f"• **Ecological Protection**: This is the {forest_display}. Commercial clear-cutting and agricultural crop farming are strictly prohibited by environmental conservation law to protect biodiversity and preserve this vital planetary carbon sink."
@@ -622,27 +622,27 @@ class HuggingFaceLLMService:
 
             if lang.startswith("ta"):
                 reply = (
-                    f"🌾 **பயிர் விளைச்சல் மற்றும் பரிந்துரை அறிக்கை — {loc_name}**:\n\n"
+                    f"**பயிர் விளைச்சல் மற்றும் பரிந்துரை அறிக்கை — {loc_name}**:\n\n"
                     f"• **பரிந்துரைக்கப்படும் பயிர்**: **{crop}**\n"
                     f"• **உச்ச விளைச்சல் (Peak Yield)**: **{yield_val} டன் / ஹெக்டேர்** (துல்லியம்: {yield_acc}%)\n"
                     f"• **மதிப்பிடப்பட்ட நிகர லாபம்**: **{net_profit}**\n"
                     f"• **மண் pH**: **{soil_ph}** | **நிலத்தடி நீர் மட்டம்**: **{water_depth} மீட்டர்**\n"
                     f"• **தாவர ஆரோக்கியம் (NDVI)**: **{dominant_ndvi}** ({ndvi})\n\n"
-                    f"💡 **விவசாய ஆலோசனை**: ஊட்டச்சத்து நிறைந்த வண்டல் மண் மற்றும் சரியான பாசனம் மூலம் அதிகபட்ச மகசூல் பெறலாம்."
+                    f"**விவசாய ஆலோசனை**: ஊட்டச்சத்து நிறைந்த வண்டல் மண் மற்றும் சரியான பாசனம் மூலம் அதிகபட்ச மகசூல் பெறலாம்."
                 )
             elif lang.startswith("hi"):
                 reply = (
-                    f"🌾 **फसल अनुशंसा व उपज विश्लेषण — {loc_name}**:\n\n"
+                    f"**फसल अनुशंसा व उपज विश्लेषण — {loc_name}**:\n\n"
                     f"• **सर्वोत्तम अनुशंसित फसल**: **{crop}**\n"
                     f"• **अनुमानित उपज (Peak Yield)**: **{yield_val} टन / हेक्टेयर** (सटीकता: {yield_acc}%)\n"
                     f"• **शुद्ध लाभ**: **{net_profit}**\n"
                     f"• **मृदा pH**: **{soil_ph}** | **जल स्तर**: **{water_depth} मीटर**\n"
                     f"• **एनडीवीआई (NDVI)**: **{dominant_ndvi}** ({ndvi})\n\n"
-                    f"💡 **कृषि सलाह**: उच्च गुणवत्ता वाले बीजों और ड्रिप सिंचाई से सर्वाधिक पैदावार हासिल की जा सकती है।"
+                    f"**कृषि सलाह**: उच्च गुणवत्ता वाले बीजों और ड्रिप सिंचाई से सर्वाधिक पैदावार हासिल की जा सकती है।"
                 )
             elif lang.startswith("te"):
                 reply = (
-                    f"🌾 **పంట సిఫార్సు మరియు దిగుబడి విశ్లేషణ — {loc_name}**:\n\n"
+                    f"**పంట సిఫార్సు మరియు దిగుబడి విశ్లేషణ — {loc_name}**:\n\n"
                     f"• **సిఫార్సు చేయబడిన పంట**: **{crop}**\n"
                     f"• **అత్యధిక దిగుబడి (Peak Yield)**: **{yield_val} టన్నులు / హెక్టారు** (ఖచ్చితత్వం: {yield_acc}%)\n"
                     f"• **నికర లాభం**: **{net_profit}**\n"
@@ -650,7 +650,7 @@ class HuggingFaceLLMService:
                 )
             elif lang.startswith("kn"):
                 reply = (
-                    f"🌾 **ಬೆಳೆ ಶಿಫಾರಸು ಮತ್ತು ಇಳುವರಿ ವಿಶ್ಲೇಷಣೆ — {loc_name}**:\n\n"
+                    f"**ಬೆಳೆ ಶಿಫಾರಸು ಮತ್ತು ಇಳುವರಿ ವಿಶ್ಲೇಷಣೆ — {loc_name}**:\n\n"
                     f"• **ಶಿಫಾರಸು ಮಾಡಿದ ಬೆಳೆ**: **{crop}**\n"
                     f"• **ಗರಿಷ್ಠ ಇಳುವರಿ (Peak Yield)**: **{yield_val} ಟನ್ / ಹೆಕ್ಟೇರ್** (ನಿಖರತೆ: {yield_acc}%)\n"
                     f"• **ನಿವ್ವಳ ಲಾಭ**: **{net_profit}**\n"
@@ -658,7 +658,7 @@ class HuggingFaceLLMService:
                 )
             elif lang.startswith("bn"):
                 reply = (
-                    f"🌾 **ফসল সুপারিশ ও ফলন বিশ্লেষণ — {loc_name}**:\n\n"
+                    f"**ফসল সুপারিশ ও ফলন বিশ্লেষণ — {loc_name}**:\n\n"
                     f"• **প্রস্তাবিত ফসল**: **{crop}**\n"
                     f"• **সর্বোচ্চ ফলন (Peak Yield)**: **{yield_val} টন / হেক্টর** (নির্ভুলতা: {yield_acc}%)\n"
                     f"• **নিট লাভ**: **{net_profit}**\n"
@@ -666,7 +666,7 @@ class HuggingFaceLLMService:
                 )
             elif lang.startswith("mr"):
                 reply = (
-                    f"🌾 **पीक शिफारस आणि उत्पादन विश्लेषण — {loc_name}**:\n\n"
+                    f"**पीक शिफारस आणि उत्पादन विश्लेषण — {loc_name}**:\n\n"
                     f"• **सर्वोत्तम शिफारस केलेले पीक**: **{crop}**\n"
                     f"• **अपेक्षित उत्पादन (Peak Yield)**: **{yield_val} टन / हेक्टर** (अचूकता: {yield_acc}%)\n"
                     f"• **अंदाजे नफा**: **{net_profit}**\n"
@@ -674,7 +674,7 @@ class HuggingFaceLLMService:
                 )
             elif lang.startswith("gu"):
                 reply = (
-                    f"🌾 **પાક ભલામણ અને ઉપજ વિશ્લેષણ — {loc_name}**:\n\n"
+                    f"**પાક ભલામણ અને ઉપજ વિશ્લેષણ — {loc_name}**:\n\n"
                     f"• **શ્રેષ્ઠ ભલામણ કરેલ પાક**: **{crop}**\n"
                     f"• **અંદાજિત ઉપજ (Peak Yield)**: **{yield_val} ટન / હેક્ટર** (ચોકસાઈ: {yield_acc}%)\n"
                     f"• **ચોખ્ખો નફો**: **{net_profit}**\n"
@@ -682,7 +682,7 @@ class HuggingFaceLLMService:
                 )
             elif lang.startswith("pa"):
                 reply = (
-                    f"🌾 **ਫ਼ਸਲ ਸਿਫ਼ਾਰਸ਼ ਅਤੇ ਝਾੜ ਵਿਸ਼ਲੇਸ਼ਣ — {loc_name}**:\n\n"
+                    f"**ਫ਼ਸਲ ਸਿਫ਼ਾਰਸ਼ ਅਤੇ ਝਾੜ ਵਿਸ਼ਲੇਸ਼ਣ — {loc_name}**:\n\n"
                     f"• **ਸਭ ਤੋਂ ਵਧੀਆ ਫ਼ਸਲ**: **{crop}**\n"
                     f"• **ਸੰਭਾਵਿਤ ਝਾੜ (Peak Yield)**: **{yield_val} ਟਨ / ਹੈਕਟੇਅਰ** (ਸ਼ੁੱਧਤਾ: {yield_acc}%)\n"
                     f"• **ਸ਼ੁੱਧ ਮੁਨਾਫ਼ਾ**: **{net_profit}**\n"
@@ -690,7 +690,7 @@ class HuggingFaceLLMService:
                 )
             elif lang.startswith("ml"):
                 reply = (
-                    f"🌾 **വിള ശുപാർശയും വിളവ് വിവരങ്ങളും — {loc_name}**:\n\n"
+                    f"**വിള ശുപാർശയും വിളവ് വിവരങ്ങളും — {loc_name}**:\n\n"
                     f"• **ശുപാർശ ചെയ്യുന്ന വിള**: **{crop}**\n"
                     f"• **പ്രതീക്ഷിക്കുന്ന വിളവ്**: **{yield_val} ടൺ / ഹെക്ടർ**\n"
                     f"• **ലാഭം**: **{net_profit}**\n"
@@ -699,7 +699,7 @@ class HuggingFaceLLMService:
                 )
             elif lang.startswith("ur"):
                 reply = (
-                    f"🌾 **فصل کی سفارش اور پیداوار — {loc_name}**:\n\n"
+                    f"**فصل کی سفارش اور پیداوار — {loc_name}**:\n\n"
                     f"• **سب سے بہترین فصل**: **{crop}**\n"
                     f"• **متوقع پیداوار**: **{yield_val} ٹن فی ہیکٹر**\n"
                     f"• **منافع**: **{net_profit}**\n"
@@ -707,7 +707,7 @@ class HuggingFaceLLMService:
                 )
             elif lang.startswith("es"):
                 reply = (
-                    f"🌾 **Recomendación de Cultivo y Rendimiento — {loc_name}**:\n\n"
+                    f"**Recomendación de Cultivo y Rendimiento — {loc_name}**:\n\n"
                     f"• **Cultivo Óptimo**: **{crop}**\n"
                     f"• **Rendimiento Estimado**: **{yield_val} Toneladas / Hectárea** (Precisión: {yield_acc}%)\n"
                     f"• **Beneficio Neto Estimado**: **{net_profit}**\n"
@@ -716,14 +716,14 @@ class HuggingFaceLLMService:
                 )
             else:
                 reply = (
-                    f"🌾 **Crop Recommendation & Maximum Yield Analysis — {loc_name}**:\n\n"
+                    f"**Crop Recommendation & Maximum Yield Analysis — {loc_name}**:\n\n"
                     f"• **Recommended Peak Crop**: **{crop}**\n"
                     f"• **Predicted Maximum Yield**: **{yield_val} Tons / Hectare** (Confidence: **{yield_acc}%**)\n"
                     f"• **Projected Net Economic Profit**: **{net_profit}**\n"
                     f"• **Soil Chemistry & Acidity**: pH **{soil_ph}** ({'Optimal for nutrient bioavailability' if 6.0 <= soil_ph <= 7.5 else 'Requires soil conditioning'})\n"
                     f"• **Underground Aquifer Depth**: **{water_depth} meters**\n"
                     f"• **Canopy Vigor (Sentinel NDVI)**: **{dominant_ndvi}** ({ndvi})\n\n"
-                    f"💡 **Agronomic Blueprint**: Deep fertile silt-loam, balanced solar irradiance, and precision drip-fertigation maximize carbohydrate trans-location and produce record crop harvests."
+                    f"**Agronomic Blueprint**: Deep fertile silt-loam, balanced solar irradiance, and precision drip-fertigation maximize carbohydrate trans-location and produce record crop harvests."
                 )
             return {
                 "source": "Sentinel Regional ML/DL Agronomic Engine",
@@ -736,9 +736,9 @@ class HuggingFaceLLMService:
         # ==============================================================
         if lang.startswith("ta"):
             reply = (
-                f"👋 **வணக்கம்! நான் உங்கள் சென்டினல்-எர்த் AI ஆலோசகர்.**\n\n"
+                f"**வணக்கம்! நான் உங்கள் சென்டினல்-எர்த் AI ஆலோசகர்.**\n\n"
                 f"நான் **{loc_name}** பகுதியின் செயற்கைக்கோள் தரவு மற்றும் மண் நிலைமைகளை ஆய்வு செய்கிறேன்.\n\n"
-                f"📍 **தற்போதைய பகுதி மேலோட்டம்:**\n"
+                f"**தற்போதைய பகுதி மேலோட்டம்:**\n"
                 f"• **நில வகை**: {location_type}\n"
                 f"• **பரிந்துரைக்கப்படும் பயிர்**: **{crop}** ({yield_val} டன்/ஹெக்)\n"
                 f"• **மண் pH**: **{soil_ph}** | **நிலத்தடி நீர்**: **{water_depth}m** | **நீர் உவர்ப்புத்தன்மை**: **{water_salinity_psu} PSU**\n\n"
@@ -746,9 +746,9 @@ class HuggingFaceLLMService:
             )
         elif lang.startswith("hi"):
             reply = (
-                f"👋 **नमस्ते! मैं आपका सेंटिनल-अर्थ AI सलाहकार हूँ।**\n\n"
+                f"**नमस्ते! मैं आपका सेंटिनल-अर्थ AI सलाहकार हूँ।**\n\n"
                 f"मैं **{loc_name}** के उपग्रह डेटा और मृदा स्वास्थ्य की निगरानी कर रहा हूँ।\n\n"
-                f"📍 **क्षेत्रीय विवरण:**\n"
+                f"**क्षेत्रीय विवरण:**\n"
                 f"• **भूमि वर्गीकरण**: {location_type}\n"
                 f"• **अनुशंसित फसल**: **{crop}** ({yield_val} टन/हेक्टेयर)\n"
                 f"• **मृदा pH**: **{soil_ph}** | **जल स्तर**: **{water_depth}m** | **लवणता**: **{water_salinity_psu} PSU**\n\n"
@@ -756,81 +756,81 @@ class HuggingFaceLLMService:
             )
         elif lang.startswith("te"):
             reply = (
-                f"👋 **నమస్కారం! నేను మీ సెంటినెల్-ఎర్త్ AI సలహాదారుని.**\n\n"
+                f"**నమస్కారం! నేను మీ సెంటినెల్-ఎర్త్ AI సలహాదారుని.**\n\n"
                 f"నేను **{loc_name}** ఉపగ్రహ డేటాను విశ్లేషిస్తున్నాను.\n\n"
                 f"• **పంట**: **{crop}** ({yield_val} T/Ha)\n"
                 f"• **నేల pH**: **{soil_ph}** | **లవణీయత**: **{water_salinity_psu} PSU**"
             )
         elif lang.startswith("kn"):
             reply = (
-                f"👋 **ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಸೆಂಟಿನೆಲ್-ಅರ್ಥ್ AI ಸಲಹೆಗಾರ.**\n\n"
+                f"**ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಸೆಂಟಿನೆಲ್-ಅರ್ಥ್ AI ಸಲಹೆಗಾರ.**\n\n"
                 f"ನಾನು **{loc_name}** ಉಪಗ್ರಹ ಡೇಟಾವನ್ನು ವಿಶ್ಲೇಷಿಸುತ್ತಿದ್ದೇನೆ.\n\n"
                 f"• **ಬೆಳೆ**: **{crop}** ({yield_val} T/Ha)\n"
                 f"• **ಮಣ್ಣಿನ pH**: **{soil_ph}** | **ಲವಣಾಂಶ**: **{water_salinity_psu} PSU**"
             )
         elif lang.startswith("bn"):
             reply = (
-                f"👋 **নমস্কার! আমি আপনার সেন্টিনেল-আর্থ এআই উপদেষ্টা।**\n\n"
+                f"**নমস্কার! আমি আপনার সেন্টিনেল-আর্থ এআই উপদেষ্টা।**\n\n"
                 f"আমি **{loc_name}** অঞ্চলের স্যাটেলাইট ডেটা বিশ্লেষণ করছি।\n\n"
                 f"• **ফসল**: **{crop}** ({yield_val} T/Ha)\n"
                 f"• **মাটির pH**: **{soil_ph}** | **লবণাক্ততা**: **{water_salinity_psu} PSU**"
             )
         elif lang.startswith("mr"):
             reply = (
-                f"👋 **नमस्कार! मी आपला सेंटिनेल-अर्थ AI सल्लागार आहे.**\n\n"
+                f"**नमस्कार! मी आपला सेंटिनेल-अर्थ AI सल्लागार आहे.**\n\n"
                 f"मी **{loc_name}** उपग्रह डेटाचे विश्लेषण करत आहे.\n\n"
                 f"• **पीक**: **{crop}** ({yield_val} T/Ha)\n"
                 f"• **माती pH**: **{soil_ph}** | **क्षारता**: **{water_salinity_psu} PSU**"
             )
         elif lang.startswith("gu"):
             reply = (
-                f"👋 **નમસ્તે! હું તમારો સેન્ટિનેલ-અર્થ AI સલાહકાર છું.**\n\n"
+                f"**નમસ્તે! હું તમારો સેન્ટિનેલ-અર્થ AI સલાહકાર છું.**\n\n"
                 f"હું **{loc_name}** સેટેલાઇટ ડેટાનું વિશ્લેષણ કરી રહ્યો છું.\n\n"
                 f"• **પાક**: **{crop}** ({yield_val} T/Ha)\n"
                 f"• **જમીન pH**: **{soil_ph}** | **ક્ષારતા**: **{water_salinity_psu} PSU**"
             )
         elif lang.startswith("pa"):
             reply = (
-                f"👋 **ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ ਤੁਹਾਡਾ ਸੈਂਟੀਨਲ-ਅਰਥ AI ਸਲਾਹਕਾਰ ਹਾਂ।**\n\n"
+                f"**ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ ਤੁਹਾਡਾ ਸੈਂਟੀਨਲ-ਅਰਥ AI ਸਲਾਹਕਾਰ ਹਾਂ।**\n\n"
                 f"ਮੈਂ **{loc_name}** ਸੈਟੇਲਾਈਟ ਡੇਟਾ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰ ਰਿਹਾ ਹਾਂ।\n\n"
                 f"• **ਫ਼ਸਲ**: **{crop}** ({yield_val} T/Ha)\n"
                 f"• **ਮਿੱਟੀ pH**: **{soil_ph}** | **ਖਾਰਾਪਣ**: **{water_salinity_psu} PSU**"
             )
         elif lang.startswith("ml"):
             reply = (
-                f"👋 **നമസ്കാരം! ഞാൻ നിങ്ങളുടെ സെന്റിനൽ-എർത്ത് AI അഡ്വൈസർ ആണ്.**\n\n"
+                f"**നമസ്കാരം! ഞാൻ നിങ്ങളുടെ സെന്റിനൽ-എർത്ത് AI അഡ്വൈസർ ആണ്.**\n\n"
                 f"**{loc_name}** പ്രദേശത്തെ ഉപഗ്രഹ വിവരങ്ങൾ ഞാൻ പരിശോധിക്കുന്നു.\n\n"
                 f"• **വിള**: **{crop}** ({yield_val} T/Ha)\n"
                 f"• **മണ്ണ് pH**: **{soil_ph}** | **ജലനിരപ്പ്**: **{water_depth}m** | **ലവണാംശം**: **{water_salinity_psu} PSU**"
             )
         elif lang.startswith("ur"):
             reply = (
-                f"👋 **ہیلو! میں آپ کا سینٹی نیل ارتھ AI مشیر ہوں۔**\n\n"
+                f"**ہیلو! میں آپ کا سینٹی نیل ارتھ AI مشیر ہوں۔**\n\n"
                 f"میں **{loc_name}** کے سیٹلائٹ ڈیٹا کی نگرانی کر رہا ہوں۔\n\n"
                 f"• **فصل**: **{crop}** ({yield_val} T/Ha)\n"
                 f"• **مٹی کا pH**: **{soil_ph}** | **پانی کی سطح**: **{water_depth}m** | **نمکیات**: **{water_salinity_psu} PSU**"
             )
         elif lang.startswith("es"):
             reply = (
-                f"👋 **¡Hola! Soy tu Asesor de Inteligencia Artificial Sentinel-Earth.**\n\n"
+                f"**¡Hola! Soy tu Asesor de Inteligencia Artificial Sentinel-Earth.**\n\n"
                 f"Estoy monitoreando **{loc_name}** con telemetría satelital en vivo.\n\n"
                 f"• **Cultivo**: **{crop}** ({yield_val} T/Ha)\n"
                 f"• **pH del suelo**: **{soil_ph}** | **Nivel freático**: **{water_depth}m** | **Salinidad**: **{water_salinity_psu} PSU**"
             )
         else:
             reply = (
-                f"👋 **Hello! I'm your Sentinel-Earth AI Advisor.**\n\n"
+                f"**Hello! I'm your Sentinel-Earth AI Advisor.**\n\n"
                 f"I am actively monitoring **{loc_name}** using Sentinel-1/2/3/5P satellite telemetry and Computer Vision.\n\n"
-                f"📍 **Current Region Overview:**\n"
+                f"**Current Region Overview:**\n"
                 f"• **Land Classification**: {location_type}\n"
                 f"• **Recommended Crop**: **{crop}** (Expected Yield: **{yield_val} Tons/Ha**)\n"
                 f"• **Soil pH**: **{soil_ph}** | **Water Table**: **{water_depth}m** | **Water Salinity**: **{water_salinity_psu} PSU** ({water_tds_ppm:,} ppm)\n"
                 f"• **Vegetation Cover (NDVI)**: **{dominant_ndvi}** ({ndvi})\n\n"
-                f"💡 **Ask me about:**\n"
-                f"1. 🌾 **Crops & Yield**: Which crop grows best and produces the highest yield and profit here?\n"
-                f"2. 🏗️ **Building Construction Hazards**: Flood risk, soil stability & collapse risk, factory air pollution and wastewater contamination.\n"
-                f"3. 🌊 **Water Salinity & pH**: Salinity in PSU/TDS and pH in rivers, lakes, oceans, or aquifers.\n"
-                f"4. 🧪 **Soil Health & Quality**: Fertilizer needs, pH adjustments, and moisture dynamics."
+                f"**Ask me about:**\n"
+                f"1. **Crops & Yield**: Which crop grows best and produces the highest yield and profit here?\n"
+                f"2. **Building Construction Hazards**: Flood risk, soil stability & collapse risk, factory air pollution and wastewater contamination.\n"
+                f"3. **Water Salinity & pH**: Salinity in PSU/TDS and pH in rivers, lakes, oceans, or aquifers.\n"
+                f"4. **Soil Health & Quality**: Fertilizer needs, pH adjustments, and moisture dynamics."
             )
 
         return {

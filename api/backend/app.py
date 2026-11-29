@@ -207,16 +207,16 @@ def building_suitability():
     score = max(0, min(100, score))
 
     if score >= 70:
-        rating = "✅ HIGHLY SUITABLE"; rating_color = "green"
+        rating = "HIGHLY SUITABLE"; rating_color = "green"
         recommendation = "Favorable geotechnical and environmental conditions. Low disaster risk. Proceed with standard architectural planning and municipal permits."
     elif score >= 50:
-        rating = "⚠️ MODERATELY SUITABLE"; rating_color = "orange"
+        rating = "MODERATELY SUITABLE"; rating_color = "orange"
         recommendation = "Construction is feasible with mandatory engineering precautions: raised plinth against flooding, waterproof tanking, and structural bearing plate load testing."
     elif score >= 25:
-        rating = "⚠️ HIGH RISK / LOW SUITABILITY"; rating_color = "orange"
+        rating = "HIGH RISK / LOW SUITABILITY"; rating_color = "orange"
         recommendation = "Significant environmental hazards detected (factory pollution, water table or soil liquefaction risk). Requires specialized deep piling and environmental clearance."
     else:
-        rating = "❌ NOT SUITABLE / HIGH HAZARD"; rating_color = "red"
+        rating = "NOT SUITABLE / HIGH HAZARD"; rating_color = "red"
         recommendation = "Construction not recommended due to critical hazards (open water, industrial toxicity, or severe foundation failure risks)."
 
     foundation_type = (

@@ -95,7 +95,7 @@ def init_db():
             cost_per_ha REAL NOT NULL,
             curcumin_or_brix_quality TEXT,
             specialty_desc TEXT NOT NULL,
-            crop_emoji TEXT DEFAULT '🌾',
+            crop_emoji TEXT DEFAULT '',
             climate_zone TEXT DEFAULT 'Temperate',
             optimal_temp_min REAL DEFAULT 15.0,
             optimal_temp_max REAL DEFAULT 30.0,
@@ -127,7 +127,7 @@ def init_db():
                 cost_per_ha REAL NOT NULL,
                 curcumin_or_brix_quality TEXT,
                 specialty_desc TEXT NOT NULL,
-                crop_emoji TEXT DEFAULT '🌾',
+                crop_emoji TEXT DEFAULT '',
                 climate_zone TEXT DEFAULT 'Temperate',
                 optimal_temp_min REAL DEFAULT 15.0,
                 optimal_temp_max REAL DEFAULT 30.0,
@@ -145,8 +145,8 @@ def init_db():
                     "Rich red sandy loam with KRS perennial canal fertigation",
                     6.2, 7.5, 82.0, 48.0, 1650.0,
                     "Sucrose Recovery 11.2% / Ragi Calcium Density 344mg/100g",
-                    "Mandya is Karnataka's sugar capital and ragi bowl. Perennial KRS reservoir canal irrigation and red loamy soils produce world-class sugarcane biomass reaching 82.0 T/Ha and drought-hardy nutritious finger millet.",
-                    "🎋", "Tropical Irrigated River Basin", 22.0, 34.0, 720.0
+                    "Mandya is Karnataka's sugar capital and ragi bowl. Perennial KRS reservoir canal irrigation and red loamy soils produce comprehensive sugarcane biomass reaching 82.0 T/Ha and drought-hardy nutritious finger millet.",
+                    "", "Tropical Irrigated River Basin", 22.0, 34.0, 720.0
                 ),
                 (
                     "Chikkamagaluru", "India", 13.3153, 75.7754,
@@ -155,7 +155,7 @@ def init_db():
                     5.4, 6.2, 2.8, 3800.0, 2900.0,
                     "Cupping Score 86+ Specialty Grade / Bright Floral Citrus Acidity",
                     "The historic cradle of Indian coffee in the Baba Budan Giri mist hills. High altitudes (1100-1400m), double-canopy shade, and organic forest soils produce internationally celebrated high-cupping Arabica coffee.",
-                    "☕", "Montane Subtropical Mist Valley", 14.0, 26.0, 1850.0
+                    "", "Montane Subtropical Mist Valley", 14.0, 26.0, 1850.0
                 ),
                 (
                     "Shimoga", "India", 13.9299, 75.5681,
@@ -164,7 +164,7 @@ def init_db():
                     5.6, 6.8, 3.4, 4200.0, 2700.0,
                     "Tannin Density 18% / Heavy Bunch Bearing Index",
                     "Western Ghats Malnad foothills with heavy southwest monsoon rainfall and well-drained terraced laterite soils yield premium chewable Thirthahalli commercial Arecanut at 3.4 T/Ha.",
-                    "🌴", "Tropical Malnad Foothills", 20.0, 33.0, 2200.0
+                    "", "Tropical Malnad Foothills", 20.0, 33.0, 2200.0
                 ),
                 (
                     "Dharwad", "India", 15.4589, 75.0078,
@@ -173,7 +173,7 @@ def init_db():
                     6.8, 7.9, 3.2, 890.0, 820.0,
                     "Staple Length 36mm / Protein Content 41.5%",
                     "North Karnataka Deccan plateau with moisture-retentive black cotton vertisols delivers bumper yields of export-quality extra-long staple hybrid cotton and protein-packed soybeans.",
-                    "☁️", "Deccan Semi-Arid Plateau", 21.0, 36.0, 740.0
+                    "", "Deccan Semi-Arid Plateau", 21.0, 36.0, 740.0
                 ),
                 (
                     "Konaseema", "India", 16.9891, 82.2475,
@@ -182,7 +182,7 @@ def init_db():
                     6.2, 7.4, 6.8, 380.0, 1150.0,
                     "Grain Slenderness Ratio 3.2 / 135 nuts/palm/year",
                     "Godavari deltaic irrigation paradise. Perennial river network and nutrient-laden delta sediment deliver premium superfine Samba Mahsuri rice at 6.8 T/Ha and thriving coastal coconut groves.",
-                    "🍚", "Deltaic Alluvial Fertile Granary", 24.0, 36.0, 1150.0
+                    "", "Deltaic Alluvial Fertile Granary", 24.0, 36.0, 1150.0
                 ),
                 (
                     "Anantapur", "India", 14.6819, 77.6006,
@@ -191,7 +191,7 @@ def init_db():
                     6.0, 7.6, 2.6, 920.0, 750.0,
                     "Oil Yield 50.2% / High Kernel Weight 42g/100 seeds",
                     "Drought-hardy Rayalaseema plateau with intense solar irradiance and gravelly soil ideally suited for deep-taproot nitrogen-fixing Kadiri groundnuts and sweet citrus orchards.",
-                    "🥜", "Semi-Arid Drought Plateau", 23.0, 39.0, 520.0
+                    "", "Semi-Arid Drought Plateau", 23.0, 39.0, 520.0
                 ),
                 (
                     "Warangal", "India", 17.9689, 79.5941,
@@ -200,7 +200,7 @@ def init_db():
                     6.5, 7.8, 3.6, 820.0, 780.0,
                     "Lint Shelling Ratio 35.5% / High Kernel Starch 72%",
                     "Telangana agro-belt supported by Godavari lift irrigation channels producing high-yield long-staple cotton and poultry-grade hybrid maize.",
-                    "☁️", "Tropical Semi-Arid Agro Plains", 22.0, 37.0, 840.0
+                    "", "Tropical Semi-Arid Agro Plains", 22.0, 37.0, 840.0
                 ),
                 (
                     "Kottayam", "India", 9.5916, 76.5222,
@@ -209,7 +209,7 @@ def init_db():
                     5.0, 6.2, 2.4, 2100.0, 1400.0,
                     "Dry Rubber Content 34% / Starch Purity 88%",
                     "Kerala rubber capital accounting for India's highest natural latex output. Steady tropical humidity, warm temperatures, and terraced laterite hill slopes promote optimal latex flow at 2.4 T/Ha.",
-                    "🌳", "Humid Tropical Plantation Belt", 23.0, 34.0, 2800.0
+                    "", "Humid Tropical Plantation Belt", 23.0, 34.0, 2800.0
                 ),
                 (
                     "Kuttanad", "India", 9.4981, 76.3388,
@@ -218,7 +218,7 @@ def init_db():
                     5.5, 7.0, 3.2, 850.0, 950.0,
                     "Organic Micronutrient-Dense / Salinity Tolerant up to 8 dS/m",
                     "Globally Important Agricultural Heritage System (GIAHS) practiced 1.5 to 2 meters below sea level where organic rice cultivation alternates with marine prawn farming in backwater lagoons.",
-                    "🍚", "Sub-Sea-Level Coastal Wetland", 24.0, 33.0, 2900.0
+                    "", "Sub-Sea-Level Coastal Wetland", 24.0, 33.0, 2900.0
                 ),
                 (
                     "Provence", "France", 44.2000, 4.8000,
@@ -227,7 +227,7 @@ def init_db():
                     6.8, 8.2, 4.5, 2600.0, 2200.0,
                     "Essential Oil Ester Content 42% / Deep Tannin Anthocyanins",
                     "Sun-drenched hills of Provence with intense Mediterranean light and limestone soils producing world-famous aromatic AOP lavender oil and concentrated Rhône Syrah red wines.",
-                    "🌸", "Mediterranean Sun-Drenched Hills", 12.0, 31.0, 620.0
+                    "", "Mediterranean Sun-Drenched Hills", 12.0, 31.0, 620.0
                 ),
                 (
                     "Campania", "Italy", 40.8518, 14.2681,
@@ -236,7 +236,7 @@ def init_db():
                     6.0, 7.2, 58.0, 380.0, 3100.0,
                     "Low Seed Ratio / High Dry Matter / Intense Sweet Savory Balance",
                     "Vesuvius volcanic soil rich in potassium and Mediterranean coastal breezes produce world-standard San Marzano DOP plum tomatoes and thick-rinded Sorrento lemons.",
-                    "🍅", "Volcanic Mediterranean Coastal Plain", 14.0, 32.0, 780.0
+                    "", "Volcanic Mediterranean Coastal Plain", 14.0, 32.0, 780.0
                 ),
                 (
                     "Valencia", "Spain", 39.4699, -0.3763,
@@ -245,7 +245,7 @@ def init_db():
                     6.5, 7.8, 38.0, 420.0, 2800.0,
                     "High Juice 52% / High Amylose Bomba Absorption Ratio 1:3",
                     "The historic Huerta of Valencia watered by Turia irrigation ditches producing sweet thin-skinned Valencia oranges at 38 T/Ha and round Bomba rice for traditional paella.",
-                    "🍊", "Mediterranean Coastal Huerta", 13.0, 33.0, 510.0
+                    "", "Mediterranean Coastal Huerta", 13.0, 33.0, 510.0
                 ),
                 # ==========================================
                 # INDIA & SOUTH ASIA
@@ -257,7 +257,7 @@ def init_db():
                     6.5, 7.5, 28.5, 1850.0, 3400.0,
                     "Curcumin 4.5% - 5.2% (GI Tagged Grade A)",
                     "Erode is the world-famous Yellow City. Optimal Bhavani river silt, warm tropical humidity, and disciplined drip irrigation produce world-record curcumin density and 28.5 T/Ha peak fresh rhizome yield.",
-                    "🌿", "Tropical Humid Basin", 24.0, 35.0, 750.0
+                    "", "Tropical Humid Basin", 24.0, 35.0, 750.0
                 ),
                 (
                     "Kashmir", "India", 34.0837, 74.7973,
@@ -266,7 +266,7 @@ def init_db():
                     6.0, 6.8, 26.0, 1100.0, 4200.0,
                     "Soluble Solids Brix 14.5° / Crisp Flesh with High Anthocyanin",
                     "Highland alpine valley chilling requirements (>1200 hrs <7°C) guarantee vibrant crimson fruit coloration, crisp crunch, and 26.0 T/Ha orchard yield.",
-                    "🍎", "Alpine Temperate Highland", 8.0, 24.0, 850.0
+                    "", "Alpine Temperate Highland", 8.0, 24.0, 850.0
                 ),
                 (
                     "Coimbatore", "India", 11.0168, 76.9558,
@@ -274,8 +274,8 @@ def init_db():
                     "Deep red-clay loam with Siruvani river perennial irrigation",
                     6.5, 7.8, 88.5, 44.0, 1700.0,
                     "Sucrose Recovery 11.5% / High Fiber / 140 nuts/palm/yr",
-                    "Kongu region with Siruvani and Bhavani canal network achieves world-class sugarcane biomass reaching 88.5 T/Ha and thriving tall coconut groves.",
-                    "🌴", "Tropical Agricultural Basin", 22.0, 34.0, 680.0
+                    "Kongu region with Siruvani and Bhavani canal network achieves comprehensive sugarcane biomass reaching 88.5 T/Ha and thriving tall coconut groves.",
+                    "", "Tropical Agricultural Basin", 22.0, 34.0, 680.0
                 ),
                 (
                     "Nilgiris", "India", 11.4102, 76.6950,
@@ -284,7 +284,7 @@ def init_db():
                     4.5, 5.5, 3.6, 3400.0, 2900.0,
                     "High Theaflavins / Bright Cup Golden Liquor / Floral Aroma",
                     "Continuous hill station mist, high elevation, and acidic soil pH produce exquisite Nilgiri frosty orthodox tea and shade-grown Arabica coffee at 3.6 T/Ha.",
-                    "🍵", "Montane Subtropical Mist", 12.0, 22.0, 1600.0
+                    "", "Montane Subtropical Mist", 12.0, 22.0, 1600.0
                 ),
                 (
                     "Thanjavur", "India", 10.7870, 79.1378,
@@ -293,7 +293,7 @@ def init_db():
                     6.0, 7.5, 7.2, 440.0, 1200.0,
                     "High Amylose 24% / Extra Fine Grain Elongation",
                     "Cauvery delta low-lying fertile wetland floodplain with shallow groundwater and canal irrigation sustains record paddy yields of 7.2 T/Ha.",
-                    "🍚", "Deltaic Tropical Floodplain", 24.0, 36.0, 1100.0
+                    "", "Deltaic Tropical Floodplain", 24.0, 36.0, 1100.0
                 ),
                 (
                     "Theni", "India", 10.0104, 77.4768,
@@ -302,7 +302,7 @@ def init_db():
                     6.2, 7.5, 48.0, 320.0, 4800.0,
                     "High Potassium / Fruit Bunch Weight 28-34 kg",
                     "Perennial riparian alluvial belt with high tropical sunshine and humidity supporting heavy-yielding commercial banana bunches at 48.0 T/Ha.",
-                    "🍌", "Tropical Riparian Belt", 24.0, 36.0, 850.0
+                    "", "Tropical Riparian Belt", 24.0, 36.0, 850.0
                 ),
                 (
                     "Nagpur", "India", 21.1458, 79.0882,
@@ -311,7 +311,7 @@ def init_db():
                     6.5, 7.8, 24.0, 650.0, 3200.0,
                     "Brix-to-Acid Ratio 12:1 / Thin Loose Peeling Rind",
                     "Vidarbha black soils and dry subtropical winters deliver sweet-tart Nagpur Santra mandarins with abundant juice content at 24.0 T/Ha.",
-                    "🍊", "Subtropical Semi-Arid", 18.0, 36.0, 880.0
+                    "", "Subtropical Semi-Arid", 18.0, 36.0, 880.0
                 ),
                 (
                     "Guntur", "India", 16.3067, 80.4365,
@@ -320,7 +320,7 @@ def init_db():
                     6.2, 7.5, 5.2, 2800.0, 2600.0,
                     "Pungency 35,000–40,000 Scoville Heat Units (SHU)",
                     "High solar radiation and deep delta clay produce intense fiery red pigmentation and peak dried pod yields of 5.2 T/Ha.",
-                    "🌶️", "Tropical Delta Semi-Arid", 22.0, 38.0, 750.0
+                    "", "Tropical Delta Semi-Arid", 22.0, 38.0, 750.0
                 ),
                 (
                     "Punjab", "India", 30.9010, 75.8573,
@@ -329,7 +329,7 @@ def init_db():
                     6.8, 7.6, 6.8, 320.0, 680.0,
                     "Grain Protein 12.8% / Extra Long Slender Kernels",
                     "Fertile alluvial plains with cool rabi winter temperatures yield bumper wheat crops at 6.8 T/Ha and fragrant Basmati export paddy.",
-                    "🌾", "Indo-Gangetic Temperate Granary", 10.0, 32.0, 650.0
+                    "", "Indo-Gangetic Temperate Granary", 10.0, 32.0, 650.0
                 ),
                 (
                     "Wayanad", "India", 11.6854, 76.1320,
@@ -338,7 +338,7 @@ def init_db():
                     5.2, 6.4, 3.2, 6200.0, 3500.0,
                     "Piperine 6.2% / Essential Volatile Oils 3.8%",
                     "High-elevation Western Ghats agroforestry with southwest monsoon rains yields premium black pepper and aromatic green cardamom.",
-                    "🌿", "Tropical Montane Rainforest", 18.0, 28.0, 2400.0
+                    "", "Tropical Montane Rainforest", 18.0, 28.0, 2400.0
                 ),
                 (
                     "Saurashtra", "India", 21.5222, 70.4579,
@@ -347,7 +347,7 @@ def init_db():
                     6.2, 7.8, 3.4, 850.0, 850.0,
                     "Oil Content 49.5% / High Kernel Shelling 74%",
                     "Warm semi-arid climate with well-drained sandy loam makes Saurashtra the peanut capital of India, achieving 3.4 T/Ha with high oil yield.",
-                    "🥜", "Semi-Arid Coastal Plains", 22.0, 38.0, 580.0
+                    "", "Semi-Arid Coastal Plains", 22.0, 38.0, 580.0
                 ),
                 (
                     "Nashik", "India", 19.9975, 73.7898,
@@ -356,7 +356,7 @@ def init_db():
                     6.5, 7.8, 22.0, 950.0, 3600.0,
                     "Soluble Solids 19° Brix / Crisp Table Texture",
                     "Sunny dry post-monsoon winters and drip fertigation deliver export-quality seedless table grapes at 22.0 T/Ha and famous pungent red onions.",
-                    "🍇", "Subtropical Deccan Plateau", 14.0, 34.0, 720.0
+                    "", "Subtropical Deccan Plateau", 14.0, 34.0, 720.0
                 ),
                 (
                     "Ratnagiri", "India", 16.9902, 73.3120,
@@ -365,7 +365,7 @@ def init_db():
                     5.5, 6.8, 14.0, 1600.0, 2800.0,
                     "Aromatics / Saffron-Gold Pulp / Brix 20.5°",
                     "Konkan coastal sea breeze and laterite soil stress produce the King of Mangoes: golden, sweet, fiberless Alphonso with exceptional aroma.",
-                    "🥭", "Coastal Tropical Humid", 20.0, 34.0, 2800.0
+                    "", "Coastal Tropical Humid", 20.0, 34.0, 2800.0
                 ),
                 (
                     "Assam", "India", 26.1445, 91.7362,
@@ -374,7 +374,7 @@ def init_db():
                     4.5, 5.5, 3.8, 3200.0, 2700.0,
                     "Malty Flavor / Rich Amber Liquor / Strong Body",
                     "Tropical lowlands with heavy monsoon rains and high humidity yield world-famous strong, malty Assam breakfast teas at 3.8 T/Ha.",
-                    "🍃", "Tropical Riverine Monsoon", 18.0, 34.0, 2100.0
+                    "", "Tropical Riverine Monsoon", 18.0, 34.0, 2100.0
                 ),
                 (
                     "Shimla", "India", 31.1048, 77.1734,
@@ -383,7 +383,7 @@ def init_db():
                     5.8, 6.8, 22.5, 1050.0, 3800.0,
                     "Crisp White Flesh / Balanced Acidity / High Chilling Hours",
                     "High-altitude Himalayan temperate climate (1800-2400m) delivers slow-ripened, flavorful, aromatic Royal Delicious apples at 22.5 T/Ha.",
-                    "🍏", "Himalayan Alpine Temperate", 5.0, 22.0, 1150.0
+                    "", "Himalayan Alpine Temperate", 5.0, 22.0, 1150.0
                 ),
                 (
                     "Coorg", "India", 12.4244, 75.7382,
@@ -392,7 +392,7 @@ def init_db():
                     5.2, 6.3, 2.8, 4100.0, 3200.0,
                     "Mild Acidity / Notes of Wild Citrus & Cocoa",
                     "Western Ghats shade canopy agroforestry preserves ecology while cultivating high-elevation washed specialty coffee beans at 2.8 T/Ha.",
-                    "☕", "Montane Rainforest Agroforestry", 16.0, 28.0, 2200.0
+                    "", "Montane Rainforest Agroforestry", 16.0, 28.0, 2200.0
                 ),
                 (
                     "Pakistan Punjab", "Pakistan", 31.5204, 74.3587,
@@ -401,7 +401,7 @@ def init_db():
                     7.0, 7.8, 5.6, 480.0, 850.0,
                     "Extra Kernel Elongation Ratio 2.0x / Fragrant 2-AP",
                     "Indus river canal irrigation and warm dry ripening season produce long slender fragrant Super Kernel Basmati rice and high-yield cotton.",
-                    "🌾", "Subtropical Canal-Irrigated Plain", 12.0, 36.0, 520.0
+                    "", "Subtropical Canal-Irrigated Plain", 12.0, 36.0, 520.0
                 ),
                 (
                     "Sylhet", "Bangladesh", 24.8949, 91.8687,
@@ -410,7 +410,7 @@ def init_db():
                     5.8, 7.0, 6.4, 380.0, 920.0,
                     "Silky Golden Fiber Strength / High Milling Recovery",
                     "Rich Meghna and Surma river delta plain with heavy monsoon rainfall sustains double-cropped wetland rice (6.4 T/Ha) and lustrous golden jute.",
-                    "🌾", "Tropical Wetland Delta", 22.0, 35.0, 2600.0
+                    "", "Tropical Wetland Delta", 22.0, 35.0, 2600.0
                 ),
                 (
                     "Nuwara Eliya", "Sri Lanka", 6.9497, 80.7891,
@@ -419,7 +419,7 @@ def init_db():
                     4.5, 5.5, 3.2, 4200.0, 3100.0,
                     "Delicate Golden Liquor / Champagne of Ceylon Teas",
                     "Montane elevations above 1900m with cool misty winds produce the rarest, floral, light golden Ceylon high-grown tea at 3.2 T/Ha.",
-                    "🍵", "Highland Tropical Mist", 10.0, 20.0, 2200.0
+                    "", "Highland Tropical Mist", 10.0, 20.0, 2200.0
                 ),
 
                 # ==========================================
@@ -432,7 +432,7 @@ def init_db():
                     6.0, 7.0, 11.8, 260.0, 820.0,
                     "Starch 72% / Protein 36% in Soybean",
                     "Deep glacial till and optimal summer warmth and humidity make Iowa the global leader in grain corn yields at 11.8 T/Ha.",
-                    "🌽", "Humid Continental Prairie", 15.0, 30.0, 890.0
+                    "", "Humid Continental Prairie", 15.0, 30.0, 890.0
                 ),
                 (
                     "Salinas Valley", "United States", 36.6777, -121.6555,
@@ -441,7 +441,7 @@ def init_db():
                     5.8, 6.8, 28.4, 2400.0, 14500.0,
                     "Soluble Solids Brix 9.8° / High Vitamin C",
                     "Pacific maritime fog, mild cool sunny days, and automated drip fertigation produce the world's most productive strawberry yields at 28.4 T/Ha.",
-                    "🍓", "Coastal Mediterranean Marine Layer", 12.0, 24.0, 420.0
+                    "", "Coastal Mediterranean Marine Layer", 12.0, 24.0, 420.0
                 ),
                 (
                     "Central Valley Fresno", "United States", 36.7468, -119.7726,
@@ -450,7 +450,7 @@ def init_db():
                     6.5, 7.8, 3.2, 4800.0, 3800.0,
                     "Kernel Crackout 68% / High Oleic Healthy Fat",
                     "Abundant Mediterranean sunshine, cool winter dormant hours, and precision drip irrigation power the world's premier almond orchards at 3.2 T/Ha kernel yield.",
-                    "🌰", "Mediterranean Irrigated Basin", 12.0, 36.0, 320.0
+                    "", "Mediterranean Irrigated Basin", 12.0, 36.0, 320.0
                 ),
                 (
                     "Yakima Valley", "United States", 46.6021, -120.5059,
@@ -459,7 +459,7 @@ def init_db():
                     6.2, 7.2, 28.0, 1250.0, 4600.0,
                     "Brix 15.0° / High Crispness / Alpha Acids 12%",
                     "Sunny arid days and cool mountain nights combined with glacier-fed river irrigation produce world-famous crisp, juicy apples and aromatic hops.",
-                    "🍎", "Semi-Arid Irrigated Valley", 8.0, 28.0, 240.0
+                    "", "Semi-Arid Irrigated Valley", 8.0, 28.0, 240.0
                 ),
                 (
                     "Snake River Plain", "United States", 43.6150, -116.2023,
@@ -468,7 +468,7 @@ def init_db():
                     5.5, 6.5, 46.0, 220.0, 3400.0,
                     "High Specific Gravity 1.085 / Ideal French Fry Solids",
                     "Warm summer days, cold mountain nights, and porous volcanic soil allow Idaho Russet potatoes to reach record yields of 46.0 T/Ha.",
-                    "🥔", "High Desert Volcanic Basin", 10.0, 30.0, 280.0
+                    "", "High Desert Volcanic Basin", 10.0, 30.0, 280.0
                 ),
                 (
                     "Kansas Wheat Belt", "United States", 38.5266, -96.7265,
@@ -477,7 +477,7 @@ def init_db():
                     6.2, 7.5, 4.8, 310.0, 520.0,
                     "Milling Protein 12.5% - 13.2% / Strong Gluten",
                     "Deep prairie silt-loam and continental winter chill produce premium hard red winter wheat for high-volume artisan bread baking.",
-                    "🌾", "Great Plains Continental Semi-Arid", 8.0, 32.0, 680.0
+                    "", "Great Plains Continental Semi-Arid", 8.0, 32.0, 680.0
                 ),
                 (
                     "Florida Citrus Belt", "United States", 28.0395, -81.9498,
@@ -486,7 +486,7 @@ def init_db():
                     6.0, 7.0, 32.0, 580.0, 4200.0,
                     "Brix 11.8° / High Juice Content >55%",
                     "Subtropical warmth, high rainfall, and well-drained sandy ridges make Central Florida the global benchmark for sweet orange juice production.",
-                    "🍊", "Humid Subtropical Coast", 18.0, 33.0, 1300.0
+                    "", "Humid Subtropical Coast", 18.0, 33.0, 1300.0
                 ),
                 (
                     "Texas High Plains", "United States", 33.5779, -101.8552,
@@ -495,7 +495,7 @@ def init_db():
                     6.8, 8.2, 2.4, 1600.0, 950.0,
                     "Fiber Length 1.18 inches / High Micronaire 4.2",
                     "High solar radiation, hot days, and Ogallala aquifer drip irrigation yield resilient, high-grade export cotton fibers.",
-                    "☁️", "Semi-Arid High Plains", 16.0, 36.0, 480.0
+                    "", "Semi-Arid High Plains", 16.0, 36.0, 480.0
                 ),
                 (
                     "Georgia Peaches & Peanuts", "United States", 32.1656, -82.9001,
@@ -504,7 +504,7 @@ def init_db():
                     5.8, 6.8, 4.6, 750.0, 1100.0,
                     "Plump Kernels / Shelling 76% / High Sweetness",
                     "Long warm growing season and humid summer rains produce iconic Georgia sweet peaches and high-yield confectionery peanuts.",
-                    "🍑", "Humid Subtropical Coastal Plain", 18.0, 34.0, 1200.0
+                    "", "Humid Subtropical Coastal Plain", 18.0, 34.0, 1200.0
                 ),
                 (
                     "Napa Valley", "United States", 38.2975, -122.2869,
@@ -512,8 +512,8 @@ def init_db():
                     "Gravelly alluvial fan loams with volcanic obsidian deposits",
                     6.2, 7.4, 9.5, 3800.0, 6800.0,
                     "Soluble Solids 25.5° Brix / Deep Anthocyanins",
-                    "Warm valley afternoons, cool San Pablo Bay marine fog, and volcanic soils create prestigious world-class Napa Valley Cabernet wines.",
-                    "🍇", "Maritime Mediterranean Valley", 14.0, 30.0, 650.0
+                    "Warm valley afternoons, cool San Pablo Bay marine fog, and volcanic soils create prestigious comprehensive Napa Valley Cabernet wines.",
+                    "", "Maritime Mediterranean Valley", 14.0, 30.0, 650.0
                 ),
                 (
                     "Saskatchewan Prairie", "Canada", 52.1332, -106.6700,
@@ -522,7 +522,7 @@ def init_db():
                     6.0, 7.2, 3.2, 620.0, 540.0,
                     "Canola Seed Oil 44.5% / Gluten Index >90",
                     "Extensive northern prairie lands with long summer daylight hours yield high-oil yellow canola and hard red spring milling wheat.",
-                    "🌼", "Cool Temperate Northern Prairie", 10.0, 26.0, 420.0
+                    "", "Cool Temperate Northern Prairie", 10.0, 26.0, 420.0
                 ),
                 (
                     "Okanagan Valley", "Canada", 49.8880, -119.4960,
@@ -531,7 +531,7 @@ def init_db():
                     6.5, 7.5, 14.0, 2800.0, 5200.0,
                     "Late-Season Firm Flesh / Icewine Brix >35°",
                     "Rain-shadow microclimate with warm arid summer and cold freezing winters yields export-grade sweet cherries and internationally prized icewines.",
-                    "🍒", "Northern Temperate Rainshadow Valley", 8.0, 28.0, 380.0
+                    "", "Northern Temperate Rainshadow Valley", 8.0, 28.0, 380.0
                 ),
                 (
                     "Sinaloa Valley", "Mexico", 24.8091, -107.3940,
@@ -540,7 +540,7 @@ def init_db():
                     6.2, 7.5, 65.0, 420.0, 7200.0,
                     "Firm Pericarp / Extended Shelf Life / High Lycopene",
                     "Warm dry subtropical winter enables continuous greenhouse and raised-bed export production of fresh saladette tomatoes at 65.0 T/Ha.",
-                    "🍅", "Subtropical Coastal Irrigation", 18.0, 34.0, 620.0
+                    "", "Subtropical Coastal Irrigation", 18.0, 34.0, 620.0
                 ),
                 (
                     "Michoacán Highlands", "Mexico", 19.4210, -102.0626,
@@ -549,7 +549,7 @@ def init_db():
                     5.5, 6.8, 14.5, 2600.0, 4800.0,
                     "Dry Matter >23% / Rich Buttery Oleic Fat",
                     "Highland volcanic elevations (1600-2200m) and mild subtropical climate produce the avocado capital of the world with continuous flowering.",
-                    "🥑", "Volcanic Subtropical Highland", 14.0, 28.0, 1100.0
+                    "", "Volcanic Subtropical Highland", 14.0, 28.0, 1100.0
                 ),
                 (
                     "Jalisco Agave Basin", "Mexico", 20.6597, -103.3496,
@@ -558,7 +558,7 @@ def init_db():
                     6.0, 7.5, 18.0, 1200.0, 2400.0,
                     "Inulin Sugar Content >28% in Mature Piña",
                     "Semi-arid red volcanic soils and strong solar UV drive six-year carbohydrate accumulation in agave piñas for authentic Tequila production.",
-                    "🌵", "Semi-Arid Volcanic Plateau", 16.0, 32.0, 780.0
+                    "", "Semi-Arid Volcanic Plateau", 16.0, 32.0, 780.0
                 ),
 
                 # ==========================================
@@ -571,7 +571,7 @@ def init_db():
                     5.8, 6.6, 4.2, 540.0, 720.0,
                     "Oil 21% / High Seed Hardiness / High Protein 37%",
                     "Tropical savanna climate with reliable two-crop cycles per year (Soybean + Safrinha Corn) delivers massive grain harvests at 4.2 T/Ha.",
-                    "🫘", "Tropical Savanna Cerrado", 22.0, 35.0, 1750.0
+                    "", "Tropical Savanna Cerrado", 22.0, 35.0, 1750.0
                 ),
                 (
                     "São Paulo Paulista", "Brazil", -21.1767, -47.8208,
@@ -580,7 +580,7 @@ def init_db():
                     6.0, 7.2, 92.0, 42.0, 1800.0,
                     "Sucrose ATR 145 kg/ton / High Ethanol Recovery",
                     "Deep fertile terra roxa and abundant tropical sunshine power the global capital of bioethanol and sugarcane biomass reaching 92.0 T/Ha.",
-                    "🎋", "Subtropical Fertile Plateau", 20.0, 32.0, 1350.0
+                    "", "Subtropical Fertile Plateau", 20.0, 32.0, 1350.0
                 ),
                 (
                     "Minas Gerais", "Brazil", -19.9208, -43.9378,
@@ -589,7 +589,7 @@ def init_db():
                     5.5, 6.5, 2.6, 4200.0, 3100.0,
                     "Cupping Score >84 pts / Notes of Chocolate & Caramel",
                     "Highland plateaus (900-1300m) with dry harvest winters produce the world's largest single volume of sweet, nutty, balanced Arabica coffee.",
-                    "☕", "Tropical Highland Subtropical", 16.0, 28.0, 1450.0
+                    "", "Tropical Highland Subtropical", 16.0, 28.0, 1450.0
                 ),
                 (
                     "Bahia Cocoa Coast", "Brazil", -14.7963, -39.0494,
@@ -598,7 +598,7 @@ def init_db():
                     5.5, 6.8, 2.2, 4800.0, 2600.0,
                     "Cocoa Butter Content >54% / Deep Chocolate Aroma",
                     "Traditional Cabruca agroforestry beneath Atlantic Forest shade canopies yields rich, aromatic cacao beans at 2.2 T/Ha.",
-                    "🍫", "Tropical Atlantic Rainforest Coast", 22.0, 32.0, 1900.0
+                    "", "Tropical Atlantic Rainforest Coast", 22.0, 32.0, 1900.0
                 ),
                 (
                     "Pampas Heartland", "Argentina", -34.6037, -58.3816,
@@ -607,7 +607,7 @@ def init_db():
                     6.2, 7.2, 5.2, 340.0, 610.0,
                     "Grain Protein 12.0% / Sunflower Seed Oil >48%",
                     "Temperate plains with deep topsoil and reliable spring rains yield bumper crops of high-protein bread wheat and drought-hardy sunflowers.",
-                    "🌻", "Humid Temperate Prairie Pampas", 12.0, 28.0, 850.0
+                    "", "Humid Temperate Prairie Pampas", 12.0, 28.0, 850.0
                 ),
                 (
                     "Mendoza Foothills", "Argentina", -32.8895, -68.8458,
@@ -616,7 +616,7 @@ def init_db():
                     6.5, 7.8, 12.5, 2200.0, 4600.0,
                     "Sugar 24.5° Brix / Intense Violet Anthocyanins",
                     "High-altitude Andean desert (900-1400m) with melted snow irrigation and intense sun creates iconic dark, velvet, high-tannin Malbec wines.",
-                    "🍇", "Highland Arid Andean Oasis", 10.0, 30.0, 220.0
+                    "", "Highland Arid Andean Oasis", 10.0, 30.0, 220.0
                 ),
                 (
                     "Antioquia Coffee Axis", "Colombia", 6.2442, -75.5812,
@@ -625,7 +625,7 @@ def init_db():
                     5.2, 6.2, 2.4, 4600.0, 3200.0,
                     "Specialty Grade >86 pts / Bright Citrus Acidity",
                     "Steep Andean cloud-forest slopes with ideal rainfall and volcanic soil produce Colombia's renowned mild, hand-picked Arabica coffee.",
-                    "☕", "Equatorial Andean Cloud Forest", 16.0, 26.0, 2100.0
+                    "", "Equatorial Andean Cloud Forest", 16.0, 26.0, 2100.0
                 ),
                 (
                     "Central Valley Maipo", "Chile", -33.4489, -70.6693,
@@ -634,7 +634,7 @@ def init_db():
                     6.5, 7.8, 11.5, 2400.0, 4800.0,
                     "Spicy Berry Notes / Rich Soft Tannins",
                     "Mediterranean climate with zero phylloxera and dry summers generates intense color and complex herbal flavors in Carmenère and Cabernet.",
-                    "🍇", "Mediterranean Valleys", 12.0, 28.0, 380.0
+                    "", "Mediterranean Valleys", 12.0, 28.0, 380.0
                 ),
                 (
                     "Sacred Valley", "Peru", -13.1631, -72.5450,
@@ -643,7 +643,7 @@ def init_db():
                     6.2, 7.5, 3.2, 2800.0, 2200.0,
                     "Complete Amino Acid Profile / Protein 14.5%",
                     "High-altitude Andean clean air and glacier runoff nurture nutrient-dense ancient grain Quinoa and tender coastal green asparagus.",
-                    "🌾", "High Andean Alpine Valley", 8.0, 22.0, 620.0
+                    "", "High Andean Alpine Valley", 8.0, 22.0, 620.0
                 ),
                 (
                     "Guayas River Basin", "Ecuador", -2.1709, -79.9224,
@@ -652,7 +652,7 @@ def init_db():
                     6.0, 7.2, 52.0, 290.0, 4600.0,
                     "Floral Floral Aroma / Bunch Weight 32 kg",
                     "Year-round humid equatorial warmth and fertile river silt make Ecuador the world's leading exporter of dessert bananas and floral Arriba cacao.",
-                    "🍌", "Equatorial Tropical Floodplain", 23.0, 33.0, 1600.0
+                    "", "Equatorial Tropical Floodplain", 23.0, 33.0, 1600.0
                 ),
 
                 # ==========================================
@@ -665,7 +665,7 @@ def init_db():
                     6.8, 8.4, 6.2, 1600.0, 2100.0,
                     "Polyphenols >500 mg/kg / Oleic Acid >78%",
                     "Arid Mediterranean summers and limestone soil stress drive deep root penetration and produce premium Extra Virgin Olive Oil at 6.2 T/Ha.",
-                    "🫒", "Mediterranean Calcareous Hills", 12.0, 36.0, 480.0
+                    "", "Mediterranean Calcareous Hills", 12.0, 36.0, 480.0
                 ),
                 (
                     "Valencia Coast", "Spain", 39.4699, -0.3763,
@@ -674,7 +674,7 @@ def init_db():
                     6.5, 7.8, 34.0, 520.0, 3800.0,
                     "Brix 12.5° / Balanced Sweet Tart Juice",
                     "Balmy Mediterranean coastal breezes and historic acequia irrigation produce Spain's world-famous fragrant sweet table oranges.",
-                    "🍊", "Coastal Mediterranean", 14.0, 32.0, 510.0
+                    "", "Coastal Mediterranean", 14.0, 32.0, 510.0
                 ),
                 (
                     "Bordeaux Viticulture", "France", 44.8378, -0.5792,
@@ -683,7 +683,7 @@ def init_db():
                     6.5, 7.8, 12.0, 2800.0, 5200.0,
                     "Sugar 22° Brix / Rich Tannin & Phenolic Ripeness",
                     "Oceanic temperate climate and gravel soils reflect solar heat to vines, yielding prestigious grand cru wine grapes.",
-                    "🍇", "Oceanic Temperate Viticulture", 11.0, 26.0, 780.0
+                    "", "Oceanic Temperate Viticulture", 11.0, 26.0, 780.0
                 ),
                 (
                     "Champagne", "France", 49.2583, 4.0317,
@@ -692,7 +692,7 @@ def init_db():
                     7.0, 8.2, 11.0, 4200.0, 6800.0,
                     "High Natural Acidity / Delicate Mineral Aromas",
                     "Cool northern marginal climate and deep chalk subterranean cellars yield world-revered sparkling Champagne wine grapes.",
-                    "🍾", "Cool Northern Oceanic", 8.0, 24.0, 720.0
+                    "", "Cool Northern Oceanic", 8.0, 24.0, 720.0
                 ),
                 (
                     "Beauce Granary", "France", 48.4468, 1.4892,
@@ -701,7 +701,7 @@ def init_db():
                     6.5, 7.5, 8.2, 280.0, 890.0,
                     "Grain Protein 11.8% / Excellent Baking Volume",
                     "Known as the Granary of France, the Beauce plain's deep silt soils deliver high-yielding winter wheat harvests at 8.2 T/Ha.",
-                    "🌾", "Temperate Oceanic Loess Plain", 8.0, 25.0, 640.0
+                    "", "Temperate Oceanic Loess Plain", 8.0, 25.0, 640.0
                 ),
                 (
                     "Tuscany", "Italy", 43.7696, 11.2558,
@@ -710,7 +710,7 @@ def init_db():
                     6.8, 7.8, 8.8, 2600.0, 4600.0,
                     "High Polyphenols / High Anthocyanins / Chianti DOCG",
                     "Gentle rolling hills with galestro soil stress and Tuscan sunshine yield iconic Chianti Classico wine grapes and pungent green olive oil.",
-                    "🍇", "Sub-Mediterranean Rolling Hills", 11.0, 30.0, 680.0
+                    "", "Sub-Mediterranean Rolling Hills", 11.0, 30.0, 680.0
                 ),
                 (
                     "Po Valley", "Italy", 44.4949, 11.3426,
@@ -719,7 +719,7 @@ def init_db():
                     6.2, 7.4, 72.0, 380.0, 6200.0,
                     "High Solid Content / Plump Carnaroli Starch Center",
                     "Abundant water from alpine runoff and fertile Po delta silt power Italy's culinary heartland: premium risotto rice and sweet plum tomatoes.",
-                    "🍅", "Sub-Continental River Floodplain", 10.0, 30.0, 820.0
+                    "", "Sub-Continental River Floodplain", 10.0, 30.0, 820.0
                 ),
                 (
                     "Bavaria Hallertau", "Germany", 48.5500, 11.7167,
@@ -728,7 +728,7 @@ def init_db():
                     6.0, 7.2, 2.8, 5400.0, 3600.0,
                     "Alpha Acids 4.5% / Delicate Noble Hop Aroma",
                     "The Hallertau is the world's largest contiguous hop-growing region, producing quintessential noble hops for Bavarian brewing tradition.",
-                    "🍺", "Central European Continental", 8.0, 24.0, 760.0
+                    "", "Central European Continental", 8.0, 24.0, 760.0
                 ),
                 (
                     "Westland", "Netherlands", 51.9967, 4.2208,
@@ -737,7 +737,7 @@ def init_db():
                     5.8, 6.4, 85.0, 1800.0, 32000.0,
                     "Zero Pesticide Residue / High Brix >8.5°",
                     "World leader in high-tech geothermal CEA greenhouses, achieving unmatched yields of sweet peppers and tomatoes with 95% less water.",
-                    "🫑", "High-Tech Controlled Environment", 18.0, 24.0, 820.0
+                    "", "High-Tech Controlled Environment", 18.0, 24.0, 820.0
                 ),
                 (
                     "East Anglia", "United Kingdom", 52.2405, 0.7132,
@@ -746,7 +746,7 @@ def init_db():
                     6.5, 7.5, 7.8, 290.0, 1150.0,
                     "Low Nitrogen Grain <1.5% / Superb Malting Quality",
                     "Driest and sunniest region in the UK, East Anglia produces legendary Maris Otter brewing barley and crisp Maris Piper baking potatoes.",
-                    "🥔", "Temperate Maritime Plain", 8.0, 22.0, 580.0
+                    "", "Temperate Maritime Plain", 8.0, 22.0, 580.0
                 ),
                 (
                     "Mazovia Plain", "Poland", 52.2297, 21.0122,
@@ -755,7 +755,7 @@ def init_db():
                     5.5, 6.8, 5.4, 210.0, 560.0,
                     "Cold-Hardy Starch / High Fiber Crisp Fruit",
                     "Cold continental winters and sandy-loam soils produce Europe's primary winter rye crop and massive crisp apple orchards.",
-                    "🌾", "Central European Continental", 6.0, 24.0, 550.0
+                    "", "Central European Continental", 6.0, 24.0, 550.0
                 ),
                 (
                     "Chernozem Steppe", "Ukraine", 49.9935, 36.2304,
@@ -764,7 +764,7 @@ def init_db():
                     6.5, 7.5, 7.2, 290.0, 620.0,
                     "Protein 13.5% / High Gluten W>280 / Sunflower Oil 50%",
                     "The legendary fertile Black Earth (Chernozem) belt yields bumper harvests of high-protein bread wheat and vast golden sunflower fields.",
-                    "🌻", "Temperate Continental Chernozem", 8.0, 28.0, 540.0
+                    "", "Temperate Continental Chernozem", 8.0, 28.0, 540.0
                 ),
                 (
                     "Peloponnese", "Greece", 37.5079, 22.3730,
@@ -773,7 +773,7 @@ def init_db():
                     6.8, 8.2, 5.8, 1850.0, 2200.0,
                     "Deep Purple Skin / Rich Fleshy Texture / High Antioxidants",
                     "Intense Aegean sun and rugged limestone terrain yield the world's most prized table olives: almond-shaped, savory PDO Kalamata olives.",
-                    "🫒", "Mediterranean Sun-Drenched", 14.0, 36.0, 480.0
+                    "", "Mediterranean Sun-Drenched", 14.0, 36.0, 480.0
                 ),
                 (
                     "Alentejo", "Portugal", 38.5714, -7.9135,
@@ -782,7 +782,7 @@ def init_db():
                     6.0, 7.5, 4.5, 2200.0, 1600.0,
                     "Elasticity / Impermeable Natural Cork Suberin",
                     "The Montado agroforestry ecosystem sustains sustainable cork bark harvesting alongside drought-resilient Portuguese Galega olive groves.",
-                    "🫒", "Mediterranean Semi-Arid", 14.0, 36.0, 540.0
+                    "", "Mediterranean Semi-Arid", 14.0, 36.0, 540.0
                 ),
                 (
                     "Rogaland Coastal", "Norway", 58.9699, 5.7331,
@@ -791,7 +791,7 @@ def init_db():
                     5.2, 6.2, 4.8, 320.0, 720.0,
                     "High Beta-Glucan Soluble Fiber / Rich Vitamin C",
                     "Mild oceanic coastal winters and long sub-arctic summer days support hardy Norwegian oat cultivation and wild moorland cloudberries.",
-                    "🥣", "Sub-Arctic Maritime", 6.0, 18.0, 1250.0
+                    "", "Sub-Arctic Maritime", 6.0, 18.0, 1250.0
                 ),
 
                 # ==========================================
@@ -804,7 +804,7 @@ def init_db():
                     6.0, 6.8, 6.5, 1400.0, 2200.0,
                     "Superb Gloss / Natural Sweetness / High Stickiness",
                     "Pure mineral snowmelt from Mount Tanigawa and dramatic day-night temperature swings yield Japan's most celebrated Koshihikari table rice.",
-                    "🍙", "Temperate Snowmelt Coastal Basin", 12.0, 28.0, 1600.0
+                    "", "Temperate Snowmelt Coastal Basin", 12.0, 28.0, 1600.0
                 ),
                 (
                     "Shizuoka Tea", "Japan", 34.9756, 138.3828,
@@ -813,7 +813,7 @@ def init_db():
                     4.8, 5.8, 3.4, 5200.0, 4200.0,
                     "Rich Umami / High Theanine / Vibrant Emerald Green",
                     "Mount Fuji spring water, constant Pacific mountain fog, and acidic volcanic slopes yield Japan's green tea capital and pure tatami wasabi.",
-                    "🍵", "Humid Subtropical Coastal Hills", 12.0, 26.0, 2200.0
+                    "", "Humid Subtropical Coastal Hills", 12.0, 26.0, 2200.0
                 ),
                 (
                     "Aomori Orchards", "Japan", 40.8244, 140.7400,
@@ -822,7 +822,7 @@ def init_db():
                     5.8, 6.8, 28.0, 1800.0, 5200.0,
                     "Honey Core (Mitsu) / Brix 16.0° / Crisp Dense Flesh",
                     "Extreme chilling hours and traditional Japanese unbagged canopy pruning nurture world-famous sweet, honey-cored Sun Fuji apples at 28.0 T/Ha.",
-                    "🍎", "Northern Temperate Maritime", 8.0, 24.0, 1100.0
+                    "", "Northern Temperate Maritime", 8.0, 24.0, 1100.0
                 ),
                 (
                     "Hokkaido Tokachi", "Japan", 42.9239, 143.1966,
@@ -831,7 +831,7 @@ def init_db():
                     6.0, 7.2, 65.0, 110.0, 2600.0,
                     "Sucrose 17.5% / Smooth Buttery May Queen Texture",
                     "Cool northern summers and expansive Tokachi plains make Hokkaido Japan's agricultural powerhouse for domestic sugar beet and specialty potatoes.",
-                    "🥔", "Sub-Boreal Northern Plain", 8.0, 24.0, 920.0
+                    "", "Sub-Boreal Northern Plain", 8.0, 24.0, 920.0
                 ),
                 (
                     "Hunan Yangtze", "China", 28.2282, 112.9388,
@@ -840,7 +840,7 @@ def init_db():
                     5.8, 7.0, 12.2, 420.0, 1600.0,
                     "Amylose 18% / High Solar Conversion Efficiency",
                     "The cradle of Father of Rice Yuan Longping: fertile Dongting basin subtropical warmth and abundant water achieve record hybrid yields of 12.2 T/Ha.",
-                    "🍚", "Humid Subtropical Lake Floodplain", 18.0, 34.0, 1450.0
+                    "", "Humid Subtropical Lake Floodplain", 18.0, 34.0, 1450.0
                 ),
                 (
                     "Henan Plain", "China", 34.7466, 113.6253,
@@ -849,7 +849,7 @@ def init_db():
                     7.0, 8.0, 7.4, 310.0, 780.0,
                     "High Gluten Quality / High Allicin Compound Density",
                     "China's major breadbasket on the Yellow River plain yields bumper winter wheat crops and spicy export-grade Jinxiang white garlic.",
-                    "🧄", "Warm Temperate Loess Plain", 10.0, 30.0, 620.0
+                    "", "Warm Temperate Loess Plain", 10.0, 30.0, 620.0
                 ),
                 (
                     "Xinjiang Tarim", "China", 41.7259, 86.1746,
@@ -858,7 +858,7 @@ def init_db():
                     7.5, 8.5, 3.8, 1950.0, 1600.0,
                     "Fiber Length >36mm / Melon Brix >15°",
                     "Intense desert sun (>3000 hrs/yr), high day-night thermal swings, and snowmelt drip produce premium silky cotton and legendary sweet Hami melons.",
-                    "☁️", "Hyper-Arid Inland Desert Oasis", 14.0, 38.0, 85.0
+                    "", "Hyper-Arid Inland Desert Oasis", 14.0, 38.0, 85.0
                 ),
                 (
                     "Yunnan Highlands", "China", 22.7877, 100.9739,
@@ -867,7 +867,7 @@ def init_db():
                     4.5, 5.8, 2.6, 6800.0, 3400.0,
                     "Post-Fermentation Smoothness / Notes of Camphor & Dried Fruit",
                     "Ancient tea mountains (1400-2000m) with perpetual mist produce treasured fermented Pu-erh cake teas and thriving specialty Catimor coffee.",
-                    "🍵", "Montane Subtropical Plateau", 14.0, 26.0, 1550.0
+                    "", "Montane Subtropical Plateau", 14.0, 26.0, 1550.0
                 ),
                 (
                     "Fujian Wuyi", "China", 27.7554, 118.0366,
@@ -876,7 +876,7 @@ def init_db():
                     4.8, 5.6, 2.2, 9500.0, 4800.0,
                     "Yan Yun (Rock Mineral Bone) / Long Floral Aftertaste",
                     "UNESCO Wuyi mountain cliffs create unique microclimates yielding legendary Da Hong Pao Rock Oolong tea with unmatched mineral complexity.",
-                    "🍃", "Subtropical Montane Gorge", 16.0, 28.0, 1900.0
+                    "", "Subtropical Montane Gorge", 16.0, 28.0, 1900.0
                 ),
                 (
                     "Mekong Delta", "Vietnam", 10.0452, 105.7469,
@@ -885,7 +885,7 @@ def init_db():
                     5.5, 6.8, 7.8, 520.0, 1100.0,
                     "Natural Pandan Leaf Fragrance / Soft Translucent Grains",
                     "Known as the Rice Bowl of Vietnam, the Mekong Delta produces world-award-winning fragrant ST25 jasmine rice with three harvests per year.",
-                    "🍚", "Tropical Riverine Delta", 24.0, 35.0, 1850.0
+                    "", "Tropical Riverine Delta", 24.0, 35.0, 1850.0
                 ),
                 (
                     "Central Highlands Dak Lak", "Vietnam", 12.6667, 108.0500,
@@ -894,7 +894,7 @@ def init_db():
                     5.2, 6.5, 3.8, 3200.0, 2400.0,
                     "High Caffeine 2.4% / Thick Crema Body / Bold Chocolate",
                     "Volcanic soils and distinct wet-dry seasons make Dak Lak the Robusta coffee capital of the world, achieving heavy yields at 3.8 T/Ha.",
-                    "☕", "Tropical Basalt Plateau", 20.0, 32.0, 1750.0
+                    "", "Tropical Basalt Plateau", 20.0, 32.0, 1750.0
                 ),
                 (
                     "Chao Phraya Basin", "Thailand", 13.7563, 100.5018,
@@ -903,7 +903,7 @@ def init_db():
                     5.5, 7.0, 6.2, 620.0, 950.0,
                     "Natural Jasmine 2-AP Aroma / Silky Tender Chewing Texture",
                     "The central plains of Thailand produce the world's most fragrant certified Hom Mali Jasmine rice, thriving in shallow delta waters.",
-                    "🍚", "Tropical River Basin Floodplain", 24.0, 35.0, 1400.0
+                    "", "Tropical River Basin Floodplain", 24.0, 35.0, 1400.0
                 ),
                 (
                     "Chanthaburi Fruit Belt", "Thailand", 12.6114, 102.1039,
@@ -912,7 +912,7 @@ def init_db():
                     5.5, 6.5, 18.5, 3200.0, 5800.0,
                     "Thick Creamy Custard Pulp / High Export Demand",
                     "Heavy tropical rainfall followed by sunny pre-harvest dry periods produces premium Monthong Durian and Queen Mangosteen at 18.5 T/Ha.",
-                    "🍈", "Tropical Wet Coastal Hills", 24.0, 34.0, 2400.0
+                    "", "Tropical Wet Coastal Hills", 24.0, 34.0, 2400.0
                 ),
                 (
                     "North Sumatra", "Indonesia", 2.9833, 99.0667,
@@ -921,7 +921,7 @@ def init_db():
                     5.0, 6.2, 2.5, 4800.0, 2900.0,
                     "Giling Basah Wet-Hulled / Heavy Syrupy Body / Earthy Herbal",
                     "Lake Toba volcanic soils and traditional wet-hulling (Giling Basah) create heavy-bodied, low-acidity Mandheling specialty coffee.",
-                    "☕", "Equatorial Volcanic Highland", 18.0, 28.0, 2600.0
+                    "", "Equatorial Volcanic Highland", 18.0, 28.0, 2600.0
                 ),
                 (
                     "Davao Mindanao", "Philippines", 7.1907, 125.4553,
@@ -930,7 +930,7 @@ def init_db():
                     5.8, 7.0, 54.0, 310.0, 5200.0,
                     "Brix 15° / High Fiber / Year-Round Harvest",
                     "Located safely below the Pacific typhoon belt, Davao enjoys year-round tropical sunshine and volcanic soil for massive fruit exports.",
-                    "🍍", "Typhoon-Free Tropical Basin", 24.0, 34.0, 1950.0
+                    "", "Typhoon-Free Tropical Basin", 24.0, 34.0, 1950.0
                 ),
                 (
                     "Kedah Rice Bowl", "Malaysia", 6.1184, 100.3685,
@@ -939,7 +939,7 @@ def init_db():
                     5.5, 6.5, 6.8, 410.0, 1050.0,
                     "High Milling Recovery 68% / Medium Amylose",
                     "Malaysia's historical Rice Bowl: the Muda Irrigation scheme enables intensive double-cropping of high-yield wet padi across Kedah.",
-                    "🍚", "Coastal Tropical Alluvial Plain", 24.0, 34.0, 2100.0
+                    "", "Coastal Tropical Alluvial Plain", 24.0, 34.0, 2100.0
                 ),
 
                 # ==========================================
@@ -952,7 +952,7 @@ def init_db():
                     7.5, 8.4, 3.6, 2400.0, 1400.0,
                     "Fiber Length >35mm / High Tensile Strength / Silkiness",
                     "Perennial Nile flood irrigation and Mediterranean desert sunshine generate Egypt's world-famous luxury Giza Extra Long Staple cotton.",
-                    "☁️", "Mediterranean Delta Irrigated Arid", 18.0, 36.0, 45.0
+                    "", "Mediterranean Delta Irrigated Arid", 18.0, 36.0, 45.0
                 ),
                 (
                     "Al-Qassim Oasis", "Saudi Arabia", 26.3260, 43.9750,
@@ -961,7 +961,7 @@ def init_db():
                     7.2, 8.5, 12.0, 2400.0, 3100.0,
                     "High Invert Sugars / Golden Melt-in-Mouth Texture",
                     "Extreme desert heat and pure deep-well drip irrigation make Al-Qassim the Kingdom's date paradise, harvesting sweet golden Sukari dates.",
-                    "🌴", "Hyper-Arid Oasis Irrigation", 18.0, 44.0, 65.0
+                    "", "Hyper-Arid Oasis Irrigation", 18.0, 44.0, 65.0
                 ),
                 (
                     "Izmir Aegean", "Turkey", 38.4237, 27.1428,
@@ -970,7 +970,7 @@ def init_db():
                     6.8, 8.0, 16.0, 1400.0, 2600.0,
                     "Natural Sun-Dried Sweetness / Amber Translucence",
                     "Sunny Mediterranean summers and fertile river plains power Turkey's status as the top global exporter of golden Sultana raisins and dried figs.",
-                    "🍇", "Aegean Mediterranean Valley", 14.0, 34.0, 560.0
+                    "", "Aegean Mediterranean Valley", 14.0, 34.0, 560.0
                 ),
                 (
                     "Black Sea Trabzon", "Turkey", 41.0027, 39.7168,
@@ -979,7 +979,7 @@ def init_db():
                     5.5, 6.8, 2.8, 3800.0, 2100.0,
                     "High Oil Content >58% / Sweet Nutty Aroma",
                     "Dense Black Sea coastal rainfall, mist, and mild temperatures foster 70% of the world's hazelnut harvest, centered in Giresun and Trabzon.",
-                    "🌰", "Humid Subtropical Mountain Coast", 10.0, 25.0, 1250.0
+                    "", "Humid Subtropical Mountain Coast", 10.0, 25.0, 1250.0
                 ),
                 (
                     "Khorasan", "Iran", 36.2972, 59.6067,
@@ -988,7 +988,7 @@ def init_db():
                     7.2, 8.2, 0.008, 1800000.0, 4200.0,
                     "Crocin Color >260 / High Safranal / Picrocrocin Bitterness",
                     "Arid desert plateau with freezing winters and scorching summers yields the Red Gold: authentic, intensely aromatic Super Negin Sargol saffron.",
-                    "🌸", "Cold Desert Plateau Arid", 5.0, 36.0, 180.0
+                    "", "Cold Desert Plateau Arid", 5.0, 36.0, 180.0
                 ),
                 (
                     "Souss Valley", "Morocco", 30.4278, -9.5981,
@@ -997,7 +997,7 @@ def init_db():
                     7.0, 8.2, 4.2, 4800.0, 1800.0,
                     "High Vitamin E & Essential Fatty Acids / Sweet Seedless Citrus",
                     "Endemic to southwestern Morocco, deep-rooted Argan trees endure hyper-arid conditions producing liquid gold cosmetic and culinary oil.",
-                    "🍊", "Semi-Arid Subtropical Oasis", 14.0, 36.0, 220.0
+                    "", "Semi-Arid Subtropical Oasis", 14.0, 36.0, 220.0
                 ),
 
                 # ==========================================
@@ -1010,7 +1010,7 @@ def init_db():
                     4.5, 5.6, 4.2, 3600.0, 2800.0,
                     "Bright Coppery Golden Infusion / Brisk Pungency",
                     "Equatorial high-altitude sunshine, volcanic soils, and afternoon rain showers produce Kenya's world-famous brisk, bright black CTC and orthodox teas.",
-                    "🍵", "Equatorial Montane Highland", 12.0, 26.0, 1950.0
+                    "", "Equatorial Montane Highland", 12.0, 26.0, 1950.0
                 ),
                 (
                     "Mount Kenya Nyeri", "Kenya", -0.4197, 36.9511,
@@ -1019,7 +1019,7 @@ def init_db():
                     5.0, 6.2, 2.5, 5200.0, 3200.0,
                     "Phosphoric Acidity / Complex Blackcurrant & Grapefruit Notes",
                     "High volcanic slopes (1700-2100m) with cold mountain nights create internationally prized Kenya AA coffees with explosive fruit acidity.",
-                    "☕", "Montane Volcanic Cloud Belt", 12.0, 25.0, 1450.0
+                    "", "Montane Volcanic Cloud Belt", 12.0, 25.0, 1450.0
                 ),
                 (
                     "Ashanti Cocoa", "Ghana", 6.6885, -1.6244,
@@ -1028,7 +1028,7 @@ def init_db():
                     5.5, 6.8, 1.8, 4800.0, 2200.0,
                     "Standard Grade 1 / High Fat Content >55%",
                     "Traditional West African tropical forest shade and disciplined fermentation deliver the world's most consistent quality cocoa beans.",
-                    "🍫", "Tropical Rainforest Guinea Belt", 22.0, 33.0, 1550.0
+                    "", "Tropical Rainforest Guinea Belt", 22.0, 33.0, 1550.0
                 ),
                 (
                     "Bas-Sassandra", "Ivory Coast", 4.7485, -6.6363,
@@ -1037,7 +1037,7 @@ def init_db():
                     5.5, 6.5, 2.2, 4700.0, 2100.0,
                     "Strong Cocoa Base / High Butter Hardness",
                     "The world's undisputed cocoa powerhouse: Côte d'Ivoire's moist rainforest belt supplies over 40% of the world's chocolate supply.",
-                    "🍫", "Wet Equatorial Coastal Rainforest", 23.0, 34.0, 1850.0
+                    "", "Wet Equatorial Coastal Rainforest", 23.0, 34.0, 1850.0
                 ),
                 (
                     "Yirgacheffe", "Ethiopia", 6.1629, 38.2058,
@@ -1046,7 +1046,7 @@ def init_db():
                     5.2, 6.2, 2.2, 6200.0, 3100.0,
                     "Jasmine Floral Fragrance / Bergamot Lemon Notes",
                     "The botanical birthplace of Arabica coffee: pristine highland agroforestry (1900-2200m) produces floral, tea-like, ethereal washed coffees.",
-                    "☕", "East African Montane Cloud Forest", 14.0, 25.0, 1600.0
+                    "", "East African Montane Cloud Forest", 14.0, 25.0, 1600.0
                 ),
                 (
                     "Benue Middle Belt", "Nigeria", 7.7322, 8.5214,
@@ -1055,7 +1055,7 @@ def init_db():
                     5.8, 7.0, 24.0, 480.0, 1900.0,
                     "High Dry Matter Starch / Low Cyanogenic Glucoside",
                     "Known as the Food Basket of Nigeria, Benue river basin produces massive commercial harvests of white guinea yam and improved biofortified cassava.",
-                    "🍠", "Guinea Savanna River Plain", 22.0, 36.0, 1300.0
+                    "", "Guinea Savanna River Plain", 22.0, 36.0, 1300.0
                 ),
                 (
                     "Free State Highveld", "South Africa", -28.2336, 26.8521,
@@ -1064,7 +1064,7 @@ def init_db():
                     6.0, 7.2, 6.8, 290.0, 680.0,
                     "High Starch Yield / Superior White Milling Quality",
                     "The golden grain basket of Southern Africa: expansive high-altitude summer plateau supporting intensive mechanized white maize and sunflower farming.",
-                    "🌽", "High-Altitude Temperate Savanna", 12.0, 30.0, 620.0
+                    "", "High-Altitude Temperate Savanna", 12.0, 30.0, 620.0
                 ),
                 (
                     "Stellenbosch Winelands", "South Africa", -33.9321, 18.8602,
@@ -1073,7 +1073,7 @@ def init_db():
                     5.8, 6.8, 11.5, 2600.0, 4800.0,
                     "Smoky Plum Aromas / Vibrant Marine Acidity",
                     "False Bay maritime breezes and ancient decomposed granite slopes yield South Africa's signature cultivar Pinotage and refreshing Chenin Blanc.",
-                    "🍇", "Cape Mediterranean Maritime", 13.0, 28.0, 750.0
+                    "", "Cape Mediterranean Maritime", 13.0, 28.0, 750.0
                 ),
                 (
                     "Sava Vanilla Coast", "Madagascar", -14.2667, 50.1667,
@@ -1082,7 +1082,7 @@ def init_db():
                     5.5, 6.5, 0.45, 180000.0, 8500.0,
                     "Vanillin Content >2.0% / Supple Black Oily Pods",
                     "Madagascar's Sava region is the vanilla capital of the world: hand-pollinated orchid vines cured under tropical sun yield sweet balsamic Bourbon vanilla.",
-                    "🌼", "Tropical Island Humid Rainforest", 21.0, 31.0, 2400.0
+                    "", "Tropical Island Humid Rainforest", 21.0, 31.0, 2400.0
                 ),
 
                 # ==========================================
@@ -1095,7 +1095,7 @@ def init_db():
                     6.5, 7.8, 10.5, 410.0, 1600.0,
                     "High Grain Quality / Low Crack Rate / Sweet Low-Acid Juice",
                     "Mechanized laser-leveled clay bays fed by Snowy Mountains irrigation deliver world-record semi-dwarf temperate rice yields of 10.5 T/Ha.",
-                    "🌾", "Irrigated Semi-Arid River Basin", 12.0, 34.0, 410.0
+                    "", "Irrigated Semi-Arid River Basin", 12.0, 34.0, 410.0
                 ),
                 (
                     "Bundaberg Coast", "Australia", -24.8661, 152.3489,
@@ -1104,7 +1104,7 @@ def init_db():
                     5.8, 6.8, 86.0, 45.0, 1800.0,
                     "High Commercial Cane Sugar (CCS 14.8%) / Sweet Creamy Kernel",
                     "Subtropical sun and red volcanic krasnozem soils nurture Queensland's thriving sugar mills and indigenous Australian macadamia orchards.",
-                    "🎋", "Subtropical Volcanic Coast", 16.0, 32.0, 1050.0
+                    "", "Subtropical Volcanic Coast", 16.0, 32.0, 1050.0
                 ),
                 (
                     "Barossa Valley", "Australia", -34.5333, 138.9500,
@@ -1113,7 +1113,7 @@ def init_db():
                     6.2, 7.5, 7.8, 3800.0, 4900.0,
                     "Plum & Dark Chocolate Notes / Unctuous Velvety Tannins",
                     "Home to some of the world's oldest ungrafted Shiraz vines (dating to 1843); hot dry summers yield dense, legendary, opulent red wines.",
-                    "🍇", "Warm Mediterranean Valley", 12.0, 32.0, 520.0
+                    "", "Warm Mediterranean Valley", 12.0, 32.0, 520.0
                 ),
                 (
                     "WA Wheatbelt", "Australia", -31.4833, 118.2833,
@@ -1122,7 +1122,7 @@ def init_db():
                     5.5, 6.8, 3.8, 340.0, 520.0,
                     "Udon Noodle Flour Hardness / Low Moisture 10%",
                     "Vast mechanized broadacre farms in Western Australia harvest premium white wheat for Japanese udon noodles and European canola oil.",
-                    "🌾", "Mediterranean Broadacre Plain", 10.0, 30.0, 360.0
+                    "", "Mediterranean Broadacre Plain", 10.0, 30.0, 360.0
                 ),
                 (
                     "Hawke's Bay & Marlborough", "New Zealand", -39.4928, 176.9120,
@@ -1131,7 +1131,7 @@ def init_db():
                     6.0, 7.2, 14.0, 2800.0, 5400.0,
                     "Intense Gooseberry & Passionfruit Acidity / Crisp Flesh",
                     "Maritime cool-climate with intense southern ozone UV produces Marlborough's world-famous pungent Sauvignon Blanc and sweet crisp export apples.",
-                    "🍏", "Maritime Cool-Temperate Valley", 8.0, 24.0, 850.0
+                    "", "Maritime Cool-Temperate Valley", 8.0, 24.0, 850.0
                 ),
                 (
                     "Bay of Plenty Te Puke", "New Zealand", -37.7833, 176.3167,
@@ -1140,7 +1140,7 @@ def init_db():
                     5.8, 6.8, 36.0, 1850.0, 9200.0,
                     "Soluble Solids Brix >16.5° / Tropical Sweet Flavor",
                     "The Kiwifruit Capital of the World: frost-free maritime climate, volcanic ash soils, and shelterbelts produce sweet golden SunGold kiwifruit.",
-                    "🥝", "Temperate Maritime Volcanic Coast", 10.0, 24.0, 1350.0
+                    "", "Temperate Maritime Volcanic Coast", 10.0, 24.0, 1350.0
                 ),
 
                 # ==========================================
@@ -1153,7 +1153,7 @@ def init_db():
                     8.15, 8.4, 0.0, 0.0, 0.0,
                     "Non-Agricultural Saline Marine Zone",
                     "Target is open ocean marine water. Water salinity (~35 PSU) causes fatal osmotic shock to terrestrial crop roots. Marine aquaculture and offshore floating solar only.",
-                    "🌊", "Deep Marine Water Body", 26.0, 31.0, 1200.0
+                    "", "Deep Marine Water Body", 26.0, 31.0, 1200.0
                 ),
                 (
                     "Arabian Sea", "International Waters", 16.0000, 64.0000,
@@ -1162,7 +1162,7 @@ def init_db():
                     8.15, 8.4, 0.0, 0.0, 0.0,
                     "Non-Agricultural Saline Marine Zone",
                     "Target is open pelagic sea water. Terrestrial crops cannot grow. Marine fisheries, kelp mariculture, and tidal energy generation only.",
-                    "🌊", "Deep Marine Water Body", 25.0, 31.0, 850.0
+                    "", "Deep Marine Water Body", 25.0, 31.0, 850.0
                 ),
                 (
                     "Indian Ocean", "International Waters", -10.0000, 75.0000,
@@ -1171,7 +1171,7 @@ def init_db():
                     8.15, 8.4, 0.0, 0.0, 0.0,
                     "Pelagic Ocean Zone",
                     "Open ocean waters with no arable land. Commercial agriculture impossible. Offshore wind and mariculture only.",
-                    "🌊", "Pelagic Ocean Basin", 26.0, 30.0, 1400.0
+                    "", "Pelagic Ocean Basin", 26.0, 30.0, 1400.0
                 ),
                 (
                     "North Atlantic", "International Waters", 35.0000, -40.0000,
@@ -1180,7 +1180,7 @@ def init_db():
                     8.15, 8.3, 0.0, 0.0, 0.0,
                     "Open Marine Pelagic Basin",
                     "Deep pelagic ocean waters. Saline osmotic pressure prohibits any terrestrial plant growth.",
-                    "🌊", "Pelagic Ocean Basin", 16.0, 24.0, 950.0
+                    "", "Pelagic Ocean Basin", 16.0, 24.0, 950.0
                 ),
                 (
                     "South Atlantic", "International Waters", -25.0000, -20.0000,
@@ -1189,7 +1189,7 @@ def init_db():
                     8.15, 8.3, 0.0, 0.0, 0.0,
                     "Open Marine Pelagic Basin",
                     "Deep oceanic marine water body. Terrestrial farming biologically impossible.",
-                    "🌊", "Pelagic Ocean Basin", 18.0, 24.0, 880.0
+                    "", "Pelagic Ocean Basin", 18.0, 24.0, 880.0
                 ),
                 (
                     "North Pacific", "International Waters", 28.0000, -160.0000,
@@ -1198,7 +1198,7 @@ def init_db():
                     8.15, 8.3, 0.0, 0.0, 0.0,
                     "Open Marine Pelagic Basin",
                     "Open ocean marine water body. Zero arable topsoil. Terrestrial farming impossible.",
-                    "🌊", "Pelagic Ocean Basin", 20.0, 27.0, 1100.0
+                    "", "Pelagic Ocean Basin", 20.0, 27.0, 1100.0
                 ),
                 (
                     "Mediterranean Sea", "International Waters", 35.0000, 18.0000,
@@ -1207,7 +1207,7 @@ def init_db():
                     8.2, 8.4, 0.0, 0.0, 0.0,
                     "High Salinity Marine Water Body",
                     "Mediterranean sea water with high salinity (~38 PSU). Open marine waters prohibit all land-based agriculture.",
-                    "🌊", "Marine Water Basin", 16.0, 27.0, 480.0
+                    "", "Marine Water Basin", 16.0, 27.0, 480.0
                 ),
                 (
                     "Amazon Reserve", "Brazil", -3.4653, -62.2159,
@@ -1216,7 +1216,7 @@ def init_db():
                     4.8, 5.5, 0.0, 0.0, 0.0,
                     "Ecological Protection Zone / Carbon Sink",
                     "Protected primary rainforest canopy (NDVI >0.90). Clearing for commercial agriculture is strictly prohibited by international biodiversity treaties and Brazilian forestry codes.",
-                    "🌲", "Equatorial Tropical Rainforest", 24.0, 32.0, 2800.0
+                    "", "Equatorial Tropical Rainforest", 24.0, 32.0, 2800.0
                 ),
                 (
                     "Congo Basin Reserve", "DR Congo", 0.5000, 24.5000,
@@ -1225,7 +1225,7 @@ def init_db():
                     4.8, 5.6, 0.0, 0.0, 0.0,
                     "Strict Ecological Biosphere Reserve",
                     "Protected primary tropical rainforest canopy. Crucial carbon reservoir and gorilla habitat. Commercial agriculture is strictly banned.",
-                    "🌲", "Equatorial Rainforest Biosphere", 23.0, 31.0, 2100.0
+                    "", "Equatorial Rainforest Biosphere", 23.0, 31.0, 2100.0
                 ),
                 (
                     "Siberian Taiga", "Russia", 60.0000, 100.0000,
@@ -1234,7 +1234,7 @@ def init_db():
                     4.5, 5.5, 0.0, 0.0, 0.0,
                     "Boreal Biosphere Sanctuary",
                     "Protected ancient boreal coniferous taiga forest. Zero commercial crops can be cultivated. Vital global boreal carbon sink.",
-                    "🌲", "Boreal Sub-Arctic Forest", -15.0, 20.0, 480.0
+                    "", "Boreal Sub-Arctic Forest", -15.0, 20.0, 480.0
                 ),
                 (
                     "Sundarbans Reserve", "India", 21.9497, 89.1833,
@@ -1243,7 +1243,7 @@ def init_db():
                     6.5, 7.8, 0.0, 0.0, 0.0,
                     "UNESCO World Heritage Biosphere",
                     "World's largest mangrove forest and Royal Bengal Tiger habitat. Commercial cultivation strictly prohibited under UNESCO biodiversity laws.",
-                    "🌲", "Tidal Mangrove Wetland", 22.0, 34.0, 1950.0
+                    "", "Tidal Mangrove Wetland", 22.0, 34.0, 1950.0
                 ),
                 (
                     "Sahara Desert", "Africa", 23.4162, 25.6628,
@@ -1252,7 +1252,7 @@ def init_db():
                     7.8, 8.6, 1.8, 420.0, 480.0,
                     "High Foundation Bearing Capacity (280 kPa) / Solar 2600 kWh/m²",
                     "Arid barren land unsuitable for rainfed farming. Highly optimal for commercial construction, warehousing, and utility-scale solar photovoltaic farms.",
-                    "🏜️", "Hyper-Arid Barren Desert", 18.0, 48.0, 25.0
+                    "", "Hyper-Arid Barren Desert", 18.0, 48.0, 25.0
                 ),
                 (
                     "Thar Desert", "India", 26.5000, 71.5000,
@@ -1261,7 +1261,7 @@ def init_db():
                     7.4, 8.2, 3.2, 850.0, 850.0,
                     "Firm Subgrade CBR 14% / Suitable for Residential Construction",
                     "Arid barren land optimized for drought-hardy nitrogen-fixing groundnut (3.2 T/Ha) or utility solar farms. Firm dry subgrade is highly recommended for building houses safely.",
-                    "🥜", "Arid Desert Plateau", 18.0, 42.0, 160.0
+                    "", "Arid Desert Plateau", 18.0, 42.0, 160.0
                 ),
                 (
                     "Atacama Desert", "Chile", -23.8634, -69.1328,
@@ -1270,7 +1270,7 @@ def init_db():
                     8.0, 8.8, 0.0, 0.0, 0.0,
                     "World-Record Solar Irradiance / Extreme Bearing Capacity",
                     "The driest desert on Earth with zero rainfall. Farming impossible. Prime global site for astronomical observatories and solar photovoltaic arrays.",
-                    "🏜️", "Hyper-Arid Desert Plateau", 8.0, 28.0, 2.0
+                    "", "Hyper-Arid Desert Plateau", 8.0, 28.0, 2.0
                 ),
                 (
                     "Australian Outback", "Australia", -24.5000, 133.0000,
@@ -1279,7 +1279,7 @@ def init_db():
                     7.0, 8.2, 1.2, 350.0, 400.0,
                     "High Bearing Foundation (250 kPa) / Solar Energy Hub",
                     "Arid barren inland scrubland. Rainfed farming impossible. Optimal for commercial solar energy, cattle rangeland, and infrastructure building.",
-                    "🏜️", "Arid Continental Scrub", 14.0, 40.0, 180.0
+                    "", "Arid Continental Scrub", 14.0, 40.0, 180.0
                 ),
                 (
                     "Arctic Permafrost", "Arctic", 78.0000, 15.0000,
@@ -1288,7 +1288,7 @@ def init_db():
                     6.0, 7.0, 0.0, 0.0, 0.0,
                     "Permafrost Limit / CEA Hydroponics Only",
                     "Permanently frozen sub-zero ground prevents outdoor field agriculture. Closed Controlled Environment Agriculture (CEA) hydroponics only.",
-                    "❄️", "Polar Permafrost", -30.0, 6.0, 120.0
+                    "", "Polar Permafrost", -30.0, 6.0, 120.0
                 ),
                 (
                     "Antarctica Ice Sheet", "Antarctica", -80.0000, 0.0000,
@@ -1297,7 +1297,7 @@ def init_db():
                     7.0, 7.0, 0.0, 0.0, 0.0,
                     "Glacial Ice Cap Limit",
                     "Glacial continental ice shelf with year-round extreme sub-zero temperatures. Outdoor agriculture is physically impossible.",
-                    "❄️", "Polar Glacial Ice Sheet", -60.0, -10.0, 50.0
+                    "", "Polar Glacial Ice Sheet", -60.0, -10.0, 50.0
                 )
             ]
 

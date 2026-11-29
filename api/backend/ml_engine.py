@@ -72,102 +72,102 @@ def get_crop_visual_emoji(crop_name, loc_type=''):
     import re
     s_full = f"{c} {lt}"
     if any(k in s_full for k in ['ocean', 'marine', 'saline water', 'water body', 'bay of bengal', 'arabian sea', 'atlantic ocean', 'pacific ocean', 'mediterranean sea', 'pelagic']) or bool(re.search(r'\b(sea|marine|ocean)\b', s_full)):
-        return '🌊'
+        return ''
     if any(k in c or k in lt for k in ['forest', 'canopy', 'reserve', 'rainforest', 'taiga', 'jungle', 'woods']) and not any(k in c or k in lt for k in ['agroforestry', 'pepper', 'cardamom', 'tea', 'coffee']):
-        return '🌲'
+        return ''
     if any(k in c or k in lt for k in ['polar', 'permafrost', 'arctic', 'antarctica']):
-        return '❄️'
+        return ''
     if any(k in c for k in ['black pepper', 'cardamom', 'turmeric', 'curcuma', 'bsr-2', 'piper', 'elettaria']):
-        return '🌿'
+        return ''
     if any(k in c for k in ['tea', 'camellia', 'ooty', 'nilgiri', 'sencha', 'oolong', 'pu-erh', 'ceylon', 'kericho']):
-        return '🍵'
+        return ''
     if any(k in c for k in ['coffee', 'arabica', 'robusta', 'catimor', 'castillo', 'yirgacheffe']):
-        return '☕'
+        return ''
     if any(k in c for k in ['strawberry', 'strawberries', 'fragaria', 'albion']):
-        return '🍓'
+        return ''
     if any(k in c for k in ['date palm', 'dates', 'phoenix dactylifera', 'sukari', 'medjool', 'ajwa']):
-        return '🌴'
+        return ''
     if any(k in c for k in ['coconut', 'tall local', 'cocos nucifera']):
-        return '🌴'
+        return ''
     if any(k in c for k in ['banana', 'plantain', 'musa', 'grand naine', 'poovan', 'cavendish']):
-        return '🍌'
+        return ''
     if any(k in c for k in ['apple', 'malus', 'ambri', 'honeycrisp', 'fuji', 'gala']):
-        return '🍎'
+        return ''
     if any(k in c for k in ['pear', 'pears', 'pyrus']):
-        return '🍐'
+        return ''
     if any(k in c for k in ['peach', 'peaches', 'prunus persica']):
-        return '🍑'
+        return ''
     if any(k in c for k in ['cherry', 'cherries', 'prunus avium']):
-        return '🍒'
+        return ''
     if any(k in c for k in ['avocado', 'persea americana', 'hass']):
-        return '🥑'
+        return ''
     if any(k in c for k in ['cacao', 'cocoa', 'chocolate', 'theobroma']):
-        return '🍫'
+        return ''
     if any(k in c for k in ['vanilla', 'vanillin', 'vanilla planifolia']):
-        return '🌼'
+        return ''
     if any(k in c for k in ['sunflower', 'helianthus']):
-        return '🌻'
+        return ''
     if any(k in c for k in ['canola', 'rapeseed', 'mustard', 'brassica']):
-        return '🌼'
+        return ''
     if any(k in c for k in ['durian', 'mangosteen', 'durio', 'garcinia']):
-        return '🍈'
+        return ''
     if any(k in c for k in ['pineapple', 'ananas']):
-        return '🍍'
+        return ''
     if any(k in c for k in ['kiwifruit', 'kiwi', 'actinidia', 'sungold']):
-        return '🥝'
+        return ''
     if any(k in c for k in ['groundnut', 'peanut', 'kadalai', 'arachis', 'tmv-7', 'tag-24']):
-        return '🥜'
+        return ''
     if any(k in c for k in ['almond', 'pistachio', 'hazelnut', 'macadamia', 'walnut', 'prunus dulcis', 'pistacia', 'corylus']):
-        return '🌰'
+        return ''
     if any(k in c for k in ['soybean', 'soya', 'glycine max', 'edamame']):
-        return '🫘'
+        return ''
     if any(k in c for k in ['rice', 'paddy', 'swarna', 'basmati', 'sub1', 'oryza', 'koshihikari', 'jasmine', 'ponni']):
-        return '🍚'
+        return ''
     if any(k in c for k in ['hops', 'beer', 'humulus']):
-        return '🍺'
+        return ''
     if any(k in c for k in ['champagne']):
-        return '🍾'
+        return ''
     if any(k in c for k in ['grape', 'vineyard', 'vitis', 'wine', 'shiraz', 'merlot', 'cabernet', 'malbec', 'pinot', 'chardonnay']):
-        return '🍇'
+        return ''
     if any(k in c for k in ['olive', 'olea', 'picual', 'arbequina']):
-        return '🫒'
+        return ''
     if any(k in c for k in ['chilli', 'capsicum', 'guntur', 's4', 'sannam']):
-        return '🌶️'
+        return ''
     if any(k in c for k in ['bell pepper', 'sweet pepper', 'paprika']):
-        return '🫑'
+        return ''
     if any(k in c for k in ['tomato', 'tomatoes', 'solanum lycopersicum', 'san marzano']):
-        return '🍅'
+        return ''
     if any(k in c for k in ['potato', 'potatoes', 'tuber', 'kufri', 'russet', 'solanum tuberosum']):
-        return '🥔'
+        return ''
     if any(k in c for k in ['yam', 'cassava', 'sweet potato', 'tapioca', 'dioscorea', 'manihot']):
-        return '🍠'
+        return ''
     if any(k in c for k in ['garlic', 'onion', 'allium']):
-        return '🧄'
+        return ''
     if any(k in c for k in ['saffron', 'crocus sativus', 'negin']):
-        return '🌸'
+        return ''
     if any(k in c for k in ['agave', 'tequila']):
-        return '🌵'
+        return ''
     if any(k in c for k in ['corn', 'maize', 'sweet corn', 'zea']):
-        return '🌽'
+        return ''
     if any(k in c for k in ['sugarcane', 'cane', 'co-0238', 'co-86032', 'saccharum']):
-        return '🎋'
+        return ''
     if any(k in c for k in ['cotton', 'gossypium', 'giza']):
-        return '☁️'
+        return ''
     if any(k in c for k in ['orange', 'citrus', 'mandarin', 'santra', 'clementine']):
-        return '🍊'
+        return ''
     if any(k in c for k in ['mango', 'alphonso', 'mangifera', 'hapus']):
-        return '🥭'
+        return ''
     if any(k in c for k in ['wheat', 'durum', 'rabi hd', 'triticum', 'barley', 'rye', 'oats', 'quinoa', 'secale', 'hordeum', 'avena']):
-        return '🌾'
+        return ''
     if any(k in c or k in lt for k in ['desert', 'barren land', 'arid']):
         if 'groundnut' in c or 'peanut' in c:
-            return '🥜'
+            return ''
         if 'palm' in c or 'date' in c:
-            return '🌴'
-        return '🏜️'
+            return ''
+        return ''
     if any(k in c or k in lt for k in ['flood', 'wetland']):
-        return '🍚'
-    return '🌾'
+        return ''
+    return ''
 
 import numpy as np
 import math
@@ -259,7 +259,7 @@ class RegionalCropYieldPredictor:
                 "name": cur_name,
                 "yield_tons_ha": cur_y,
                 "net_profit": cur_p,
-                "emoji": "🌱"
+                "emoji": ""
             }
             res["upcoming_future_crop"] = {
                 "name": fut_name,
@@ -518,12 +518,12 @@ class RegionalCropYieldPredictor:
                 "recommended_crop": f"NO CROP CAN BE GROWN ({fname} — Protected Forestry Conservation Area)",
                 "botanical_species": f"Virgin Native Canopy Flora of {fname}",
                 "crop_variety": "Strict Conservation Sanctuary",
-                "crop_visual_emoji": "🌲",
+                "crop_visual_emoji": "",
                 "current_cultivated_crop": {
                     "name": f"Native Undisturbed Forest Canopy ({fname})",
                     "yield_tons_ha": 0.0,
                     "net_profit": "$0 / Ha",
-                    "emoji": "🌲"
+                    "emoji": ""
                 },
                 "upcoming_future_crop": {
                     "name": "Strict Ecological Conservation Sanctuary (Zero Deforestation)",
@@ -531,7 +531,7 @@ class RegionalCropYieldPredictor:
                     "net_profit": "Carbon Offset Credits Only",
                     "yield_boost": "0%",
                     "profit_boost": "0%",
-                    "emoji": "🌲"
+                    "emoji": ""
                 },
                 "crop_description": f"Dense primary vegetation canopy in {fname} (NDVI: {round(ndvi_avg, 2)}). Commercial crop clearing is strictly prohibited by international conservation law.",
                 "predicted_yield_tons_ha": 0.0,
@@ -719,7 +719,7 @@ class RegionalCropYieldPredictor:
                     ],
                     "alternative_crops": ["Swarna-Sub1 Paddy", "Aquatic Lotus", "Taro (Colocasia)", "Riparian Willow Buffer"]
                 },
-                "real_estate_suggestion": f"❌ BUILDINGS CANNOT BE BUILT: Shallow water table ({round(float(water_depth), 1)}m) and low-lying topography create critical flood vulnerability, hydrostatic basement uplift, and subsoil collapse risk.",
+                "real_estate_suggestion": f"BUILDINGS CANNOT BE BUILT: Shallow water table ({round(float(water_depth), 1)}m) and low-lying topography create critical flood vulnerability, hydrostatic basement uplift, and subsoil collapse risk.",
                 "climate_change_suggestion": "Deploy Sentinel-1 SAR radar interferometry to monitor seasonal water surface expansion and flood extents.",
                 "arenas": { "agriculture": 88, "cities": 12, "environment": 94 }
             }
@@ -745,9 +745,9 @@ class RegionalCropYieldPredictor:
             ph_val = float(soil_ph) if soil_ph is not None else 6.8
             ph_eval = "good and balanced (optimal for nutrient uptake)" if (6.0 <= ph_val <= 7.8) else ("alkaline (pH " + str(round(ph_val, 2)) + ") requiring gypsum conditioning" if ph_val > 7.8 else "acidic (pH " + str(round(ph_val, 2)) + ") requiring dolomite lime")
             build_msg = (
-                f"✅ HIGHLY RECOMMENDED FOR BUILDING HOUSES & INFRASTRUCTURE: Deep water table ({round(w_depth_val, 1)}m) and firm dry subsoil exhibit high bearing capacity (CBR 12–18%). Building here preserves fertile agricultural farmland from urban destruction!"
+                f"HIGHLY RECOMMENDED FOR BUILDING HOUSES & INFRASTRUCTURE: Deep water table ({round(w_depth_val, 1)}m) and firm dry subsoil exhibit high bearing capacity (CBR 12–18%). Building here preserves fertile agricultural farmland from urban destruction!"
                 if can_build else
-                f"⚠️ BUILDINGS CANNOT BE BUILT OR ARE AT HIGH HAZARD: Shallow water table ({round(w_depth_val, 1)}m) creates subsoil liquefaction, foundation sinking, and seasonal flash flood risks!"
+                f"BUILDINGS CANNOT BE BUILT OR ARE AT HIGH HAZARD: Shallow water table ({round(w_depth_val, 1)}m) creates subsoil liquefaction, foundation sinking, and seasonal flash flood risks!"
             )
 
             is_oasis_dates = any(k in loc_lower for k in ["oasis", "date", "sukari", "medjool", "qassim"])
