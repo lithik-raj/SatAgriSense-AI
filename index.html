@@ -26,10 +26,10 @@
 
   <style>
     :root {
-      --bg-dark: #050a15;
+      --bg-dark: #0b0f0d;
       --bg-panel: rgba(10, 18, 35, 0.95);
       --border-panel: rgba(0, 240, 255, 0.22);
-      --cyan-glow: #00f0ff;
+      --cyan-glow: #34d399;
       --green-glow: #32cd32;
       --forest-dark: #006400;
       --soil-brown: #8b4513;
@@ -53,7 +53,7 @@
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand i { font-size: 24px; color: var(--cyan-glow); filter: drop-shadow(0 0 10px var(--cyan-glow)); animation: spinGlobe 12s linear infinite; }
     @keyframes spinGlobe { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    .brand h1 { font-family: 'Orbitron', sans-serif; font-size: 16px; background: linear-gradient(135deg, #ffffff, #00f0ff, #7000ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand h1 { font-family: 'Inter', sans-serif; font-size: 16px; background: linear-gradient(135deg, #ffffff, #34d399, #059669); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
     .nav-tabs { display: flex; gap: 6px; }
     .tab-btn {
@@ -62,8 +62,8 @@
       cursor: pointer; font-weight: 600; font-size: 12px; transition: all 0.3s;
       display: flex; align-items: center; gap: 5px;
     }
-    .tab-btn.active, .tab-btn:hover { color: var(--cyan-glow); border-color: var(--cyan-glow); box-shadow: 0 0 10px rgba(0,240,255,0.3); }
-    .tab-btn.pdf-btn { background: linear-gradient(135deg, #00f0ff22, #7000ff22); border-color: var(--cyan-glow); color: var(--cyan-glow); }
+    .tab-btn.active, .tab-btn:hover { color: var(--cyan-glow); border-color: var(--cyan-glow); box-shadow: 0 0 10px rgba(52,211,153,0.3); }
+    .tab-btn.pdf-btn { background: linear-gradient(135deg, #34d39922, #05966922); border-color: var(--cyan-glow); color: var(--cyan-glow); }
 
     .voice-toggle-wrapper { display: flex; align-items: center; gap: 8px; font-size: 12px; }
     .switch { position: relative; display: inline-block; width: 36px; height: 20px; }
@@ -96,11 +96,11 @@
     .env-sidebar.open { transform: translateX(0); }
     .env-toggle-btn {
       position: absolute; left: 10px; bottom: 100px; z-index: 51;
-      background: linear-gradient(135deg, #00f0ff, #7000ff);
+      background: linear-gradient(135deg, #34d399, #059669);
       border: none; color: #fff; padding: 8px 10px; border-radius: 8px;
       cursor: pointer; font-size: 11px; font-weight: 700;
       display: flex; align-items: center; gap: 5px;
-      box-shadow: 0 4px 15px rgba(0,240,255,0.4);
+      box-shadow: 0 4px 15px rgba(52,211,153,0.4);
       writing-mode: vertical-rl; text-orientation: mixed;
     }
     .env-section-title {
@@ -110,16 +110,16 @@
     }
     .env-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 8px; background: rgba(0,0,0,0.35); border-radius: 6px; border-left: 2px solid var(--cyan-glow); font-size: 11px; margin-bottom: 3px; }
     .env-row .label { color: var(--text-muted); }
-    .env-row .val { color: #fff; font-weight: 700; font-family: 'Orbitron', sans-serif; font-size: 10px; }
+    .env-row .val { color: #fff; font-weight: 700; font-family: 'Inter', sans-serif; font-size: 10px; }
 
     /* ====== SEARCH OVERLAY ====== */
     .box-ctrl-btn {
-      background: rgba(0,240,255,0.15); border: 1px solid rgba(0,240,255,0.35);
+      background: rgba(52,211,153,0.15); border: 1px solid rgba(52,211,153,0.35);
       color: var(--cyan-glow); width: 22px; height: 22px; border-radius: 6px;
       display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; font-size: 11px; transition: all 0.2s;
     }
-    .box-ctrl-btn:hover { background: rgba(0,240,255,0.35); transform: scale(1.1); color: #fff; }
+    .box-ctrl-btn:hover { background: rgba(52,211,153,0.35); transform: scale(1.1); color: #fff; }
     .search-overlay-box {
       position: absolute; top: 16px; left: 16px;
       background: var(--bg-panel); border: 1px solid var(--border-panel);
@@ -135,13 +135,13 @@
       width: 580px !important;
       max-width: calc(100vw - 32px) !important;
       z-index: 105;
-      box-shadow: 0 14px 40px rgba(0,240,255,0.3);
+      box-shadow: 0 14px 40px rgba(52,211,153,0.3);
     }
     .satellite-cv-panel.maximized {
       width: 540px !important;
       max-width: calc(100vw - 32px) !important;
       z-index: 105;
-      box-shadow: 0 14px 40px rgba(0,240,255,0.3);
+      box-shadow: 0 14px 40px rgba(52,211,153,0.3);
     }
     .satellite-cv-panel.maximized .cv-panel-body {
       max-height: 80vh;
@@ -161,7 +161,7 @@
     .search-overlay-box.minimized .search-box-body { display: none; }
     .search-bar-row {
       display: flex; align-items: center; justify-content: space-between; margin-top: 8px;
-      background: rgba(0,0,0,0.6); border: 1px solid rgba(0,240,255,0.35);
+      background: rgba(0,0,0,0.6); border: 1px solid rgba(52,211,153,0.35);
       border-radius: 10px; padding: 3px 5px; gap: 4px; box-sizing: border-box;
       width: 100%; max-width: 100%; overflow: hidden;
     }
@@ -172,7 +172,7 @@
     }
     .search-bar-row:focus-within {
       border-color: var(--cyan-glow);
-      box-shadow: 0 0 10px rgba(0,240,255,0.35);
+      box-shadow: 0 0 10px rgba(52,211,153,0.35);
     }
     .search-input {
       flex: 1; min-width: 0; background: transparent; border: none;
@@ -198,7 +198,7 @@
       position: absolute; bottom: 20px; left: 16px; display: flex; gap: 8px; z-index: 10; flex-wrap: wrap;
     }
     .sensor-chip {
-      background: rgba(10,18,35,0.88); border: 1px solid rgba(0,240,255,0.3);
+      background: rgba(10,18,35,0.88); border: 1px solid rgba(52,211,153,0.3);
       padding: 5px 10px; border-radius: 20px; font-size: 10px; display: flex; align-items: center; gap: 5px;
       backdrop-filter: blur(8px); color: #ccc;
     }
@@ -224,9 +224,9 @@
       font-size: 11px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.6);
       display: flex; align-items: center; gap: 6px; backdrop-filter: blur(8px);
     }
-    .reopen-float-btn:hover { background: rgba(0,240,255,0.25); color: #fff; }
+    .reopen-float-btn:hover { background: rgba(52,211,153,0.25); color: #fff; }
     .cv-panel-header {
-      padding: 8px 12px; background: rgba(0,240,255,0.08);
+      padding: 8px 12px; background: rgba(52,211,153,0.08);
       border-bottom: 1px solid var(--border-panel);
       font-size: 11px; font-weight: 700; color: var(--cyan-glow);
       display: flex; align-items: center; justify-content: space-between;
@@ -237,7 +237,7 @@
       background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);
       color: #aaa; cursor: pointer; text-align: center; transition: all 0.2s;
     }
-    .cv-tab.active { background: rgba(0,240,255,0.2); border-color: var(--cyan-glow); color: var(--cyan-glow); }
+    .cv-tab.active { background: rgba(52,211,153,0.2); border-color: var(--cyan-glow); color: var(--cyan-glow); }
     #cv-image-display { width: 100%; height: 140px; object-fit: cover; display: block; }
     .cv-legend { display: flex; gap: 6px; padding: 6px 8px; flex-wrap: wrap; }
     .legend-item { display: flex; align-items: center; gap: 3px; font-size: 9px; color: #ccc; }
@@ -262,7 +262,7 @@
       background: rgba(15,25,45,0.8); border: 1px solid rgba(255,255,255,0.1);
       border-radius: 12px; padding: 14px; transition: border-color 0.3s;
     }
-    .card:hover { border-color: rgba(0,240,255,0.25); }
+    .card:hover { border-color: rgba(52,211,153,0.25); }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .card-title { font-size: 13px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 6px; }
     .status-tag { font-size: 10px; padding: 3px 8px; border-radius: 6px; font-weight: 700; }
@@ -275,7 +275,7 @@
     .crop-metric { background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; }
     .crop-metric.cyan { border-left: 3px solid var(--cyan-glow); }
     .crop-metric.green { border-left: 3px solid var(--green-glow); }
-    .metric-val { font-size: 20px; font-weight: 800; font-family: 'Orbitron'; color: #fff; }
+    .metric-val { font-size: 20px; font-weight: 800; font-family: 'Inter'; color: #fff; }
     .metric-label { font-size: 9px; color: var(--text-muted); margin-top: 2px; text-transform: uppercase; }
 
     /* ====== ACCURACY PROGRESS BAR ====== */
@@ -297,10 +297,10 @@
     /* ====== NDVI CARD ====== */
     .ndvi-dominant-card {
       padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-panel);
-      background: rgba(0,240,255,0.06); display: flex; align-items: center; gap: 10px;
+      background: rgba(52,211,153,0.06); display: flex; align-items: center; gap: 10px;
     }
     .ndvi-score-box {
-      font-family: 'Orbitron'; font-size: 22px; font-weight: 800;
+      font-family: 'Inter'; font-size: 22px; font-weight: 800;
       padding: 8px 12px; border-radius: 8px; background: rgba(0,0,0,0.5); min-width: 80px; text-align: center;
     }
 
@@ -308,7 +308,7 @@
     .telemetry-list { display: flex; flex-direction: column; gap: 6px; }
     .telemetry-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; background: rgba(0,0,0,0.28); border-radius: 6px; border-left: 2px solid var(--cyan-glow); font-size: 11px; }
     .telemetry-item .label { color: #aaa; }
-    .telemetry-item strong { color: #fff; font-family: 'Orbitron'; font-size: 11px; }
+    .telemetry-item strong { color: #fff; font-family: 'Inter'; font-size: 11px; }
 
     /* ====== HISTORY SLIDE ====== */
     .history-slide {
@@ -322,7 +322,7 @@
     .history-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 12px; }
     .history-table th { color: var(--cyan-glow); font-weight: 700; text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border-panel); font-size: 10px; text-transform: uppercase; }
     .history-table td { padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,0.05); color: #ccc; }
-    .history-table tr:hover td { background: rgba(0,240,255,0.05); }
+    .history-table tr:hover td { background: rgba(52,211,153,0.05); }
 
     /* ====== THREE DECISION ARENAS ====== */
     .arenas-info { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 8px; }
@@ -331,7 +331,7 @@
       background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);
     }
     .arena-badge .a-name { font-size: 9px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
-    .arena-badge .a-val { font-family: 'Orbitron'; font-size: 16px; font-weight: 800; margin-top: 2px; }
+    .arena-badge .a-val { font-family: 'Inter'; font-size: 16px; font-weight: 800; margin-top: 2px; }
 
     /* ====== PDF DRAWER ====== */
     .pdf-drawer {
@@ -346,7 +346,7 @@
       background: #fff; color: #111; padding: 20px; border-radius: 10px;
       font-size: 11px; line-height: 1.7; margin-top: 14px;
     }
-    .pdf-preview-box h2 { font-family: 'Orbitron',sans-serif; font-size: 13px; color: #0070f3; margin-bottom: 6px; border-bottom: 2px solid #0070f3; padding-bottom: 4px; }
+    .pdf-preview-box h2 { font-family: 'Inter',sans-serif; font-size: 13px; color: #0070f3; margin-bottom: 6px; border-bottom: 2px solid #0070f3; padding-bottom: 4px; }
     .pdf-preview-box .section { margin-bottom: 10px; }
     .pdf-preview-box .section h3 { font-size: 11px; font-weight: 800; color: #333; margin-bottom: 4px; }
     .pdf-preview-box p, .pdf-preview-box li { margin-bottom: 2px; }
@@ -355,13 +355,13 @@
     /* ====== CHATBOT ====== */
     .floating-assistant-symbol {
       position: fixed; bottom: 24px; right: 24px; width: 58px; height: 58px;
-      border-radius: 50%; background: linear-gradient(135deg, #00f0ff, #7000ff);
-      box-shadow: 0 0 25px rgba(0,240,255,0.6), 0 0 50px rgba(112,0,255,0.3);
+      border-radius: 50%; background: linear-gradient(135deg, #34d399, #059669);
+      box-shadow: 0 0 25px rgba(52,211,153,0.6), 0 0 50px rgba(112,0,255,0.3);
       display: flex; align-items: center; justify-content: center;
       color: #fff; font-size: 22px; cursor: pointer; z-index: 99999;
       animation: floatUpDown 2.8s ease-in-out infinite;
     }
-    @keyframes floatUpDown { 0% { transform: translateY(0px); box-shadow: 0 0 25px rgba(0,240,255,0.6); } 50% { transform: translateY(-16px); box-shadow: 0 0 35px rgba(0,240,255,0.9); } 100% { transform: translateY(0px); box-shadow: 0 0 25px rgba(0,240,255,0.6); } }
+    @keyframes floatUpDown { 0% { transform: translateY(0px); box-shadow: 0 0 25px rgba(52,211,153,0.6); } 50% { transform: translateY(-16px); box-shadow: 0 0 35px rgba(52,211,153,0.9); } 100% { transform: translateY(0px); box-shadow: 0 0 25px rgba(52,211,153,0.6); } }
 
     .ai-modal {
       position: fixed; bottom: 94px; right: 24px; width: 380px; height: 520px;
@@ -370,20 +370,20 @@
       backdrop-filter: blur(18px); display: none; flex-direction: column; z-index: 100000;
     }
     .ai-modal.open { display: flex; }
-    .ai-header { background: rgba(0,240,255,0.08); padding: 12px 16px; border-bottom: 1px solid rgba(0,240,255,0.2); display: flex; justify-content: space-between; align-items: center; border-radius: 16px 16px 0 0; }
+    .ai-header { background: rgba(52,211,153,0.08); padding: 12px 16px; border-bottom: 1px solid rgba(52,211,153,0.2); display: flex; justify-content: space-between; align-items: center; border-radius: 16px 16px 0 0; }
     .ai-chat-body { flex: 1; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
     .chat-msg { padding: 10px 12px; border-radius: 10px; max-width: 90%; line-height: 1.5; }
-    .chat-msg.user { align-self: flex-end; background: rgba(0,240,255,0.18); border: 1px solid rgba(0,240,255,0.4); color: #fff; }
+    .chat-msg.user { align-self: flex-end; background: rgba(52,211,153,0.18); border: 1px solid rgba(52,211,153,0.4); color: #fff; }
     .chat-msg.bot { align-self: flex-start; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #dde4ee; }
     .ai-input-row {
       padding: 6px 8px; margin: 8px 10px 10px 10px;
-      border: 1px solid rgba(0,240,255,0.35); border-radius: 10px;
+      border: 1px solid rgba(52,211,153,0.35); border-radius: 10px;
       background: rgba(0,0,0,0.55); display: flex; align-items: center; gap: 4px;
       box-sizing: border-box; overflow: hidden;
     }
     .ai-input-row:focus-within {
       border-color: var(--cyan-glow);
-      box-shadow: 0 0 10px rgba(0,240,255,0.35);
+      box-shadow: 0 0 10px rgba(52,211,153,0.35);
     }
     .ai-input-row .search-input {
       flex: 1; min-width: 0; background: transparent; border: none;
@@ -398,7 +398,7 @@
     /* ====== TABS - HISTORY + ENV ====== */
     .dash-tabs { display: flex; gap: 4px; margin-bottom: 4px; }
     .dash-tab { flex: 1; padding: 7px; border-radius: 8px; font-size: 11px; font-weight: 700; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: #888; cursor: pointer; text-align: center; transition: all 0.2s; }
-    .dash-tab.active { background: rgba(0,240,255,0.15); border-color: var(--cyan-glow); color: var(--cyan-glow); }
+    .dash-tab.active { background: rgba(52,211,153,0.15); border-color: var(--cyan-glow); color: var(--cyan-glow); }
 
     /* ====== LOCATION TYPE BADGE ====== */
     .loc-type-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: 700; margin-bottom: 8px; }
@@ -431,11 +431,11 @@
       visibility: hidden !important;
       pointer-events: none !important;
     }
-    .loading-ring { width: 64px; height: 64px; border: 3px solid rgba(0,240,255,0.15); border-top-color: var(--cyan-glow); border-right-color: var(--purple-glow); border-radius: 50%; animation: spin 0.8s linear infinite; }
+    .loading-ring { width: 64px; height: 64px; border: 3px solid rgba(52,211,153,0.15); border-top-color: var(--cyan-glow); border-right-color: var(--purple-glow); border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .loading-text { font-family: 'Orbitron'; font-size: 15px; font-weight: 700; letter-spacing: 2px; color: var(--cyan-glow); text-shadow: 0 0 12px rgba(0,240,255,0.6); }
+    .loading-text { font-family: 'Inter'; font-size: 15px; font-weight: 700; letter-spacing: 2px; color: var(--cyan-glow); text-shadow: 0 0 12px rgba(52,211,153,0.6); }
     .loading-subtext { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
-    .loading-bar-wrap { width: 220px; height: 4px; background: rgba(0,240,255,0.15); border-radius: 4px; overflow: hidden; margin-top: 4px; }
+    .loading-bar-wrap { width: 220px; height: 4px; background: rgba(52,211,153,0.15); border-radius: 4px; overflow: hidden; margin-top: 4px; }
     .loading-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--cyan-glow), var(--purple-glow)); border-radius: 4px; animation: loadFill 0.5s ease-out forwards; }
     @keyframes loadFill { 0% { width: 5%; } 60% { width: 85%; } 100% { width: 100%; } }
 
@@ -445,7 +445,7 @@
     /* ====== SCROLLBAR ====== */
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(0,240,255,0.3); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb { background: rgba(52,211,153,0.3); border-radius: 4px; }
 
     /* ====== RESPONSIVE ====== */
     @media (max-width: 1000px) {
@@ -467,7 +467,110 @@
       border-radius: 8px; padding: 8px 12px; font-size: 11px; color: #fff;
       pointer-events: none; z-index: 60; display: none; max-width: 200px;
     }
+  
+    /* === UNSLOP DESIGN OVERRIDES: DEEP FOREST BOTANICAL SLATE === */
+    :root {
+      --bg-dark: #0b0f0d;
+      --bg-panel: rgba(19, 24, 21, 0.96);
+      --border-panel: rgba(237, 237, 237, 0.09);
+      --cyan-glow: #34d399;
+      --purple-glow: #059669;
+      --green-glow: #34d399;
+      --alert-red: #f87171;
+      --water-blue: #38bdf8;
+      --text-main: #ededed;
+      --text-muted: #9ca3af;
+    }
+    body {
+      background: #0b0f0d !important;
+      color: #ededed !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: #101512 !important;
+      border-bottom: 1px solid rgba(237, 237, 237, 0.09) !important;
+      backdrop-filter: none !important;
+    }
+    .brand i {
+      animation: none !important;
+      filter: none !important;
+      color: #34d399 !important;
+    }
+    .brand h1 {
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 600 !important;
+      letter-spacing: -0.02em !important;
+      background: none !important;
+      -webkit-text-fill-color: #ededed !important;
+      color: #ededed !important;
+    }
+    .tab-btn,
+    .env-toggle-btn,
+    .reopen-float-btn {
+      background: #19201c !important;
+      border: 1px solid rgba(237, 237, 237, 0.14) !important;
+      color: #ededed !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+    }
+    .tab-btn.active {
+      background: #1f2a24 !important;
+      border-color: #34d399 !important;
+      color: #34d399 !important;
+    }
+    .tab-btn.pdf-btn {
+      background: #ededed !important;
+      color: #0b0f0d !important;
+      border-color: #ededed !important;
+      box-shadow: none !important;
+    }
+    .card,
+    .satellite-cv-panel,
+    .search-overlay-box,
+    .env-sidebar,
+    .ai-modal,
+    .history-slide,
+    .pdf-drawer {
+      background: #131815 !important;
+      border: 1px solid rgba(237, 237, 237, 0.09) !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+    }
+    .metric-val,
+    .ndvi-score-box,
+    .arena-badge .a-val,
+    .loading-text {
+      font-family: 'JetBrains Mono', monospace !important;
+      text-shadow: none !important;
+      font-variant-numeric: tabular-nums;
+    }
+    .floating-assistant-symbol {
+      background: #19201c !important;
+      border: 1px solid rgba(52, 211, 153, 0.45) !important;
+      color: #34d399 !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
+      animation: none !important;
+    }
+    .sensor-chip .dot,
+    .btn-icon.mic-listening,
+    .scan-line {
+      animation: none !important;
+      box-shadow: none !important;
+    }
+    .scan-line { display: none !important; }
+    .sensor-chip {
+      background: #131815 !important;
+      border: 1px solid rgba(237, 237, 237, 0.1) !important;
+      backdrop-filter: none !important;
+    }
+    #cv-image-display {
+      border-top: 1px solid rgba(237, 237, 237, 0.08);
+      border-bottom: 1px solid rgba(237, 237, 237, 0.08);
+    }
   </style>
+
 </head>
 <body>
 
@@ -502,10 +605,8 @@
     <button class="tab-btn" id="tab-2d" onclick="switchMapMode('2d',event)">
       <i class="fa-solid fa-satellite"></i> 2D Satellite
     </button>
-    <button class="tab-btn" onclick="toggleAIChat()" style="color:#00f0ff;border-color:rgba(0,240,255,0.4);background:rgba(0,240,255,0.08);">
+    <button class="tab-btn" onclick="toggleAIChat()" style="color:#34d399;border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.08);">
       <i class="fa-solid fa-robot"></i> AI Chatbot
-    </button>
-      <i class="fa-solid fa-satellite"></i> 2D Satellite
     </button>
     <button class="tab-btn" onclick="toggleHistory()">
       <i class="fa-solid fa-clock-rotate-left"></i> History
@@ -532,7 +633,7 @@
   <div id="map-view-container">
     <!-- Floating Fullscreen Globe / 2D Map Button -->
     <button id="map-fullscreen-btn" onclick="toggleMapFullscreen()" title="Toggle Fullscreen 3D Globe & 2D Map"
-      style="position:absolute;top:16px;right:16px;z-index:90;background:rgba(8,16,32,0.88);border:1px solid var(--cyan-glow);border-radius:10px;color:#00f0ff;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(0,0,0,0.7);transition:all 0.25s;">
+      style="position:absolute;top:16px;right:16px;z-index:90;background:rgba(8,16,32,0.88);border:1px solid var(--cyan-glow);border-radius:10px;color:#34d399;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(0,0,0,0.7);transition:all 0.25s;">
       <i class="fa-solid fa-expand" id="map-fs-icon"></i>
       <span id="map-fs-text">Fullscreen Map</span>
     </button>
@@ -551,29 +652,29 @@
     <!-- ENV Conditions Sidebar (collapsible) -->
     <div class="env-sidebar" id="env-sidebar">
       <div class="env-section-title"><i class="fa-solid fa-cloud-sun"></i> Climate & Weather</div>
-      <div class="env-row"><span class="label">🌡️ Temperature</span><span class="val" id="env-temp">--</span></div>
-      <div class="env-row"><span class="label">💧 Humidity</span><span class="val" id="env-hum">--</span></div>
-      <div class="env-row"><span class="label">🌧️ Rainfall</span><span class="val" id="env-rain">--</span></div>
-      <div class="env-row"><span class="label">💨 Wind</span><span class="val" id="env-wind">--</span></div>
+      <div class="env-row"><span class="label"><i class="fa-solid fa-temperature-half" style="color:#6ee7b7;width:13px;"></i> Temperature</span><span class="val" id="env-temp">--</span></div>
+      <div class="env-row"><span class="label"><i class="fa-solid fa-droplet" style="color:#60a5fa;width:13px;"></i> Humidity</span><span class="val" id="env-hum">--</span></div>
+      <div class="env-row"><span class="label"><i class="fa-solid fa-cloud-rain" style="color:#93c5fd;width:13px;"></i> Rainfall</span><span class="val" id="env-rain">--</span></div>
+      <div class="env-row"><span class="label"><i class="fa-solid fa-wind" style="color:#a1a1aa;width:13px;"></i> Wind</span><span class="val" id="env-wind">--</span></div>
 
       <div class="env-section-title" style="margin-top:8px;"><i class="fa-solid fa-seedling"></i> Soil Conditions</div>
-      <div class="env-row"><span class="label">🌱 Soil Moisture</span><span class="val" id="env-moist">--</span></div>
-      <div class="env-row"><span class="label">🧪 Soil pH</span><span class="val" id="env-ph">--</span></div>
-      <div class="env-row"><span class="label">🚰 Water Depth</span><span class="val" id="env-water">--</span></div>
+      <div class="env-row"><span class="label"><i class="fa-solid fa-water" style="color:#34d399;width:13px;"></i> Soil Moisture</span><span class="val" id="env-moist">--</span></div>
+      <div class="env-row"><span class="label"><i class="fa-solid fa-flask" style="color:#a7f3d0;width:13px;"></i> Soil pH</span><span class="val" id="env-ph">--</span></div>
+      <div class="env-row"><span class="label"><i class="fa-solid fa-arrow-down" style="color:#60a5fa;width:13px;"></i> Water Depth</span><span class="val" id="env-water">--</span></div>
 
       <div class="env-section-title" style="margin-top:8px;"><i class="fa-solid fa-leaf"></i> Vegetation</div>
-      <div class="env-row"><span class="label">🌿 NDVI Score</span><span class="val" id="env-ndvi">--</span></div>
-      <div class="env-row"><span class="label">🏷️ NDVI Level</span><span class="val" id="env-ndvi-level">--</span></div>
+      <div class="env-row"><span class="label"><i class="fa-solid fa-leaf" style="color:#34d399;width:13px;"></i> NDVI Score</span><span class="val" id="env-ndvi">--</span></div>
+      <div class="env-row"><span class="label"><i class="fa-solid fa-tag" style="color:#a1a1aa;width:13px;"></i> NDVI Level</span><span class="val" id="env-ndvi-level">--</span></div>
 
       <div class="env-section-title" style="margin-top:8px;"><i class="fa-solid fa-industry"></i> Air Quality</div>
-      <div class="env-row"><span class="label">🏭 Factory Dist</span><span class="val" id="env-factory">--</span></div>
-      <div class="env-row"><span class="label">☁️ NO₂ Level</span><span class="val" id="env-no2">Low</span></div>
+      <div class="env-row"><span class="label"><i class="fa-solid fa-industry" style="color:#f59e0b;width:13px;"></i> Factory Dist</span><span class="val" id="env-factory">--</span></div>
+      <div class="env-row"><span class="label"><i class="fa-solid fa-smog" style="color:#a1a1aa;width:13px;"></i> NO2 Level</span><span class="val" id="env-no2">Low</span></div>
 
       <div class="env-section-title" style="margin-top:8px;"><i class="fa-solid fa-water"></i> Water Bodies</div>
-      <div class="env-row"><span class="label">💧 Water pH</span><span class="val" id="env-water-ph">--</span></div>
-      <div class="env-row"><span class="label">🧂 Salinity</span><span class="val" id="env-water-salinity">--</span></div>
-      <div class="env-row"><span class="label">🧪 Water TDS</span><span class="val" id="env-water-tds">--</span></div>
-      <div class="env-row"><span class="label">🌊 Water Type</span><span class="val" id="env-water-type" style="font-size:9px;">--</span></div>
+      <div class="env-row"><span class="label"><i class="fa-solid fa-droplet" style="color:#38bdf8;width:13px;"></i> Water pH</span><span class="val" id="env-water-ph">--</span></div>
+      <div class="env-row"><span class="label"><i class="fa-solid fa-cubes-stacked" style="color:#a1a1aa;width:13px;"></i> Salinity</span><span class="val" id="env-water-salinity">--</span></div>
+      <div class="env-row"><span class="label"><i class="fa-solid fa-vial" style="color:#38bdf8;width:13px;"></i> Water TDS</span><span class="val" id="env-water-tds">--</span></div>
+      <div class="env-row"><span class="label"><i class="fa-solid fa-water" style="color:#38bdf8;width:13px;"></i> Water Type</span><span class="val" id="env-water-type" style="font-size:9px;">--</span></div>
     </div>
 
     <!-- ENV Toggle Button -->
@@ -589,7 +690,7 @@
           <i class="fa-solid fa-location-dot"></i> Target Location
         </span>
         <div style="display:flex;align-items:center;gap:6px;">
-          <span id="coord-display" style="font-family:'Orbitron';font-size:10px;color:#fff;">Lat: 11.02°, Lon: 76.96°</span>
+          <span id="coord-display" style="font-family:'Inter';font-size:10px;color:#fff;">Lat: 11.02°, Lon: 76.96°</span>
           <button class="box-ctrl-btn" onclick="toggleSearchBoxMinimize()" title="Minimize Search Box" id="search-min-btn">
             <i class="fa-solid fa-minus" id="search-min-icon"></i>
           </button>
@@ -600,16 +701,16 @@
       </div>
       <div class="search-box-body" id="search-box-body">
         <!-- Target Location Voice Language Selector -->
-        <div style="display:flex;align-items:center;justify-content:space-between;margin:5px 0 6px 0;padding:3px 8px;background:rgba(0,240,255,0.06);border-radius:8px;border:1px solid rgba(0,240,255,0.18);font-size:10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin:5px 0 6px 0;padding:3px 8px;background:rgba(52,211,153,0.06);border-radius:8px;border:1px solid rgba(52,211,153,0.18);font-size:10px;">
           <span style="color:#cbd5e1;font-weight:700;display:flex;align-items:center;gap:4px;">
             <i class="fa-solid fa-language" style="color:var(--cyan-glow);"></i> Voice Language:
           </span>
           <div style="display:flex;gap:4px;">
-            <button id="target-lang-mode-auto" type="button" onclick="setTargetVoiceLanguageMode('auto')" style="background:rgba(0,240,255,0.3);border:1px solid #00f0ff;color:#fff;border-radius:10px;font-size:9px;font-weight:700;padding:2px 8px;cursor:pointer;" title="Automatically detect and speak in native regional language">
-              🌐 Auto Regional
+            <button id="target-lang-mode-auto" type="button" onclick="setTargetVoiceLanguageMode('auto')" style="background:rgba(52,211,153,0.3);border:1px solid #34d399;color:#fff;border-radius:10px;font-size:9px;font-weight:700;padding:2px 8px;cursor:pointer;" title="Automatically detect and speak in native regional language">
+              Auto Regional
             </button>
             <button id="target-lang-mode-en" type="button" onclick="setTargetVoiceLanguageMode('en')" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.2);color:#ccc;border-radius:10px;font-size:9px;font-weight:700;padding:2px 8px;cursor:pointer;" title="Permanently speak in English only for all locations">
-              🇬🇧 English Always
+              English Always
             </button>
           </div>
         </div>
@@ -624,10 +725,10 @@
           <button class="btn-icon" onclick="searchLocationByName()" title="Search">
             <i class="fa-solid fa-magnifying-glass"></i>
           </button>
-          <button id="target-voice-play-btn" class="btn-icon" onclick="speakCurrentLocation()" title="Speak Location Telemetry" style="background:rgba(0,240,255,0.3);color:#00f0ff;border:1px solid var(--cyan-glow);">
+          <button id="target-voice-play-btn" class="btn-icon" onclick="speakCurrentLocation()" title="Speak Location Telemetry" style="background:rgba(52,211,153,0.3);color:#34d399;border:1px solid var(--cyan-glow);">
             <i class="fa-solid fa-play"></i>
           </button>
-          <button id="target-voice-mute-btn" class="btn-icon" onclick="toggleTargetVoiceMute()" title="Stop Voice / Mute Audio" style="background:rgba(0,240,255,0.2);color:#00f0ff;border:1px solid var(--cyan-glow);">
+          <button id="target-voice-mute-btn" class="btn-icon" onclick="toggleTargetVoiceMute()" title="Stop Voice / Mute Audio" style="background:rgba(52,211,153,0.2);color:#34d399;border:1px solid var(--cyan-glow);">
             <i class="fa-solid fa-volume-high" id="target-voice-mute-icon"></i>
           </button>
           <!-- In-Page Voice & Location Fallback Banner -->
@@ -639,22 +740,22 @@
               <button type="button" onclick="closeVoiceBanner()" style="background:none;border:none;color:#888;font-size:16px;cursor:pointer;">&times;</button>
             </div>
             <div style="display:flex;gap:6px;margin-bottom:8px;">
-              <input type="text" id="voice-banner-input" placeholder="Speak or type location name..." style="flex:1;background:rgba(255,255,255,0.08);border:1px solid rgba(0,240,255,0.4);border-radius:6px;color:#fff;padding:6px 10px;font-size:12px;outline:none;" onkeypress="if(event.key==='Enter') submitVoiceBannerSearch()"/>
-              <button type="button" onclick="submitVoiceBannerSearch()" style="background:linear-gradient(135deg,#00f0ff,#0070f3);border:none;border-radius:6px;color:#000;font-weight:800;padding:6px 12px;font-size:11px;cursor:pointer;">GO</button>
+              <input type="text" id="voice-banner-input" placeholder="Speak or type location name..." style="flex:1;background:rgba(255,255,255,0.08);border:1px solid rgba(52,211,153,0.4);border-radius:6px;color:#fff;padding:6px 10px;font-size:12px;outline:none;" onkeypress="if(event.key==='Enter') submitVoiceBannerSearch()"/>
+              <button type="button" onclick="submitVoiceBannerSearch()" style="background:linear-gradient(135deg,#34d399,#0070f3);border:none;border-radius:6px;color:#000;font-weight:800;padding:6px 12px;font-size:11px;cursor:pointer;">GO</button>
             </div>
             <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
               <span style="font-size:9px;color:#888;margin-right:2px;">Quick:</span>
-              <button type="button" onclick="quickSelectVoiceLoc('Erode, Tamil Nadu, India')" style="background:rgba(0,240,255,0.15);border:1px solid var(--cyan-glow);border-radius:12px;color:#00f0ff;font-size:10px;padding:3px 8px;cursor:pointer;">🌿 Erode (Turmeric)</button>
-              <button type="button" onclick="quickSelectVoiceLoc('Kashmir Valley, India')" style="background:rgba(0,240,255,0.15);border:1px solid var(--cyan-glow);border-radius:12px;color:#00f0ff;font-size:10px;padding:3px 8px;cursor:pointer;">🍎 Kashmir (Apple)</button>
-              <button type="button" onclick="quickSelectVoiceLoc('Amazon Rainforest, Brazil')" style="background:rgba(0,77,32,0.3);border:1px solid #39ff14;border-radius:12px;color:#39ff14;font-size:10px;padding:3px 8px;cursor:pointer;">🌲 Amazon Rainforest</button>
-              <button type="button" onclick="quickSelectVoiceLoc('Sundarbans Mangrove Forest, India')" style="background:rgba(0,77,32,0.3);border:1px solid #39ff14;border-radius:12px;color:#39ff14;font-size:10px;padding:3px 8px;cursor:pointer;">🌲 Sundarbans</button>
-              <button type="button" onclick="quickSelectVoiceLoc('Congo Basin Forest, Central Africa')" style="background:rgba(0,77,32,0.3);border:1px solid #39ff14;border-radius:12px;color:#39ff14;font-size:10px;padding:3px 8px;cursor:pointer;">🌲 Congo Basin</button>
-              <button type="button" onclick="quickSelectVoiceLoc('Boreal Forest Taiga, Siberia')" style="background:rgba(0,77,32,0.3);border:1px solid #39ff14;border-radius:12px;color:#39ff14;font-size:10px;padding:3px 8px;cursor:pointer;">🌲 Boreal Taiga</button>
-              <button type="button" onclick="quickSelectVoiceLoc('Punjab, India')" style="background:rgba(0,240,255,0.15);border:1px solid var(--cyan-glow);border-radius:12px;color:#00f0ff;font-size:10px;padding:3px 8px;cursor:pointer;">🌾 Punjab (Wheat)</button>
-              <button type="button" onclick="quickSelectVoiceLoc('Thar Desert Arid Wasteland, Rajasthan, India')" style="background:rgba(234,179,8,0.25);border:1px solid #eab308;border-radius:12px;color:#eab308;font-size:10px;padding:3px 8px;cursor:pointer;">🥜 Thar (Barren Land)</button>
-              <button type="button" onclick="quickSelectVoiceLoc('Salinas Valley, California, USA')" style="background:rgba(0,240,255,0.15);border:1px solid var(--cyan-glow);border-radius:12px;color:#00f0ff;font-size:10px;padding:3px 8px;cursor:pointer;">🍓 Salinas (Strawberry)</button>
-              <button type="button" onclick="quickSelectVoiceLoc('Nagpur, Maharashtra, India')" style="background:rgba(0,240,255,0.15);border:1px solid var(--cyan-glow);border-radius:12px;color:#00f0ff;font-size:10px;padding:3px 8px;cursor:pointer;">🍊 Nagpur (Orange)</button>
-              <button type="button" onclick="quickSelectVoiceLoc('Bay of Bengal Deep Marine Waters')" style="background:rgba(0,112,243,0.25);border:1px solid #00f0ff;border-radius:12px;color:#00f0ff;font-size:10px;padding:3px 8px;cursor:pointer;">🌊 Bay of Bengal (Ocean)</button>
+              <button type="button" onclick="quickSelectVoiceLoc('Erode, Tamil Nadu, India')" style="background:rgba(52,211,153,0.15);border:1px solid var(--cyan-glow);border-radius:12px;color:#34d399;font-size:10px;padding:3px 8px;cursor:pointer;">Erode (Turmeric)</button>
+              <button type="button" onclick="quickSelectVoiceLoc('Kashmir Valley, India')" style="background:rgba(52,211,153,0.15);border:1px solid var(--cyan-glow);border-radius:12px;color:#34d399;font-size:10px;padding:3px 8px;cursor:pointer;">Kashmir (Apple)</button>
+              <button type="button" onclick="quickSelectVoiceLoc('Amazon Rainforest, Brazil')" style="background:rgba(0,77,32,0.3);border:1px solid #39ff14;border-radius:12px;color:#39ff14;font-size:10px;padding:3px 8px;cursor:pointer;">Amazon Rainforest</button>
+              <button type="button" onclick="quickSelectVoiceLoc('Sundarbans Mangrove Forest, India')" style="background:rgba(0,77,32,0.3);border:1px solid #39ff14;border-radius:12px;color:#39ff14;font-size:10px;padding:3px 8px;cursor:pointer;">Sundarbans</button>
+              <button type="button" onclick="quickSelectVoiceLoc('Congo Basin Forest, Central Africa')" style="background:rgba(0,77,32,0.3);border:1px solid #39ff14;border-radius:12px;color:#39ff14;font-size:10px;padding:3px 8px;cursor:pointer;">Congo Basin</button>
+              <button type="button" onclick="quickSelectVoiceLoc('Boreal Forest Taiga, Siberia')" style="background:rgba(0,77,32,0.3);border:1px solid #39ff14;border-radius:12px;color:#39ff14;font-size:10px;padding:3px 8px;cursor:pointer;">Boreal Taiga</button>
+              <button type="button" onclick="quickSelectVoiceLoc('Punjab, India')" style="background:rgba(52,211,153,0.15);border:1px solid var(--cyan-glow);border-radius:12px;color:#34d399;font-size:10px;padding:3px 8px;cursor:pointer;">Punjab (Wheat)</button>
+              <button type="button" onclick="quickSelectVoiceLoc('Thar Desert Arid Wasteland, Rajasthan, India')" style="background:rgba(234,179,8,0.25);border:1px solid #eab308;border-radius:12px;color:#eab308;font-size:10px;padding:3px 8px;cursor:pointer;">Thar (Barren Land)</button>
+              <button type="button" onclick="quickSelectVoiceLoc('Salinas Valley, California, USA')" style="background:rgba(52,211,153,0.15);border:1px solid var(--cyan-glow);border-radius:12px;color:#34d399;font-size:10px;padding:3px 8px;cursor:pointer;">Salinas (Strawberry)</button>
+              <button type="button" onclick="quickSelectVoiceLoc('Nagpur, Maharashtra, India')" style="background:rgba(52,211,153,0.15);border:1px solid var(--cyan-glow);border-radius:12px;color:#34d399;font-size:10px;padding:3px 8px;cursor:pointer;">Nagpur (Orange)</button>
+              <button type="button" onclick="quickSelectVoiceLoc('Bay of Bengal Deep Marine Waters')" style="background:rgba(0,112,243,0.25);border:1px solid #34d399;border-radius:12px;color:#34d399;font-size:10px;padding:3px 8px;cursor:pointer;">Bay of Bengal (Ocean)</button>
             </div>
           </div>
         </div>
@@ -707,7 +808,7 @@
         <div class="water-ph-badge" id="water-ph-badge">
           <i class="fa-solid fa-water"></i>
           <span id="water-ph-text">Water pH: --</span>
-          <span id="water-salinity-text" style="color:#00f0ff;font-size:10px;font-weight:700;">Salinity: --</span>
+          <span id="water-salinity-text" style="color:#34d399;font-size:10px;font-weight:700;">Salinity: --</span>
           <span id="water-type-text" style="color:#aaa;font-size:10px;"></span>
         </div>
         <div class="cv-legend">
@@ -752,7 +853,7 @@
         <span id="yield-status-tag" class="status-tag tag-optimal">OPTIMAL</span>
       </div>
       <!-- Real Attractive Virtual 3D Crop Emoji Hero -->
-      <div id="crop-hero-visual" style="font-size:46px;text-align:center;margin:4px 0 6px 0;filter:drop-shadow(0 0 14px rgba(0,240,255,0.7));animation:floatEmoji 2.5s ease-in-out infinite;">🌾</div>
+      <div id="crop-hero-visual" style="font-size:46px;text-align:center;margin:4px 0 6px 0;">🌾</div>
       <div style="font-size:18px;font-weight:800;color:#fff;margin-bottom:3px;" id="rec-crop-name">Pearl Millet (Bajra)</div>
       <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;" id="yield-reason">Favorable agricultural conditions.</div>
 
@@ -788,19 +889,19 @@
           <span>Accuracy Score</span><span id="acc-pct-label">88.9%</span>
         </div>
         <div class="acc-bar-bg">
-          <div class="acc-bar-fill" id="acc-bar" style="width:88.9%;background:linear-gradient(90deg,#32cd32,#00f0ff);"></div>
+          <div class="acc-bar-fill" id="acc-bar" style="width:88.9%;background:linear-gradient(90deg,#32cd32,#34d399);"></div>
         </div>
       </div>
 
       <!-- Economic Profit & Revenue Prediction (Both 2D and 3D) -->
-      <div id="crop-profit-card" style="margin-top:10px;padding:9px 11px;background:rgba(0,240,255,0.06);border:1px solid rgba(0,240,255,0.25);border-radius:8px;">
+      <div id="crop-profit-card" style="margin-top:10px;padding:9px 11px;background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.25);border-radius:8px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
           <span style="font-size:11px;font-weight:800;color:var(--cyan-glow);"><i class="fa-solid fa-coins"></i> Economic Profit & Return</span>
           <span id="crop-roi-badge" style="font-size:10px;font-weight:800;color:#32cd32;background:rgba(50,205,50,0.15);padding:2px 6px;border-radius:4px;">ROI: +255%</span>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;">
           <div><span style="color:#8a99ad;font-size:10px;">Market Price:</span><br/><strong id="profit-market-price" style="color:#fff;">$350 / Ton</strong></div>
-          <div><span style="color:#8a99ad;font-size:10px;">Gross Revenue:</span><br/><strong id="profit-gross-rev" style="color:#00f0ff;">$2,313 / Ha</strong></div>
+          <div><span style="color:#8a99ad;font-size:10px;">Gross Revenue:</span><br/><strong id="profit-gross-rev" style="color:#34d399;">$2,313 / Ha</strong></div>
           <div><span style="color:#8a99ad;font-size:10px;">Production Cost:</span><br/><strong id="profit-cost" style="color:#ffaa88;">$650 / Ha</strong></div>
           <div><span style="color:#8a99ad;font-size:10px;">Estimated Net Profit:</span><br/><strong id="profit-net-val" style="color:#32cd32;font-size:12px;">+$1,663 / Ha</strong></div>
         </div>
@@ -808,7 +909,7 @@
         <div style="margin-top:8px;padding-top:6px;border-top:1px dashed rgba(255,255,255,0.12);font-size:10px;color:#bbb;display:flex;justify-content:space-between;">
           <span>📅 Prior Year: <strong id="hist-yield-stat" style="color:#ffcc88;">5.8 T/Ha</strong></span>
           <span>📈 Growth: <strong id="yield-growth-stat" style="color:#32cd32;">+14.0%</strong></span>
-          <span>💵 Profit Gain: <strong id="profit-growth-stat" style="color:#00f0ff;">+23.2%</strong></span>
+          <span>💵 Profit Gain: <strong id="profit-growth-stat" style="color:#34d399;">+23.2%</strong></span>
         </div>
       </div>
 
@@ -857,13 +958,13 @@
         <span id="telemetry-pulse" style="font-size:9px;color:var(--green-glow);display:flex;align-items:center;gap:3px;"><span class="dot" style="width:6px;height:6px;border-radius:50%;background:var(--green-glow);animation:pulse-dot 1.5s infinite;display:inline-block;"></span>LIVE</span>
       </div>
       <div class="telemetry-list">
-        <div class="telemetry-item"><span class="label">🌡️ Temperature</span><strong id="tel-temp">28.5 °C</strong></div>
-        <div class="telemetry-item"><span class="label">💧 Humidity</span><strong id="tel-hum">65 %</strong></div>
-        <div class="telemetry-item"><span class="label">🌱 Soil Moisture (0-7cm)</span><strong id="tel-moist">38.5 %</strong></div>
-        <div class="telemetry-item"><span class="label">🧪 Soil pH Level</span><strong id="tel-ph">6.5</strong></div>
+        <div class="telemetry-item"><span class="label"><i class="fa-solid fa-temperature-half" style="color:#6ee7b7;width:13px;"></i> Temperature</span><strong id="tel-temp">28.5 °C</strong></div>
+        <div class="telemetry-item"><span class="label"><i class="fa-solid fa-droplet" style="color:#60a5fa;width:13px;"></i> Humidity</span><strong id="tel-hum">65 %</strong></div>
+        <div class="telemetry-item"><span class="label"><i class="fa-solid fa-water" style="color:#34d399;width:13px;"></i> Soil Moisture (0-7cm)</span><strong id="tel-moist">38.5 %</strong></div>
+        <div class="telemetry-item"><span class="label"><i class="fa-solid fa-flask" style="color:#a7f3d0;width:13px;"></i> Soil pH Level</span><strong id="tel-ph">6.5</strong></div>
         <div class="telemetry-item"><span class="label">🧂 Water Salinity</span><strong id="tel-salinity">35.0 PSU</strong></div>
         <div class="telemetry-item"><span class="label">🚰 Underground Water</span><strong id="tel-water">14.2 m</strong></div>
-        <div class="telemetry-item"><span class="label">🌧️ Rainfall Est.</span><strong id="tel-rain">--</strong></div>
+        <div class="telemetry-item"><span class="label"><i class="fa-solid fa-cloud-rain" style="color:#93c5fd;width:13px;"></i> Rainfall Est.</span><strong id="tel-rain">--</strong></div>
       </div>
     </div>
 
@@ -890,7 +991,7 @@
         </div>
         <div class="arena-badge">
           <div class="a-name">🏙️ Cities</div>
-          <div class="a-val" id="arena-city-val" style="color:#00f0ff;">74</div>
+          <div class="a-val" id="arena-city-val" style="color:#34d399;">74</div>
           <div style="font-size:8px;color:#aaa;">%</div>
         </div>
         <div class="arena-badge">
@@ -923,7 +1024,7 @@
           <div style="color:#ccc;" id="hist-moist-old">Moisture: --</div>
           <div style="color:#ccc;" id="hist-ndvi-old">NDVI: --</div>
         </div>
-        <div style="background:rgba(0,240,255,0.1);border:1px solid rgba(0,240,255,0.3);border-radius:6px;padding:6px;">
+        <div style="background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);border-radius:6px;padding:6px;">
           <div style="color:var(--cyan-glow);font-weight:700;margin-bottom:3px;">📍 Current</div>
           <div style="color:#ccc;" id="hist-temp-now">Temp: --</div>
           <div style="color:#ccc;" id="hist-moist-now">Moisture: --</div>
@@ -965,7 +1066,7 @@
     <button onclick="togglePdfDrawer()" style="background:none;border:none;color:#aaa;font-size:20px;cursor:pointer;">&times;</button>
   </div>
 
-  <button onclick="downloadPDFReport()" style="width:100%;background:linear-gradient(135deg,#00f0ff,#7000ff);color:#fff;border:none;padding:12px;border-radius:8px;font-weight:800;cursor:pointer;font-size:13px;margin-bottom:10px;box-shadow:0 4px 15px rgba(0,240,255,0.4);">
+  <button onclick="downloadPDFReport()" style="width:100%;background:linear-gradient(135deg,#34d399,#059669);color:#fff;border:none;padding:12px;border-radius:8px;font-weight:800;cursor:pointer;font-size:13px;margin-bottom:10px;box-shadow:0 4px 15px rgba(52,211,153,0.4);">
     <i class="fa-solid fa-download"></i> Download PDF Report
   </button>
 
@@ -1039,7 +1140,7 @@
       <span style="font-size:9px;color:var(--text-muted);">Powered by HuggingFace LLM</span>
     </h3>
     <div style="display:flex;align-items:center;gap:8px;">
-      <button id="chat-voice-toggle-btn" type="button" onclick="toggleChatVoiceSpeech()" title="Toggle voice reading of AI answers" style="background:rgba(0,240,255,0.15);border:1px solid #00f0ff;color:#00f0ff;border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;display:flex;align-items:center;gap:4px;">
+      <button id="chat-voice-toggle-btn" type="button" onclick="toggleChatVoiceSpeech()" title="Toggle voice reading of AI answers" style="background:rgba(52,211,153,0.15);border:1px solid #34d399;color:#34d399;border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;display:flex;align-items:center;gap:4px;">
         <i class="fa-solid fa-volume-high" id="chat-voice-icon"></i>
         <span id="chat-voice-label">Voice: ON</span>
       </button>
@@ -1047,17 +1148,17 @@
     </div>
   </div>
   <!-- Multilingual Regional Language Bar -->
-  <div id="chat-lang-bar" style="display:flex;align-items:center;justify-content:space-between;padding:6px 12px;background:rgba(0,240,255,0.06);border-bottom:1px solid rgba(0,240,255,0.15);font-size:11px;">
+  <div id="chat-lang-bar" style="display:flex;align-items:center;justify-content:space-between;padding:6px 12px;background:rgba(52,211,153,0.06);border-bottom:1px solid rgba(52,211,153,0.15);font-size:11px;">
     <span style="display:flex;align-items:center;gap:5px;color:#cbd5e1;">
       <i class="fa-solid fa-language" style="color:var(--cyan-glow);font-size:13px;"></i>
       <span style="font-size:10px;text-transform:uppercase;font-weight:700;color:var(--cyan-glow);">Language:</span>
     </span>
     <div style="display:flex;align-items:center;gap:6px;">
-      <button id="lang-btn-en" type="button" onclick="setChatLanguage('en-US', 'English')" style="padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;cursor:pointer;background:rgba(0,240,255,0.25);border:1px solid #00f0ff;color:#fff;">English</button>
+      <button id="lang-btn-en" type="button" onclick="setChatLanguage('en-US', 'English')" style="padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;cursor:pointer;background:rgba(52,211,153,0.25);border:1px solid #34d399;color:#fff;">English</button>
       <button id="lang-btn-regional" type="button" onclick="toggleRegionalLanguage()" style="padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;cursor:pointer;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:#ccc;" title="Click to respond in the native regional language of this location">
         <span id="regional-lang-label">Tamil (தமிழ்)</span>
       </button>
-      <select id="chat-lang-select" onchange="setChatLanguage(this.value, this.options[this.selectedIndex].text)" style="background:rgba(10,18,35,0.9);border:1px solid rgba(0,240,255,0.3);color:#00f0ff;border-radius:6px;font-size:10px;padding:2px 4px;outline:none;">
+      <select id="chat-lang-select" onchange="setChatLanguage(this.value, this.options[this.selectedIndex].text)" style="background:rgba(10,18,35,0.9);border:1px solid rgba(52,211,153,0.3);color:#34d399;border-radius:6px;font-size:10px;padding:2px 4px;outline:none;">
         <option value="en-US">English (Global)</option>
         <option value="ta-IN">Tamil (தமிழ்)</option>
         <option value="hi-IN">Hindi (हिन्दी)</option>
@@ -1079,19 +1180,19 @@
   </div>
   <div id="chat-body" class="ai-chat-body">
     <div class="chat-msg bot">
-      👋 Hello! I'm your <strong>Sentinel-Earth AI Advisor</strong>.<br/>
+      Hello! I'm your <strong>Sentinel-Earth AI Advisor</strong>.<br/>
       Ask me about crops, soil pH, factory proximity, NDVI, water levels, or any agricultural question!
     </div>
   </div>
     <!-- Quick Suggestion Action Chips -->
-  <div id="chat-quick-chips" style="display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:rgba(5,15,30,0.7);border-top:1px solid rgba(0,240,255,0.15);">
-    <button type="button" onclick="askQuickQuestion('Which crop produces the highest yield in this region?')" style="background:rgba(50,205,50,0.15);border:1px solid #32cd32;color:#50cd32;padding:4px 9px;border-radius:12px;font-size:10px;cursor:pointer;white-space:nowrap;font-weight:700;">🌾 Best Crop & Yield</button>
-    <button type="button" onclick="askQuickQuestion('Will building houses or buildings here cause flood damage, soil collapse, or suffer from nearby factory air and water pollution?')" style="background:rgba(255,100,50,0.18);border:1px solid #ff6432;color:#ff9070;padding:4px 9px;border-radius:12px;font-size:10px;cursor:pointer;white-space:nowrap;font-weight:700;">⚠️ Building Collapse & Pollution Hazards</button>
-    <button type="button" onclick="askQuickQuestion('What is the live water salinity in PSU/TDS and pH level of the river, lake, or ocean here?')" style="background:rgba(0,180,255,0.18);border:1px solid #00b4ff;color:#70d0ff;padding:4px 9px;border-radius:12px;font-size:10px;cursor:pointer;white-space:nowrap;font-weight:700;">🌊 Water Salinity & pH</button>
-    <button type="button" onclick="askQuickQuestion('Can any house or building be constructed on this barren land?')" style="background:rgba(200,160,96,0.18);border:1px solid #c8a060;color:#f0c080;padding:4px 9px;border-radius:12px;font-size:10px;cursor:pointer;white-space:nowrap;font-weight:700;">🏗️ Build on Barren Land?</button>
-    <button type="button" onclick="askQuickQuestion('What is the soil pH and how to improve fertility?')" style="background:rgba(0,240,255,0.15);border:1px solid #00f0ff;color:#00f0ff;padding:4px 9px;border-radius:12px;font-size:10px;cursor:pointer;white-space:nowrap;font-weight:700;">🧪 Soil pH & Quality</button>
-    <button type="button" onclick="askQuickQuestion('What is the underground water table depth and irrigation needs?')" style="background:rgba(30,144,255,0.15);border:1px solid #1e90ff;color:#60b0ff;padding:4px 9px;border-radius:12px;font-size:10px;cursor:pointer;white-space:nowrap;font-weight:700;">💧 Water Table Depth</button>
-    <button type="button" onclick="askQuickQuestion('Explain Sentinel satellite NDVI vegetation health for this location')" style="background:rgba(112,0,255,0.15);border:1px solid #9933ff;color:#cc88ff;padding:4px 9px;border-radius:12px;font-size:10px;cursor:pointer;white-space:nowrap;font-weight:700;">🛰️ NDVI Satellite Data</button>
+  <div id="chat-quick-chips" style="display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:rgba(5,15,30,0.7);border-top:1px solid rgba(52,211,153,0.15);">
+    <button type="button" onclick="askQuickQuestion('Which crop produces the highest yield in this region?')" style="background:rgba(50,205,50,0.15);border:1px solid #32cd32;color:#50cd32;padding:4px 9px;border-radius:12px;font-size:10px;cursor:pointer;white-space:nowrap;font-weight:700;">Best Crop & Yield</button>
+    <button type="button" onclick="askQuickQuestion('Will building houses or buildings here cause flood damage, soil collapse, or suffer from nearby factory air and water pollution?')" style="background:rgba(255,100,50,0.18);border:1px solid #ff6432;color:#ff9070;padding:4px 9px;border-radius:12px;font-size:10px;cursor:pointer;white-space:nowrap;font-weight:700;">Building Collapse & Pollution Hazards</button>
+    <button type="button" onclick="askQuickQuestion('What is the live water salinity in PSU/TDS and pH level of the river, lake, or ocean here?')" style="background:rgba(0,180,255,0.18);border:1px solid #00b4ff;color:#70d0ff;padding:4px 9px;border-radius:12px;font-size:10px;cursor:pointer;white-space:nowrap;font-weight:700;">Water Salinity & pH</button>
+    <button type="button" onclick="askQuickQuestion('Can any house or building be constructed on this barren land?')" style="background:rgba(200,160,96,0.18);border:1px solid #c8a060;color:#f0c080;padding:4px 9px;border-radius:12px;font-size:10px;cursor:pointer;white-space:nowrap;font-weight:700;">Build on Barren Land?</button>
+    <button type="button" onclick="askQuickQuestion('What is the soil pH and how to improve fertility?')" style="background:rgba(52,211,153,0.15);border:1px solid #34d399;color:#34d399;padding:4px 9px;border-radius:12px;font-size:10px;cursor:pointer;white-space:nowrap;font-weight:700;"><i class="fa-solid fa-flask" style="color:#a7f3d0;width:13px;"></i> Soil pH & Quality</button>
+    <button type="button" onclick="askQuickQuestion('What is the underground water table depth and irrigation needs?')" style="background:rgba(30,144,255,0.15);border:1px solid #1e90ff;color:#60b0ff;padding:4px 9px;border-radius:12px;font-size:10px;cursor:pointer;white-space:nowrap;font-weight:700;">Water Table Depth</button>
+    <button type="button" onclick="askQuickQuestion('Explain Sentinel satellite NDVI vegetation health for this location')" style="background:rgba(112,0,255,0.15);border:1px solid #9933ff;color:#cc88ff;padding:4px 9px;border-radius:12px;font-size:10px;cursor:pointer;white-space:nowrap;font-weight:700;">NDVI Satellite Data</button>
   </div>
   <!-- Bottom Voice Reader Bar -->
   <div class="chat-voice-reader-bar" style="display:flex;justify-content:space-between;align-items:center;padding:5px 12px;background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.08);font-size:11px;">
@@ -1099,7 +1200,7 @@
       <i class="fa-solid fa-volume-high" style="color:var(--cyan-glow);" id="bottom-voice-icon"></i>
       <span style="font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--cyan-glow);font-weight:700;">AI Voice Reader:</span>
     </span>
-    <button id="toggle-reader-btn" type="button" onclick="toggleChatVoiceSpeech()" style="background:rgba(0,240,255,0.2);border:1px solid var(--cyan-glow);color:#00f0ff;padding:3px 10px;border-radius:12px;font-size:10px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;">
+    <button id="toggle-reader-btn" type="button" onclick="toggleChatVoiceSpeech()" style="background:rgba(52,211,153,0.2);border:1px solid var(--cyan-glow);color:#34d399;padding:3px 10px;border-radius:12px;font-size:10px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;">
       <i class="fa-solid fa-check"></i> <span id="reader-btn-text">Voice Reader: ON</span>
     </button>
   </div>
@@ -1107,7 +1208,7 @@
     <input type="text" id="chat-input" class="search-input"
       placeholder="Ask about crop yield, soil, satellite data..."
       onkeypress="if(event.key==='Enter') sendChatMessage()"/>
-    <button class="btn-icon" id="chat-mic-btn" onclick="startVoiceChatInput()" title="Voice Chat" style="background:rgba(0,240,255,0.2);color:#00f0ff;border:1px solid var(--cyan-glow);">
+    <button class="btn-icon" id="chat-mic-btn" onclick="startVoiceChatInput()" title="Voice Chat" style="background:rgba(52,211,153,0.2);color:#34d399;border:1px solid var(--cyan-glow);">
       <i class="fa-solid fa-microphone" id="chat-mic-icon"></i>
     </button>
     <button class="btn-icon" onclick="sendChatMessage()">
