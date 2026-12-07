@@ -50,10 +50,10 @@ def generate_satellite_imagery(lat, lon, width=500, height=350):
         (10.0 <= lat <= 55.0 and -55.0 <= lon <= -20.0)  # North Atlantic
     )
     is_forest = (
-        (-15.0 <= lat <= 6.0 and -79.0 <= lon <= -45.0) or  # Amazon
-        (21.4 <= lat <= 22.8 and 88.0 <= lon <= 90.5) or   # Sundarbans
-        (-6.0 <= lat <= 6.0 and 11.0 <= lon <= 31.0) or    # Congo Basin
-        (52.0 <= lat <= 70.0 and (lon <= -55.0 or lon >= 10.0)) or # Boreal / Taiga
+        (-9.0 <= lat <= 5.0 and -74.0 <= lon <= -54.0) or   # Amazon Core (Excludes Cerrado/Mato Grosso)
+        (21.4 <= lat <= 22.8 and 88.3 <= lon <= 89.9) or    # Sundarbans
+        (-4.0 <= lat <= 4.0 and 14.0 <= lon <= 28.0) or     # Congo Basin Core
+        (57.5 <= lat <= 70.0 and ((-140.0 <= lon <= -55.0) or (60.0 <= lon <= 175.0))) or # Boreal / Taiga (Excludes Europe & Prairies)
         (-46.0 <= lat <= -35.0 and -75.0 <= lon <= -70.0) or # Valdivian
         (47.5 <= lat <= 49.0 and 7.5 <= lon <= 8.8) or      # Black Forest
         (-17.0 <= lat <= -15.0 and 145.0 <= lon <= 145.8) or # Daintree
@@ -165,7 +165,7 @@ def generate_satellite_imagery(lat, lon, width=500, height=350):
     if high_ndvi_pct >= med_ndvi_pct and high_ndvi_pct >= low_ndvi_pct:
         dominant_ndvi = {
             "level": "HIGH NDVI",
-            "score": round(max(0.60, avg_ndvi + 0.15), 2),
+            "score": round(float(np.clip(avg_ndvi + 0.08, 0.60, 0.92)), 2),
             "percentage": round(high_ndvi_pct, 1),
             "status": "Rich Dense Vegetation & High Photosynthetic Activity",
             "color": "#00e676",

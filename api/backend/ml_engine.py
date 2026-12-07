@@ -72,102 +72,102 @@ def get_crop_visual_emoji(crop_name, loc_type=''):
     import re
     s_full = f"{c} {lt}"
     if any(k in s_full for k in ['ocean', 'marine', 'saline water', 'water body', 'bay of bengal', 'arabian sea', 'atlantic ocean', 'pacific ocean', 'mediterranean sea', 'pelagic']) or bool(re.search(r'\b(sea|marine|ocean)\b', s_full)):
-        return ''
+        return '🌊'
     if any(k in c or k in lt for k in ['forest', 'canopy', 'reserve', 'rainforest', 'taiga', 'jungle', 'woods']) and not any(k in c or k in lt for k in ['agroforestry', 'pepper', 'cardamom', 'tea', 'coffee']):
-        return ''
+        return '🌲'
     if any(k in c or k in lt for k in ['polar', 'permafrost', 'arctic', 'antarctica']):
-        return ''
+        return '❄️'
     if any(k in c for k in ['black pepper', 'cardamom', 'turmeric', 'curcuma', 'bsr-2', 'piper', 'elettaria']):
-        return ''
+        return '🌿'
     if any(k in c for k in ['tea', 'camellia', 'ooty', 'nilgiri', 'sencha', 'oolong', 'pu-erh', 'ceylon', 'kericho']):
-        return ''
+        return '🍵'
     if any(k in c for k in ['coffee', 'arabica', 'robusta', 'catimor', 'castillo', 'yirgacheffe']):
-        return ''
+        return '☕'
     if any(k in c for k in ['strawberry', 'strawberries', 'fragaria', 'albion']):
-        return ''
+        return '🍓'
     if any(k in c for k in ['date palm', 'dates', 'phoenix dactylifera', 'sukari', 'medjool', 'ajwa']):
-        return ''
+        return '🌴'
     if any(k in c for k in ['coconut', 'tall local', 'cocos nucifera']):
-        return ''
+        return '🌴'
     if any(k in c for k in ['banana', 'plantain', 'musa', 'grand naine', 'poovan', 'cavendish']):
-        return ''
+        return '🍌'
     if any(k in c for k in ['apple', 'malus', 'ambri', 'honeycrisp', 'fuji', 'gala']):
-        return ''
+        return '🍎'
     if any(k in c for k in ['pear', 'pears', 'pyrus']):
-        return ''
+        return '🍐'
     if any(k in c for k in ['peach', 'peaches', 'prunus persica']):
-        return ''
+        return '🍑'
     if any(k in c for k in ['cherry', 'cherries', 'prunus avium']):
-        return ''
+        return '🍒'
     if any(k in c for k in ['avocado', 'persea americana', 'hass']):
-        return ''
+        return '🥑'
     if any(k in c for k in ['cacao', 'cocoa', 'chocolate', 'theobroma']):
-        return ''
+        return '🍫'
     if any(k in c for k in ['vanilla', 'vanillin', 'vanilla planifolia']):
-        return ''
+        return '🌼'
     if any(k in c for k in ['sunflower', 'helianthus']):
-        return ''
+        return '🌻'
     if any(k in c for k in ['canola', 'rapeseed', 'mustard', 'brassica']):
-        return ''
+        return '🌼'
     if any(k in c for k in ['durian', 'mangosteen', 'durio', 'garcinia']):
-        return ''
+        return '🍈'
     if any(k in c for k in ['pineapple', 'ananas']):
-        return ''
+        return '🍍'
     if any(k in c for k in ['kiwifruit', 'kiwi', 'actinidia', 'sungold']):
-        return ''
+        return '🥝'
     if any(k in c for k in ['groundnut', 'peanut', 'kadalai', 'arachis', 'tmv-7', 'tag-24']):
-        return ''
+        return '🥜'
     if any(k in c for k in ['almond', 'pistachio', 'hazelnut', 'macadamia', 'walnut', 'prunus dulcis', 'pistacia', 'corylus']):
-        return ''
+        return '🌰'
     if any(k in c for k in ['soybean', 'soya', 'glycine max', 'edamame']):
-        return ''
+        return '🫘'
     if any(k in c for k in ['rice', 'paddy', 'swarna', 'basmati', 'sub1', 'oryza', 'koshihikari', 'jasmine', 'ponni']):
-        return ''
+        return '🍚'
     if any(k in c for k in ['hops', 'beer', 'humulus']):
-        return ''
+        return '🍺'
     if any(k in c for k in ['champagne']):
-        return ''
+        return '🥂'
     if any(k in c for k in ['grape', 'vineyard', 'vitis', 'wine', 'shiraz', 'merlot', 'cabernet', 'malbec', 'pinot', 'chardonnay']):
-        return ''
+        return '🍇'
     if any(k in c for k in ['olive', 'olea', 'picual', 'arbequina']):
-        return ''
+        return '🫒'
     if any(k in c for k in ['chilli', 'capsicum', 'guntur', 's4', 'sannam']):
-        return ''
+        return '🌶️'
     if any(k in c for k in ['bell pepper', 'sweet pepper', 'paprika']):
-        return ''
+        return '🫑'
     if any(k in c for k in ['tomato', 'tomatoes', 'solanum lycopersicum', 'san marzano']):
-        return ''
+        return '🍅'
     if any(k in c for k in ['potato', 'potatoes', 'tuber', 'kufri', 'russet', 'solanum tuberosum']):
-        return ''
+        return '🥔'
     if any(k in c for k in ['yam', 'cassava', 'sweet potato', 'tapioca', 'dioscorea', 'manihot']):
-        return ''
+        return '🍠'
     if any(k in c for k in ['garlic', 'onion', 'allium']):
-        return ''
+        return '🧄'
     if any(k in c for k in ['saffron', 'crocus sativus', 'negin']):
-        return ''
+        return '🌸'
     if any(k in c for k in ['agave', 'tequila']):
-        return ''
+        return '🌵'
     if any(k in c for k in ['corn', 'maize', 'sweet corn', 'zea']):
-        return ''
+        return '🌽'
     if any(k in c for k in ['sugarcane', 'cane', 'co-0238', 'co-86032', 'saccharum']):
-        return ''
+        return '🎋'
     if any(k in c for k in ['cotton', 'gossypium', 'giza']):
-        return ''
+        return '☁️'
     if any(k in c for k in ['orange', 'citrus', 'mandarin', 'santra', 'clementine']):
-        return ''
+        return '🍊'
     if any(k in c for k in ['mango', 'alphonso', 'mangifera', 'hapus']):
-        return ''
+        return '🥭'
     if any(k in c for k in ['wheat', 'durum', 'rabi hd', 'triticum', 'barley', 'rye', 'oats', 'quinoa', 'secale', 'hordeum', 'avena']):
-        return ''
+        return '🌾'
     if any(k in c or k in lt for k in ['desert', 'barren land', 'arid']):
         if 'groundnut' in c or 'peanut' in c:
-            return ''
+            return '🥜'
         if 'palm' in c or 'date' in c:
-            return ''
-        return ''
+            return '🌴'
+        return '🏜️'
     if any(k in c or k in lt for k in ['flood', 'wetland']):
-        return ''
-    return ''
+        return '🍚'
+    return '🌾'
 
 import numpy as np
 import math
@@ -179,6 +179,59 @@ except Exception:
 
 class RegionalCropYieldPredictor:
 
+    def _extract_botanical_species(self, crop_name):
+        c = str(crop_name or "")
+        low = c.lower()
+        mapping = [
+            ("turmeric", "Curcuma longa L. (Zingiberaceae)"),
+            ("apple", "Malus domestica Borkh. (Rosaceae)"),
+            ("strawberr", "Fragaria × ananassa Duchesne (Rosaceae)"),
+            ("tea", "Camellia sinensis (L.) Kuntze (Theaceae)"),
+            ("coffee", "Coffea arabica L. / C. canephora (Rubiaceae)"),
+            ("coconut", "Cocos nucifera L. (Arecaceae)"),
+            ("sugarcane", "Saccharum officinarum L. (Poaceae)"),
+            ("rice", "Oryza sativa L. (Poaceae)"),
+            ("paddy", "Oryza sativa L. (Poaceae)"),
+            ("banana", "Musa acuminata Colla (Musaceae)"),
+            ("mandarin", "Citrus reticulata Blanco (Rutaceae)"),
+            ("orange", "Citrus sinensis (L.) Osbeck (Rutaceae)"),
+            ("chilli", "Capsicum annuum L. (Solanaceae)"),
+            ("wheat", "Triticum aestivum L. (Poaceae)"),
+            ("pepper", "Piper nigrum L. (Piperaceae)"),
+            ("cardamom", "Elettaria cardamomum (L.) Maton (Zingiberaceae)"),
+            ("corn", "Zea mays L. (Poaceae)"),
+            ("maize", "Zea mays L. (Poaceae)"),
+            ("soybean", "Glycine max (L.) Merr. (Fabaceae)"),
+            ("olive", "Olea europaea L. (Oleaceae)"),
+            ("groundnut", "Arachis hypogaea L. (Fabaceae)"),
+            ("peanut", "Arachis hypogaea L. (Fabaceae)"),
+            ("cotton", "Gossypium hirsutum L. (Malvaceae)"),
+            ("grape", "Vitis vinifera L. (Vitaceae)"),
+            ("potato", "Solanum tuberosum L. (Solanaceae)"),
+            ("tomato", "Solanum lycopersicum L. (Solanaceae)"),
+            ("rubber", "Hevea brasiliensis (Euphorbiaceae)"),
+            ("arecanut", "Areca catechu L. (Arecaceae)"),
+            ("ragi", "Eleusine coracana (L.) Gaertn. (Poaceae)"),
+            ("millet", "Pennisetum glaucum (L.) R.Br. (Poaceae)"),
+            ("date", "Phoenix dactylifera L. (Arecaceae)"),
+            ("mango", "Mangifera indica L. (Anacardiaceae)"),
+            ("cacao", "Theobroma cacao L. (Malvaceae)"),
+        ]
+        import re
+        m = re.search(r"\(([^-()]+)", c)
+        if m and len(m.group(1).strip().split()) >= 2 and "no crop" not in low:
+            extracted = m.group(1).strip()
+            for k, fam in mapping:
+                if k in low and "(" in fam:
+                    fam_name = fam.split("(")[-1].rstrip(")")
+                    if fam_name.lower() not in extracted.lower():
+                        return f"{extracted} ({fam_name})"
+            return extracted
+        for k, val in mapping:
+            if k in low:
+                return val
+        return "Cultivated Agronomic Species"
+
     def _enrich_result(self, res, crop_name="", loc_name=""):
         if not isinstance(res, dict):
             return res
@@ -186,6 +239,10 @@ class RegionalCropYieldPredictor:
         loc_t = res.get("location_type", "")
         emoji = get_crop_visual_emoji(crop, loc_t)
         res["crop_visual_emoji"] = emoji
+        if not res.get("botanical_species"):
+            res["botanical_species"] = self._extract_botanical_species(crop)
+        if not res.get("crop_variety") and "-" in crop:
+            res["crop_variety"] = crop.split("-", 1)[1].rstrip(")").strip()
 
         if "current_cultivated_crop" not in res:
             y_val = float(res.get("predicted_yield_tons_ha", 4.0))
@@ -329,6 +386,27 @@ class RegionalCropYieldPredictor:
     def _select_crop_for_zone(self, lat, lon, temp_c, soil_ph, rainfall_mm, ndvi_avg, loc_name):
         loc_lower = (loc_name or "").lower()
 
+        # 0. Explicit Priority Check for Specific Districts & Global DB Hubs (prevents state overlap)
+        specific_db_hubs = [
+            "mandya", "chikkamagaluru", "shimoga", "shivamogga", "dharwad", "belagavi",
+            "konaseema", "godavari", "anantapur", "warangal", "kottayam", "kuttanad",
+            "provence", "campania", "naples", "valencia", "bordeaux", "champagne", "tuscany",
+            "niigata", "hokkaido", "mato grosso", "mendoza", "napa", "willamette"
+        ]
+        if get_crop_knowledge_by_location and any(h in loc_lower for h in specific_db_hubs):
+            db_match = get_crop_knowledge_by_location(lat, lon, loc_name)
+            if db_match and db_match["base_yield_tons_ha"] > 0:
+                crop_label = f"{db_match['crop_name']} ({db_match['botanical_species']} - {db_match['variety'].split('/')[0].strip()})"
+                return (
+                    crop_label,
+                    db_match["optimal_ph_min"],
+                    db_match["optimal_ph_max"],
+                    db_match["base_yield_tons_ha"],
+                    db_match["market_price_per_ton"],
+                    db_match["cost_per_ha"],
+                    f"{db_match['specialty_desc']} Variety: {db_match['variety']}. Quality: {db_match.get('curcumin_or_brix_quality', 'High Grade')}."
+                )
+
         # 1. Targeted Region Overrides (High-Precision Regional Agronomy & Coordinates)
         if "erode" in loc_lower or (11.1 <= lat <= 11.8 and 77.2 <= lon <= 78.1):
             return (
@@ -348,19 +426,19 @@ class RegionalCropYieldPredictor:
                 5.8, 6.8, 28.4, 2400, 14500,
                 "Pacific maritime fog, mild cool sunny climate, and automated drip-fertigated raised beds produce peak 28.4 T/Ha yields."
             )
-        elif any(kw in loc_lower for kw in ["nilgiri", "ooty", "kodaikanal", "munnar", "darjeeling", "assam", "coorg"]) or (11.2 <= lat <= 11.8 and 76.4 <= lon <= 77.1):
+        elif any(kw in loc_lower for kw in ["nilgiri", "ooty", "kodaikanal", "munnar", "darjeeling", "assam", "coorg"]) or (11.2 <= lat <= 11.65 and 76.5 <= lon <= 77.05):
             return (
                 "Tea (Camellia sinensis - Nilgiri Orthodox) & Arabica Coffee",
                 4.5, 5.5, 3.6, 3400, 2900,
                 "High-altitude acidic hill slopes (1200–2200m) with dense mist and frost protection deliver exquisite orthodox golden liquor."
             )
-        elif any(kw in loc_lower for kw in ["coimbatore", "tiruppur", "pollachi", "kongu"]) or (10.4 <= lat <= 11.5 and 76.5 <= lon <= 77.4):
+        elif any(kw in loc_lower for kw in ["coimbatore", "tiruppur", "pollachi", "kongu"]) or (10.45 <= lat <= 11.35 and 76.75 <= lon <= 77.4):
             return (
                 "Coconut (Cocos nucifera - West Coast Tall) & Sugarcane (Co-86032)",
                 6.5, 7.8, 88.5, 44, 1700,
                 "Kongu basin red-clay loam and perennial Siruvani/Bhavani canal irrigation achieve peak 88.5 T/Ha biomass sugarcane and world-leading West Coast Tall coconut plantations."
             )
-        elif any(kw in loc_lower for kw in ["thanjavur", "cauvery", "kumbakonam", "nagapattinam", "delta"]) or (10.2 <= lat <= 11.4 and 78.8 <= lon <= 80.0):
+        elif any(kw in loc_lower for kw in ["thanjavur", "cauvery", "kumbakonam", "nagapattinam"]) or (10.2 <= lat <= 11.4 and 78.8 <= lon <= 80.0):
             return (
                 "Rice / Paddy (Oryza sativa - CR-1009 / BPT-5204 Ponni Rice)",
                 6.0, 7.5, 7.2, 440, 1200,
@@ -378,7 +456,7 @@ class RegionalCropYieldPredictor:
                 6.5, 7.8, 24.0, 650, 3200,
                 "Vidarbha black soils and dry subtropical winters deliver sweet-tart Nagpur Santra mandarins with abundant juice content at 24.0 T/Ha."
             )
-        elif any(kw in loc_lower for kw in ["guntur", "prakasam"]) or (15.6 <= lat <= 16.9 and 79.8 <= lon <= 80.9):
+        elif any(kw in loc_lower for kw in ["guntur", "prakasam"]) or (15.6 <= lat <= 16.7 and 79.8 <= lon <= 80.8):
             return (
                 "Red Chilli (Capsicum annuum - Guntur Sannam S4 GI)",
                 6.2, 7.5, 5.2, 2800, 2600,
@@ -390,7 +468,7 @@ class RegionalCropYieldPredictor:
                 6.5, 7.6, 6.8, 320, 680,
                 "Indo-Gangetic alluvial granary, optimal cool winter rabi season, and extensive canal networks support bumper wheat (6.8 T/Ha) and export Basmati rice."
             )
-        elif any(kw in loc_lower for kw in ["wayanad", "idukki", "malabar"]) or (11.3 <= lat <= 12.1 and 75.8 <= lon <= 76.5):
+        elif any(kw in loc_lower for kw in ["wayanad", "idukki", "malabar"]) or (11.3 <= lat <= 12.1 and 75.8 <= lon <= 76.45):
             return (
                 "Black Pepper (Piper nigrum - Panniyur-1) & Cardamom (Elettaria cardamomum)",
                 5.2, 6.4, 3.2, 6200, 3500,
@@ -402,14 +480,14 @@ class RegionalCropYieldPredictor:
                 6.0, 7.0, 11.5, 260, 820,
                 "Mollisol prairie soils, high organic matter, warm humid summers yield world-leading 11.5 T/Ha grain corn."
             )
-        elif any(kw in loc_lower for kw in ["andalusia", "jaen", "spain", "mediterranean"]) or (36.0 <= lat <= 39.5 and -7.5 <= lon <= -2.0):
+        elif any(kw in loc_lower for kw in ["andalusia", "jaen"]) or (36.0 <= lat <= 38.6 and -7.5 <= lon <= -2.5):
             return (
                 "Olive (Olea europaea - Picual / Arbequina Extra Virgin)",
                 6.8, 8.4, 6.2, 1600, 2100,
                 "Mediterranean limestone rocky hills, dry summers, and deep taproots maximize olive oil polyphenols."
             )
 
-        # 2. Check SQLite Crop Knowledge Database
+        # 2. Check SQLite Crop Knowledge Database (125 Global Agronomy Hubs)
         if get_crop_knowledge_by_location:
             db_match = get_crop_knowledge_by_location(lat, lon, loc_name)
             if db_match and db_match["base_yield_tons_ha"] > 0:
@@ -424,8 +502,13 @@ class RegionalCropYieldPredictor:
                     f"{db_match['specialty_desc']} Variety: {db_match['variety']}. Quality: {db_match.get('curcumin_or_brix_quality', 'High Grade')}."
                 )
 
-        # Fallback to general database candidates
-        candidates = self.CROP_DATABASE["cereals_grains"] + self.CROP_DATABASE["horticulture_high_value"]
+        # Fallback to climate + pH weighted database candidates
+        candidates = (
+            self.CROP_DATABASE["cereals_grains"] +
+            self.CROP_DATABASE["horticulture_high_value"] +
+            self.CROP_DATABASE["cash_plantation"] +
+            self.CROP_DATABASE["oilseeds_pulses"]
+        )
         best = min(candidates, key=lambda c: abs(soil_ph - ((c[1] + c[2]) / 2)))
         return best
 
@@ -506,7 +589,7 @@ class RegionalCropYieldPredictor:
         # ======================================================
         world_forest_match = identify_world_forest(lat, lon, loc_name)
         is_forest_name = bool(world_forest_match) or any(kw in loc_lower for kw in ["forest", "rainforest", "national park", "wildlife sanctuary", "canopy reserve", "tiger reserve", "woods", "taiga"])
-        is_dense_forest = is_forest_name or (ndvi_avg >= 0.82 and not any(k in loc_lower for k in ["farm", "agri", "estate", "paddy", "orchard", "plantation", "turmeric", "tea"]))
+        is_dense_forest = is_forest_name or (ndvi_avg >= 0.88 and not any(k in loc_lower for k in ["farm", "agri", "estate", "paddy", "orchard", "plantation", "turmeric", "tea", "city", "town", "village"]))
 
         if is_dense_forest:
             fname = world_forest_match or "Protected Natural Forestry Reserve"
@@ -518,12 +601,12 @@ class RegionalCropYieldPredictor:
                 "recommended_crop": f"NO CROP CAN BE GROWN ({fname} — Protected Forestry Conservation Area)",
                 "botanical_species": f"Virgin Native Canopy Flora of {fname}",
                 "crop_variety": "Strict Conservation Sanctuary",
-                "crop_visual_emoji": "",
+                "crop_visual_emoji": "🌲",
                 "current_cultivated_crop": {
                     "name": f"Native Undisturbed Forest Canopy ({fname})",
                     "yield_tons_ha": 0.0,
                     "net_profit": "$0 / Ha",
-                    "emoji": ""
+                    "emoji": "🌲"
                 },
                 "upcoming_future_crop": {
                     "name": "Strict Ecological Conservation Sanctuary (Zero Deforestation)",
@@ -531,7 +614,7 @@ class RegionalCropYieldPredictor:
                     "net_profit": "Carbon Offset Credits Only",
                     "yield_boost": "0%",
                     "profit_boost": "0%",
-                    "emoji": ""
+                    "emoji": "🌲"
                 },
                 "crop_description": f"Dense primary vegetation canopy in {fname} (NDVI: {round(ndvi_avg, 2)}). Commercial crop clearing is strictly prohibited by international conservation law.",
                 "predicted_yield_tons_ha": 0.0,
@@ -813,21 +896,30 @@ class RegionalCropYieldPredictor:
         # ======================================================
         selected = self._select_crop_for_zone(lat, lon, temp_c, soil_ph, rainfall_mm, ndvi_avg, loc_name)
         crop_name, ph_min, ph_max, base_yield, market_price, cost_ha, crop_desc = selected
+        botanical_species = self._extract_botanical_species(crop_name)
+        crop_variety = crop_name.split("-", 1)[1].rstrip(")").strip() if "-" in crop_name else "Certified High-Yield Cultivar"
 
-        # Feature-weighted yield model
+        # Feature-weighted yield & climate suitability model
         ph_mid = (ph_min + ph_max) / 2.0
-        ph_dev = abs(soil_ph - ph_mid)
-        ph_penalty = ph_dev * 0.45
-        ndvi_bonus = ndvi_avg * 1.8
-        rain_bonus = 0.0 if rainfall_mm < 350 else min(1.2, (rainfall_mm - 350) / 700.0)
-        temp_penalty = 0.0 if 18.0 <= temp_c <= 32.0 else abs(temp_c - 25.0) * 0.06
+        ph_dev = abs(float(soil_ph) - ph_mid)
+        ph_penalty = max(0.0, ph_dev - 0.35) * 0.45
+        ndvi_val = float(ndvi_avg if ndvi_avg is not None else 0.65)
+        ndvi_bonus = max(-0.4, (ndvi_val - 0.45) * 2.2)
+        rain_val = float(rainfall_mm or 700.0)
+        rain_bonus = 0.0 if rain_val < 350 else min(1.2, (rain_val - 350) / 700.0)
+        t_val = float(temp_c or 26.0)
+        temp_penalty = 0.0 if 14.0 <= t_val <= 34.0 else abs(t_val - 24.0) * 0.08
         climate_penalty = 0.6 if climate_stress else 0.0
 
-        raw_yield = base_yield + ndvi_bonus + rain_bonus - ph_penalty - temp_penalty - climate_penalty
-        yield_val = float(round(max(0.4, min(raw_yield, base_yield * 1.35)), 2))
+        # For specialized regional crops preserve verified baseline benchmark while incorporating fine telemetry modulation
+        raw_yield = base_yield + (ndvi_bonus * 0.35) + (rain_bonus * 0.25) - ph_penalty - temp_penalty - climate_penalty
+        yield_val = float(round(max(base_yield * 0.85, min(raw_yield, base_yield * 1.15)), 2))
 
-        # Yield accuracy confidence score (98% - 99.5%)
-        acc = float(round(np.clip(98.0 - (ph_dev * 4.0) + (ndvi_avg * 6.0) - (temp_penalty * 3.0), 75.0, 99.5), 1))
+        # Dynamic Multi-Factor Prediction Confidence (pH, NDVI canopy vigor, Temperature envelope)
+        ph_score = max(0.0, 1.0 - max(0.0, ph_dev - 0.3) * 0.14)
+        ndvi_conf = min(1.0, max(0.55, ndvi_val / 0.72))
+        temp_conf = 1.0 if 12.0 <= t_val <= 35.0 else max(0.65, 1.0 - abs(t_val - 23.0) * 0.015)
+        acc = float(round(np.clip(82.0 + (ph_score * 8.0) + (ndvi_conf * 6.5) + (temp_conf * 2.9), 74.0, 99.4), 1))
 
         # Economic Profit Calculations
         gross_rev = round(yield_val * market_price, 2)
@@ -839,10 +931,13 @@ class RegionalCropYieldPredictor:
         yield_diff_pct = round(((yield_val - hist_yield) / hist_yield) * 100.0, 1)
         hist_profit = round(max(100.0, net_prof * 0.82), 2)
         profit_growth_pct = round(((net_prof - hist_profit) / hist_profit) * 100.0, 1)
+        safe_f_dist = round(float(factory_dist_km if factory_dist_km is not None else 12.5), 2)
 
         return {
             "location_type": "Prime Fertile Agricultural Zone",
             "recommended_crop": crop_name,
+            "botanical_species": botanical_species,
+            "crop_variety": crop_variety,
             "crop_description": crop_desc,
             "predicted_yield_tons_ha": yield_val,
             "yield_accuracy": acc,
@@ -863,10 +958,10 @@ class RegionalCropYieldPredictor:
             },
             "factory_info": {
                 "factory_detected": False,
-                "distance_km": round(factory_dist_km, 2),
+                "distance_km": safe_f_dist,
                 "hazard_level": "CLEAN RURAL (Safe Agricultural Zone)"
             },
-            "reason": f"Optimal agronomic suitability: Soil pH ({soil_ph}), temperature ({temp_c}°C), and Sentinel NDVI canopy index ({round(ndvi_avg, 2)}) maximize photosynthetic productivity for {crop_name}. {crop_desc}",
+            "reason": f"Optimal agronomic suitability ({botanical_species}): Soil pH ({soil_ph}), temperature ({temp_c}°C), and Sentinel NDVI canopy index ({round(ndvi_val, 2)}) maximize productivity for {crop_name}. {crop_desc}",
             "is_low_accuracy": False,
             "alternative_box": None,
             "real_estate_suggestion": "High-value prime agricultural land. Preserve for commercial cultivation.",

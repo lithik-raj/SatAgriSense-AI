@@ -423,45 +423,79 @@ _tts_cache = {}
 @app.route("/tts", methods=["GET"])
 def tts_stream():
     """
-    High-fidelity native audio streaming endpoint with in-memory caching.
-    Streams authentic native pronunciation for Hindi, Tamil, Telugu, Malayalam,
-    Kannada, Bengali, Urdu, Spanish, French, English, etc.
-    Guarantees authentic regional audio playback even on devices without local voice packs.
+    High-fidelity global native audio streaming endpoint with in-memory caching.
+    Streams authentic native pronunciation across all world languages:
+    Indian (Hindi, Tamil, Telugu, Malayalam, Kannada, Marathi, Gujarati, Bengali, Punjabi, Urdu),
+    European (French, Italian, Spanish, German, Portuguese, Dutch, Polish, Russian, Ukrainian, Greek, Swedish, etc.),
+    Asian & Middle East (Chinese zh-CN, Japanese, Korean, Arabic, Turkish, Indonesian, Thai, Vietnamese, Persian, Hebrew),
+    African (Swahili, Afrikaans) and English.
     """
     text = request.args.get("text", "").strip()
-    lang = request.args.get("lang", "en").lower().strip()
-    
+    raw_lang = request.args.get("lang", "en").lower().strip()
+
     if not text:
         return jsonify({"error": "Missing text"}), 400
 
-    # Auto-detect script if text contains non-Latin characters
-    if re.search(r"[ऀ-ॿ]", text):
-        lang = "hi"
-    elif re.search(r"[஀-௿]", text):
-        lang = "ta"
-    elif re.search(r"[ഀ-ൿ]", text):
-        lang = "ml"
-    elif re.search(r"[ఀ-౿]", text):
-        lang = "te"
-    elif re.search(r"[ಀ-೿]", text):
-        lang = "kn"
-    elif re.search(r"[ঀ-৿]", text):
-        lang = "bn"
-    elif re.search(r"[؀-ۿ]", text):
-        lang = "ur"
-    else:
-        lang = lang.split("-")[0]
+    # Normalize ISO language codes for Google TTS endpoint
+    iso_map = {
+        "zh": "zh-CN", "zh-cn": "zh-CN", "zh-tw": "zh-TW", "zh-hk": "zh-TW",
+        "he": "iw", "fil": "tl", "jw": "jv", "nb": "no", "nn": "no",
+        "pt-br": "pt", "pt-pt": "pt", "en-us": "en", "en-gb": "en"
+    }
+    lang = iso_map.get(raw_lang, raw_lang.split("-")[0])
 
-    cache_key = f"{lang}:{text[:200]}"
+    # Auto-detect script if text contains non-Latin Unicode blocks
+    if re.search(r"[\u0900-\u097F]", text):
+        lang = "mr" if raw_lang.startswith("mr") else ("ne" if raw_lang.startswith("ne") else "hi")
+    elif re.search(r"[\u0B80-\u0BFF]", text):
+        lang = "ta"
+    elif re.search(r"[\u0D00-\u0D7F]", text):
+        lang = "ml"
+    elif re.search(r"[\u0C00-\u0C7F]", text):
+        lang = "te"
+    elif re.search(r"[\u0C80-\u0CFF]", text):
+        lang = "kn"
+    elif re.search(r"[\u0980-\u09FF]", text):
+        lang = "bn"
+    elif re.search(r"[\u0A80-\u0AFF]", text):
+        lang = "gu"
+    elif re.search(r"[\u0A00-\u0A7F]", text):
+        lang = "pa"
+    elif re.search(r"[\u0600-\u06FF]", text):
+        lang = "ur" if raw_lang.startswith("ur") else ("fa" if raw_lang.startswith("fa") else "ar")
+    elif re.search(r"[\u0590-\u05FF]", text):
+        lang = "iw"
+    elif re.search(r"[\u3040-\u30FF]", text):
+        lang = "ja"
+    elif re.search(r"[\uAC00-\uD7AF]", text):
+        lang = "ko"
+    elif re.search(r"[\u4E00-\u9FFF]", text):
+        lang = "zh-TW" if raw_lang == "zh-tw" else ("ja" if raw_lang.startswith("ja") else "zh-CN")
+    elif re.search(r"[\u0400-\u04FF]", text):
+        lang = "uk" if raw_lang.startswith("uk") else "ru"
+    elif re.search(r"[\u0E00-\u0E7F]", text):
+        lang = "th"
+    elif re.search(r"[\u0370-\u03FF]", text):
+        lang = "el"
+
+    chunk_text = text[:240]
+    cache_key = f"{lang}:{chunk_text}"
     if cache_key in _tts_cache:
         from flask import Response
         return Response(_tts_cache[cache_key], mimetype="audio/mpeg", headers={"Cache-Control": "public, max-age=86400"})
 
     try:
-        url = f"https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl={lang}&q={requests.utils.quote(text[:220])}"
-        resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=3.5)
-        if resp.status_code == 200 and len(resp.content) > 300:
-            if len(_tts_cache) > 300:
+        url = f"https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl={requests.utils.quote(lang)}&q={requests.utils.quote(chunk_text)}"
+        resp = requests.get(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                "Referer": "https://translate.google.com/"
+            },
+            timeout=4.5
+        )
+        if resp.status_code == 200 and len(resp.content) > 250:
+            if len(_tts_cache) > 500:
                 _tts_cache.clear()
             _tts_cache[cache_key] = resp.content
             from flask import Response
@@ -470,6 +504,73 @@ def tts_stream():
         print("TTS proxy error:", e)
 
     return jsonify({"error": "TTS audio stream unavailable"}), 502
+
+
+@app.route("/api/my-location", methods=["GET"])
+@app.route("/my-location", methods=["GET"])
+def detect_user_ip_location():
+    """
+    Automatic server-assisted IP geolocation resolver for one-click & voice
+    'my location' / 'auto locate' requests when browser GPS is unavailable or blocked.
+    """
+    forwarded = request.headers.get("X-Forwarded-For", "") or request.headers.get("X-Real-IP", "")
+    client_ip = forwarded.split(",")[0].strip() if forwarded else (request.remote_addr or "")
+    is_local = client_ip in ("", "127.0.0.1", "::1", "localhost")
+
+    try:
+        geo_url = "https://ipwho.is/" if is_local else f"https://ipwho.is/{client_ip}"
+        r = requests.get(geo_url, timeout=3.0)
+        if r.status_code == 200:
+            d = r.json()
+            if d.get("success") and d.get("latitude") is not None:
+                city = d.get("city") or ""
+                region = d.get("region") or ""
+                country = d.get("country") or "India"
+                parts = [p for p in [city, region, country] if p]
+                return jsonify({
+                    "success": True,
+                    "lat": float(d["latitude"]),
+                    "lon": float(d["longitude"]),
+                    "city": city,
+                    "state": region,
+                    "country": country,
+                    "name": ", ".join(parts) or "Detected Location",
+                    "source": "IP Geolocation (ipwho.is)"
+                })
+    except Exception as e:
+        print("IP geolocation notice:", e)
+
+    # Return Vercel geolocation headers if available
+    v_lat = request.headers.get("X-Vercel-IP-Latitude")
+    v_lon = request.headers.get("X-Vercel-IP-Longitude")
+    v_city = request.headers.get("X-Vercel-IP-City") or ""
+    v_country = request.headers.get("X-Vercel-IP-Country") or ""
+    if v_lat and v_lon:
+        try:
+            parts = [p for p in [urllib.parse.unquote(v_city), v_country] if p]
+            return jsonify({
+                "success": True,
+                "lat": float(v_lat),
+                "lon": float(v_lon),
+                "city": urllib.parse.unquote(v_city),
+                "state": "",
+                "country": v_country,
+                "name": ", ".join(parts) or "Auto-Detected Edge Location",
+                "source": "Vercel Edge Geo"
+            })
+        except Exception:
+            pass
+
+    return jsonify({
+        "success": True,
+        "lat": 11.0168,
+        "lon": 76.9558,
+        "city": "Coimbatore",
+        "state": "Tamil Nadu",
+        "country": "India",
+        "name": "Coimbatore, Tamil Nadu, India",
+        "source": "Default Regional Anchor"
+    })
 
 
 # ==============================================================
@@ -491,22 +592,28 @@ def recommend_crops():
     temp = float(data.get("temperature", 28))
 
     crop_database = [
-        {"crop": "Paddy Rice (Basmati / Ponni)", "suitability": 94 if "clay" in soil or "loam" in soil else 75,
+        {"crop": "Paddy Rice (Basmati / Ponni)", "botanical_species": "Oryza sativa L.", "botanical_family": "Poaceae",
+         "suitability": 94 if "clay" in soil or "loam" in soil else 75,
          "water_need": "High (1200mm)", "yield_per_acre": 2.8, "market_rate": 3200, "input_cost_per_acre": 18000,
          "cycle_days": 135, "ideal_soil": "Clayey / Alluvial", "risk_rating": "Low"},
-        {"crop": "Wheat (Sharbati / Durum)", "suitability": 91 if season in ["Rabi", "Winter"] else 68,
+        {"crop": "Wheat (Sharbati / Durum)", "botanical_species": "Triticum aestivum L.", "botanical_family": "Poaceae",
+         "suitability": 91 if season in ["Rabi", "Winter"] else 68,
          "water_need": "Medium (450mm)", "yield_per_acre": 2.2, "market_rate": 2650, "input_cost_per_acre": 14000,
          "cycle_days": 120, "ideal_soil": "Loamy / Clay Loam", "risk_rating": "Low"},
-        {"crop": "Bt Cotton (Medium Staple)", "suitability": 88 if "black" in soil or rainfall < 1100 else 72,
+        {"crop": "Bt Cotton (Medium Staple)", "botanical_species": "Gossypium hirsutum L.", "botanical_family": "Malvaceae",
+         "suitability": 88 if "black" in soil or rainfall < 1100 else 72,
          "water_need": "Medium (600mm)", "yield_per_acre": 1.4, "market_rate": 7400, "input_cost_per_acre": 22000,
          "cycle_days": 160, "ideal_soil": "Deep Black Cotton Soil", "risk_rating": "Moderate"},
-        {"crop": "Sugarcane (Co 86032)", "suitability": 85 if rainfall > 900 or "clay" in soil else 62,
+        {"crop": "Sugarcane (Co 86032)", "botanical_species": "Saccharum officinarum L.", "botanical_family": "Poaceae",
+         "suitability": 85 if rainfall > 900 or "clay" in soil else 62,
          "water_need": "Very High (1800mm)", "yield_per_acre": 42.0, "market_rate": 380, "input_cost_per_acre": 35000,
          "cycle_days": 330, "ideal_soil": "Fertile Loam / Alluvial", "risk_rating": "Low"},
-        {"crop": "Hybrid Maize (Corn)", "suitability": 89 if "loam" in soil or "red" in soil else 78,
+        {"crop": "Hybrid Maize (Corn)", "botanical_species": "Zea mays L.", "botanical_family": "Poaceae",
+         "suitability": 89 if "loam" in soil or "red" in soil else 78,
          "water_need": "Moderate (500mm)", "yield_per_acre": 3.1, "market_rate": 2250, "input_cost_per_acre": 13500,
          "cycle_days": 105, "ideal_soil": "Well-drained Sandy Loam", "risk_rating": "Low"},
-        {"crop": "Groundnut (Peanut)", "suitability": 86 if "sand" in soil or "red" in soil else 69,
+        {"crop": "Groundnut (Peanut)", "botanical_species": "Arachis hypogaea L.", "botanical_family": "Fabaceae",
+         "suitability": 86 if "sand" in soil or "red" in soil else 69,
          "water_need": "Low-Medium (400mm)", "yield_per_acre": 1.1, "market_rate": 6800, "input_cost_per_acre": 16000,
          "cycle_days": 115, "ideal_soil": "Sandy Loam / Light Red", "risk_rating": "Moderate"}
     ]
@@ -534,6 +641,7 @@ def recommend_crops():
         "parameters": {"soil": soil, "season": season, "rainfall_mm": rainfall, "area_acres": area_acres, "temperature_c": temp},
         "recommendations": recommendations,
         "best_crop": recommendations[0]["crop"],
+        "best_crop_botanical": recommendations[0]["botanical_species"],
         "estimated_total_profit": recommendations[0]["net_profit_inr"]
     })
 

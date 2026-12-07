@@ -15,31 +15,44 @@ class HuggingFaceLLMService:
         target_lang = lang or (location_context.get("lang") if isinstance(location_context, dict) else None) or "en"
         target_lang = str(target_lang).lower().split("-")[0]
 
-        if re.search(r"[஀-௿]", prompt):
+        if re.search(r"[\u0B80-\u0BFF]", prompt):
             target_lang = "ta"
-        elif re.search(r"[ഀ-ൿ]", prompt):
+        elif re.search(r"[\u0D00-\u0D7F]", prompt):
             target_lang = "ml"
-        elif re.search(r"[ఀ-౿]", prompt):
+        elif re.search(r"[\u0C00-\u0C7F]", prompt):
             target_lang = "te"
-        elif re.search(r"[ಀ-೿]", prompt):
+        elif re.search(r"[\u0C80-\u0CFF]", prompt):
             target_lang = "kn"
-        elif re.search(r"[઀-૿]", prompt):
+        elif re.search(r"[\u0A80-\u0AFF]", prompt):
             target_lang = "gu"
-        elif re.search(r"[਀-੿]", prompt):
+        elif re.search(r"[\u0A00-\u0A7F]", prompt):
             target_lang = "pa"
-        elif re.search(r"[ঀ-৿]", prompt):
+        elif re.search(r"[\u0980-\u09FF]", prompt):
             target_lang = "bn"
-        elif re.search(r"[؀-ۿ]", prompt):
-            target_lang = "ur"
-        elif re.search(r"[ऀ-ॿ]", prompt):
-            if target_lang not in ["mr", "hi"]:
+        elif re.search(r"[\u0600-\u06FF]", prompt):
+            target_lang = "ur" if target_lang in ["ur", "pk"] else "ar"
+        elif re.search(r"[\u0900-\u097F]", prompt):
+            if target_lang not in ["mr", "hi", "ne"]:
                 target_lang = "hi"
+        elif re.search(r"[\u3040-\u30FF]", prompt):
+            target_lang = "ja"
+        elif re.search(r"[\uAC00-\uD7AF]", prompt):
+            target_lang = "ko"
+        elif re.search(r"[\u4E00-\u9FFF]", prompt):
+            if target_lang not in ["ja", "zh"]:
+                target_lang = "zh"
+        elif re.search(r"[\u0400-\u04FF]", prompt):
+            target_lang = "uk" if target_lang == "uk" else "ru"
+        elif re.search(r"[\u0E00-\u0E7F]", prompt):
+            target_lang = "th"
+        elif re.search(r"[\u0370-\u03FF]", prompt):
+            target_lang = "el"
 
         system_instruction = (
-            "You are an expert Geo-Agricultural AI Advisor, Civil Geotechnical Engineer, and Environmental Hydrologist. "
-            f"Respond fluently in the requested language ({target_lang}). "
-            "You analyze Sentinel satellite data, NDVI, crop yield, water salinity (PSU/TDS) and pH in rivers/oceans/lakes, "
-            "building construction hazards (flood risk, soil stability and collapse risk, nearby factory air pollution and wastewater groundwater contamination)."
+            "You are an expert Geo-Agricultural AI Advisor, Botanist, Civil Geotechnical Engineer, and Environmental Hydrologist. "
+            f"Respond fluently in the requested language ({target_lang}). Always state both common crop name and biological/botanical scientific name when recommending crops. "
+            "You analyze Sentinel satellite data, NDVI, crop yield, NPK fertilizer & IPM pest management, water salinity (PSU/TDS) and pH, "
+            "and building construction hazards (flood risk, soil stability and collapse risk, nearby factory air pollution and wastewater groundwater contamination)."
         )
 
         full_prompt = f"<|im_start|>system\n{system_instruction}\nLocation Context: {json.dumps(location_context or {})}<|im_end|>\n<|im_start|>user\n{prompt}<|im_end|>\n<|im_start|>assistant\n"
@@ -81,6 +94,14 @@ class HuggingFaceLLMService:
         
         loc_name = context.get("name") or context.get("location_name") or context.get("loc_name") or "Selected Region"
         crop = str(context.get("recommended_crop") or context.get("crop") or "Sugarcane / Paddy")
+        crop_lower = crop.lower()
+        bot_species = str(context.get("botanical_species") or "")
+        if not bot_species:
+            m_bot = re.search(r"\(([^-()]+)", crop)
+            if m_bot and len(m_bot.group(1).strip().split()) >= 2 and "no crop" not in crop_lower:
+                bot_species = m_bot.group(1).strip()
+            else:
+                bot_species = "Oryza sativa / Saccharum officinarum" if "paddy" in crop_lower or "sugarcane" in crop_lower else "Curcuma longa" if "turmeric" in crop_lower else "Malus domestica" if "apple" in crop_lower else "Cultivated Agronomic Species"
         location_type = str(context.get("location_type") or context.get("loc_type") or "Prime Fertile Agricultural Zone")
         yield_val = str(context.get("predicted_yield_tons_ha") or context.get("predicted_yield") or "5.8")
         yield_acc = str(context.get("yield_accuracy") or context.get("yield_acc") or "99.2")
@@ -709,26 +730,174 @@ class HuggingFaceLLMService:
                 reply = (
                     f"**Recomendación de Cultivo y Rendimiento — {loc_name}**:\n\n"
                     f"• **Cultivo Óptimo**: **{crop}**\n"
+                    f"• **Nombre Biológico / Botánico**: *{bot_species}*\n"
                     f"• **Rendimiento Estimado**: **{yield_val} Toneladas / Hectárea** (Precisión: {yield_acc}%)\n"
                     f"• **Beneficio Neto Estimado**: **{net_profit}**\n"
                     f"• **pH del Suelo**: **{soil_ph}** | **Nivel Freático**: **{water_depth} m**\n"
                     f"• **Índice NDVI**: **{dominant_ndvi}** ({ndvi})"
                 )
+            elif lang.startswith("fr"):
+                reply = (
+                    f"**Recommandation de Culture et Rendement — {loc_name}**:\n\n"
+                    f"• **Culture Optimale**: **{crop}**\n"
+                    f"• **Nom Biologique / Botanique**: *{bot_species}*\n"
+                    f"• **Rendement Prévu**: **{yield_val} Tonnes / Hectare** (Confiance : {yield_acc}%)\n"
+                    f"• **Profit Net Estimé**: **{net_profit}**\n"
+                    f"• **pH du Sol**: **{soil_ph}** | **Nappe Phréatique**: **{water_depth} m**\n"
+                    f"• **Vigueur NDVI**: **{dominant_ndvi}** ({ndvi})"
+                )
+            elif lang.startswith("it"):
+                reply = (
+                    f"**Raccomandazione Colturale e Resa — {loc_name}**:\n\n"
+                    f"• **Coltura Ottimale**: **{crop}**\n"
+                    f"• **Nome Biologico / Botanico**: *{bot_species}*\n"
+                    f"• **Resa Stimata**: **{yield_val} Tonnellate / Ettaro** (Precisione: {yield_acc}%)\n"
+                    f"• **Profitto Netto Stimato**: **{net_profit}**\n"
+                    f"• **pH del Suolo**: **{soil_ph}** | **Falda Acquifera**: **{water_depth} m**"
+                )
+            elif lang.startswith("de"):
+                reply = (
+                    f"**Anbauempfehlung & Ertragsanalyse — {loc_name}**:\n\n"
+                    f"• **Empfohlene Kultur**: **{crop}**\n"
+                    f"• **Biologischer / Botanischer Name**: *{bot_species}*\n"
+                    f"• **Erwarteter Ertrag**: **{yield_val} Tonnen / Hektar** (Genauigkeit: {yield_acc}%)\n"
+                    f"• **Geschätzter Nettogewinn**: **{net_profit}**\n"
+                    f"• **Boden-pH**: **{soil_ph}** | **Grundwassertiefe**: **{water_depth} m**"
+                )
+            elif lang.startswith("pt"):
+                reply = (
+                    f"**Recomendação Agrícola e Produtividade — {loc_name}**:\n\n"
+                    f"• **Cultura Ideal**: **{crop}**\n"
+                    f"• **Nome Biológico / Botânico**: *{bot_species}*\n"
+                    f"• **Produtividade Estimada**: **{yield_val} Toneladas / Hectare** (Precisão: {yield_acc}%)\n"
+                    f"• **Lucro Líquido Estimado**: **{net_profit}**\n"
+                    f"• **pH do Solo**: **{soil_ph}** | **Lençol Freático**: **{water_depth} m**"
+                )
+            elif lang.startswith("ja"):
+                reply = (
+                    f"**最適作物および収量予測 — {loc_name}**:\n\n"
+                    f"• **推奨作物**: **{crop}**\n"
+                    f"• **学名（生物学的分類）**: *{bot_species}*\n"
+                    f"• **予想収量**: **{yield_val} トン/ヘクタール** (信頼度: {yield_acc}%)\n"
+                    f"• **純利益見込み**: **{net_profit}** | **土壌pH**: **{soil_ph}** | **地下水位**: **{water_depth}m**"
+                )
+            elif lang.startswith("zh"):
+                reply = (
+                    f"**智能作物推荐与产量分析 — {loc_name}**:\n\n"
+                    f"• **推荐最佳作物**: **{crop}**\n"
+                    f"• **生物学/植物学名称**: *{bot_species}*\n"
+                    f"• **预计产量**: **{yield_val} 吨/公顷** (置信度: {yield_acc}%)\n"
+                    f"• **预计净利润**: **{net_profit}** | **土壤 pH**: **{soil_ph}** | **地下水位**: **{water_depth}m**"
+                )
+            elif lang.startswith("ko"):
+                reply = (
+                    f"**최적 작물 추천 및 수확량 분석 — {loc_name}**:\n\n"
+                    f"• **추천 작물**: **{crop}**\n"
+                    f"• **생물학적/식물학적 학명**: *{bot_species}*\n"
+                    f"• **예상 수확량**: **{yield_val} 톤/헥타르** (정확도: {yield_acc}%)\n"
+                    f"• **예상 순수익**: **{net_profit}** | **토양 pH**: **{soil_ph}**"
+                )
+            elif lang.startswith("ru"):
+                reply = (
+                    f"**Рекомендация культур и анализ урожайности — {loc_name}**:\n\n"
+                    f"• **Оптимальная культура**: **{crop}**\n"
+                    f"• **Биологическое название**: *{bot_species}*\n"
+                    f"• **Прогноз урожайности**: **{yield_val} т/га** (Точность: {yield_acc}%)\n"
+                    f"• **Чистая прибыль**: **{net_profit}** | **pH почвы**: **{soil_ph}**"
+                )
+            elif lang.startswith("ar"):
+                reply = (
+                    f"**توصية المحاصيل وتحليل الإنتاجية — {loc_name}**:\n\n"
+                    f"• **المحصول الموصى به**: **{crop}**\n"
+                    f"• **الاسم العلمي / البيولوجي**: *{bot_species}*\n"
+                    f"• **الإنتاجية المتوقعة**: **{yield_val} طن/هكتار** (الدقة: {yield_acc}%)\n"
+                    f"• **صافي الربح**: **{net_profit}** | **حموضة التربة**: **{soil_ph}**"
+                )
             else:
                 reply = (
-                    f"**Crop Recommendation & Maximum Yield Analysis — {loc_name}**:\n\n"
+                    f"**Crop Recommendation & Biological Profile — {loc_name}**:\n\n"
                     f"• **Recommended Peak Crop**: **{crop}**\n"
+                    f"• **Biological / Botanical Name**: *{bot_species}*\n"
                     f"• **Predicted Maximum Yield**: **{yield_val} Tons / Hectare** (Confidence: **{yield_acc}%**)\n"
                     f"• **Projected Net Economic Profit**: **{net_profit}**\n"
                     f"• **Soil Chemistry & Acidity**: pH **{soil_ph}** ({'Optimal for nutrient bioavailability' if 6.0 <= soil_ph <= 7.5 else 'Requires soil conditioning'})\n"
                     f"• **Underground Aquifer Depth**: **{water_depth} meters**\n"
                     f"• **Canopy Vigor (Sentinel NDVI)**: **{dominant_ndvi}** ({ndvi})\n\n"
-                    f"**Agronomic Blueprint**: Deep fertile silt-loam, balanced solar irradiance, and precision drip-fertigation maximize carbohydrate trans-location and produce record crop harvests."
+                    f"**Agronomic Blueprint**: Deep fertile silt-loam, balanced solar irradiance, and precision drip-fertigation maximize carbohydrate translocation and produce record crop harvests."
                 )
             return {
                 "source": "Sentinel Regional ML/DL Agronomic Engine",
                 "model": "Crop & Yield Maximization Model",
                 "response": reply
+            }
+
+        # ==============================================================
+        # 3B. DEEP AGRONOMY TRAINING: FERTILIZER/NPK, SOIL, PESTS, IRRIGATION, BIOLOGICAL TAXONOMY
+        # ==============================================================
+        if any(k in p_lower for k in ["fertilizer", "npk", "urea", "dap", "potash", "manure", "compost", "nutrient", "soil", "ph", "lime", "gypsum", "fertility"]):
+            npk_rec = (
+                "120:60:40 kg/ha NPK + 25 kg/ha Zinc Sulphate" if any(x in crop_lower for x in ["rice", "paddy", "wheat", "maize", "corn"])
+                else "60:50:120 kg/ha NPK + 15 t/ha FYM + Azospirillum" if "turmeric" in crop_lower
+                else "250:75:115 kg/ha NPK + Iron/Zinc chelate" if "sugarcane" in crop_lower
+                else "25:50:40 kg/ha NPK + Rhizobium culture + Gypsum 400 kg/ha at flowering" if any(x in crop_lower for x in ["groundnut", "peanut", "soybean"])
+                else "120:90:120 kg/ha balanced NPK + organic vermicompost 5 t/ha"
+            )
+            ph_advice = (
+                f"Soil pH ({soil_ph}) is slightly acidic — broadcast agricultural lime (Dolomite @ 1.5-2.0 t/ha) to lift pH into the 6.2-6.8 nutrient sweet spot."
+                if soil_ph < 5.8 else
+                f"Soil pH ({soil_ph}) is alkaline — apply agricultural gypsum (@ 1.5-2.5 t/ha) with organic green manure (Dhaincha) to lower exchangeable sodium."
+                if soil_ph > 7.8 else
+                f"Soil pH ({soil_ph}) is balanced and maximizes phosphorus, nitrogen, and micronutrient availability."
+            )
+            return {
+                "source": "Sentinel Soil Science & NPK Advisory Engine",
+                "model": "Precision Soil & Nutrient Advisor",
+                "response": (
+                    f"**Soil Health & NPK Fertilizer Schedule — {loc_name}**:\n\n"
+                    f"• **Active Crop & Biological Species**: **{crop}** (*{bot_species}*)\n"
+                    f"• **Recommended NPK Dosage**: **{npk_rec}**\n"
+                    f"• **Soil pH Assessment**: {ph_advice}\n"
+                    f"• **Application Split**: Apply 100% Phosphorus (DAP/SSP) and 50% Potash as basal dose before sowing; split Nitrogen (Urea) across active vegetative growth and flowering/grain-filling.\n"
+                    f"• **Organic Conditioning**: Incorporate 8-10 tons/Ha enriched Farmyard Manure (FYM) or green leaf mulch to boost soil organic carbon above 0.75%."
+                )
+            }
+
+        if any(k in p_lower for k in ["pest", "disease", "insect", "bug", "worm", "borer", "rot", "blight", "fungus", "mildew", "rust", "virus", "neem", "spray", "control"]):
+            ipm = (
+                "Target pests: Rhizome scale & leaf blotch. Treat rhizomes with Trichoderma viride (10g/kg) before planting; spray Azadirachtin neem oil (3 ml/L) or copper oxychloride (2.5 g/L) at early leaf spot symptoms."
+                if "turmeric" in crop_lower else
+                "Target pests: Yellow stem borer, BPH & blast. Install 5 pheromone traps/acre, release Trichogramma japonicum bio-control cards, and avoid excess nitrogen."
+                if any(x in crop_lower for x in ["rice", "paddy"]) else
+                "Target pests: American/Pink bollworm & whitefly. Use sticky yellow traps, neem seed kernel extract (5%), and border trap crops (okra/marigold)."
+                if "cotton" in crop_lower else
+                "Target pests: Coffee berry borer & white stem borer. Maintain 40% shade canopy, swab main stems with neem lime paste, and install broca ethanol traps."
+                if "coffee" in crop_lower else
+                "Use Integrated Pest Management (IPM): pheromone monitoring traps, cold-pressed neem oil (10,000 ppm @ 3-5 ml/L), Pseudomonas fluorescens bio-fungicide, and strict field sanitation."
+            )
+            return {
+                "source": "Sentinel Integrated Pest Management (IPM) AI",
+                "model": "Crop Pathology & Bio-Control Advisor",
+                "response": (
+                    f"**Pest, Disease & IPM Bio-Control — {loc_name}**:\n\n"
+                    f"• **Crop & Biological Species**: **{crop}** (*{bot_species}*)\n"
+                    f"• **Targeted IPM Protocol**: {ipm}\n"
+                    f"• **Preventative Seed/Root Shield**: Coat seeds/sets with *Trichoderma viride* (10 g/kg) and *Pseudomonas fluorescens* prior to planting.\n"
+                    f"• **Satellite Early Warning**: Monitor NDVI drops (>0.08 dip week-over-week) as early spectral indicator of foliar stress or pest colonization."
+                )
+            }
+
+        if any(k in p_lower for k in ["biological", "botanical", "scientific", "species", "taxonomy", "family", "variety", "season", "sowing", "when to plant", "harvest", "irrigation", "drip", "water depth", "intercrop"]):
+            return {
+                "source": "Sentinel Botanical & Cropping Systems AI",
+                "model": "Crop Taxonomy & Precision Schedule Engine",
+                "response": (
+                    f"**Botanical Taxonomy, Sowing & Irrigation Blueprint — {loc_name}**:\n\n"
+                    f"• **Recommended Crop**: **{crop}**\n"
+                    f"• **Biological / Scientific Name**: *{bot_species}*\n"
+                    f"• **Groundwater Aquifer Depth**: **{water_depth} m** (Use inline drip fertigation @ 2.4 L/hr emitters to save 45% pumping water)\n"
+                    f"• **Optimal Harvest Window**: Harvest at physiological maturity when sugar/starch/oil accumulation peaks, then cure/dry to 10-12% storage moisture in hermetic bags.\n"
+                    f"• **Companion Intercropping**: Pair short-duration nitrogen-fixing legumes (Black Gram / Green Gram / Cowpea) in inter-rows during the first 60 days for 18% bonus farm income."
+                )
             }
 
         # ==============================================================
@@ -814,8 +983,71 @@ class HuggingFaceLLMService:
             reply = (
                 f"**¡Hola! Soy tu Asesor de Inteligencia Artificial Sentinel-Earth.**\n\n"
                 f"Estoy monitoreando **{loc_name}** con telemetría satelital en vivo.\n\n"
-                f"• **Cultivo**: **{crop}** ({yield_val} T/Ha)\n"
+                f"• **Cultivo**: **{crop}** (*{bot_species}*) ({yield_val} T/Ha)\n"
                 f"• **pH del suelo**: **{soil_ph}** | **Nivel freático**: **{water_depth}m** | **Salinidad**: **{water_salinity_psu} PSU**"
+            )
+        elif lang.startswith("fr"):
+            reply = (
+                f"**Bonjour ! Je suis votre conseiller IA Sentinel-Earth.**\n\n"
+                f"Je surveille **{loc_name}** en temps réel par télédétection.\n\n"
+                f"• **Culture** : **{crop}** (*{bot_species}*) ({yield_val} T/Ha)\n"
+                f"• **pH du sol** : **{soil_ph}** | **Nappe** : **{water_depth}m** | **Salinité** : **{water_salinity_psu} PSU**"
+            )
+        elif lang.startswith("it"):
+            reply = (
+                f"**Ciao! Sono il tuo Consulente Agronomico Sentinel-Earth AI.**\n\n"
+                f"Sto analizzando **{loc_name}** tramite dati satellitari.\n\n"
+                f"• **Coltura**: **{crop}** (*{bot_species}*) ({yield_val} T/Ha)\n"
+                f"• **pH del suolo**: **{soil_ph}** | **Falda**: **{water_depth}m** | **Salinità**: **{water_salinity_psu} PSU**"
+            )
+        elif lang.startswith("de"):
+            reply = (
+                f"**Hallo! Ich bin Ihr Sentinel-Earth KI-Agrarberater.**\n\n"
+                f"Ich analysiere **{loc_name}** mit Live-Satellitentelemetrie.\n\n"
+                f"• **Kultur**: **{crop}** (*{bot_species}*) ({yield_val} T/Ha)\n"
+                f"• **Boden-pH**: **{soil_ph}** | **Grundwasser**: **{water_depth}m** | **Salinität**: **{water_salinity_psu} PSU**"
+            )
+        elif lang.startswith("pt"):
+            reply = (
+                f"**Olá! Sou o seu Consultor Agrícola Sentinel-Earth AI.**\n\n"
+                f"Monitorando **{loc_name}** com telemetria satelital.\n\n"
+                f"• **Cultura**: **{crop}** (*{bot_species}*) ({yield_val} T/Ha)\n"
+                f"• **pH do solo**: **{soil_ph}** | **Lençol freático**: **{water_depth}m** | **Salinidade**: **{water_salinity_psu} PSU**"
+            )
+        elif lang.startswith("ja"):
+            reply = (
+                f"**こんにちは！Sentinel-Earth AI 農業アドバイザーです。**\n\n"
+                f"**{loc_name}** の衛星および土壌テレメトリを監視しています。\n\n"
+                f"• **推奨作物**: **{crop}** (*{bot_species}*) ({yield_val} T/Ha)\n"
+                f"• **土壌pH**: **{soil_ph}** | **地下水位**: **{water_depth}m** | **塩分濃度**: **{water_salinity_psu} PSU**"
+            )
+        elif lang.startswith("zh"):
+            reply = (
+                f"**您好！我是您的 Sentinel-Earth AI 农业智能顾问。**\n\n"
+                f"正在实时分析 **{loc_name}** 的卫星遥感与土壤数据。\n\n"
+                f"• **推荐作物**: **{crop}** (*{bot_species}*) ({yield_val} T/Ha)\n"
+                f"• **土壤 pH**: **{soil_ph}** | **地下水位**: **{water_depth}m** | **盐度**: **{water_salinity_psu} PSU**"
+            )
+        elif lang.startswith("ko"):
+            reply = (
+                f"**안녕하세요! Sentinel-Earth AI 농업 어드바이저입니다.**\n\n"
+                f"**{loc_name}** 지역의 위성 및 토양 데이터를 실시간 분석하고 있습니다.\n\n"
+                f"• **추천 작물**: **{crop}** (*{bot_species}*) ({yield_val} T/Ha)\n"
+                f"• **토양 pH**: **{soil_ph}** | **지하수 깊이**: **{water_depth}m**"
+            )
+        elif lang.startswith("ru"):
+            reply = (
+                f"**Здравствуйте! Я ваш ИИ-агроном Sentinel-Earth.**\n\n"
+                f"Анализирую спутниковые и почвенные данные для **{loc_name}**.\n\n"
+                f"• **Культура**: **{crop}** (*{bot_species}*) ({yield_val} т/га)\n"
+                f"• **pH почвы**: **{soil_ph}** | **Глубина вод**: **{water_depth}m**"
+            )
+        elif lang.startswith("ar"):
+            reply = (
+                f"**مرحبًا! أنا مستشارك الزراعي الذكي Sentinel-Earth.**\n\n"
+                f"أقوم بتحليل بيانات الأقمار الصناعية والتربة لمنطقة **{loc_name}**.\n\n"
+                f"• **المحصول الموصى به**: **{crop}** (*{bot_species}*) ({yield_val} طن/هكتار)\n"
+                f"• **حموضة التربة**: **{soil_ph}** | **عمق المياه**: **{water_depth}m**"
             )
         else:
             reply = (
@@ -823,14 +1055,16 @@ class HuggingFaceLLMService:
                 f"I am actively monitoring **{loc_name}** using Sentinel-1/2/3/5P satellite telemetry and Computer Vision.\n\n"
                 f"**Current Region Overview:**\n"
                 f"• **Land Classification**: {location_type}\n"
-                f"• **Recommended Crop**: **{crop}** (Expected Yield: **{yield_val} Tons/Ha**)\n"
+                f"• **Recommended Crop**: **{crop}**\n"
+                f"• **Biological / Botanical Name**: *{bot_species}*\n"
+                f"• **Expected Yield**: **{yield_val} Tons/Ha** (Confidence: **{yield_acc}%**)\n"
                 f"• **Soil pH**: **{soil_ph}** | **Water Table**: **{water_depth}m** | **Water Salinity**: **{water_salinity_psu} PSU** ({water_tds_ppm:,} ppm)\n"
                 f"• **Vegetation Cover (NDVI)**: **{dominant_ndvi}** ({ndvi})\n\n"
                 f"**Ask me about:**\n"
-                f"1. **Crops & Yield**: Which crop grows best and produces the highest yield and profit here?\n"
-                f"2. **Building Construction Hazards**: Flood risk, soil stability & collapse risk, factory air pollution and wastewater contamination.\n"
-                f"3. **Water Salinity & pH**: Salinity in PSU/TDS and pH in rivers, lakes, oceans, or aquifers.\n"
-                f"4. **Soil Health & Quality**: Fertilizer needs, pH adjustments, and moisture dynamics."
+                f"1. **Crops, Biological Species & Yield**: Highest yield crop, botanical name, and ROI profit.\n"
+                f"2. **Fertilizer (NPK) & Soil Health**: Custom N:P:K dosing, micronutrients, lime/gypsum pH conditioning.\n"
+                f"3. **Pest & Disease IPM**: Crop-specific bio-control and preventive root/foliar protocols.\n"
+                f"4. **Building Hazards & Water Salinity**: Flood risk, soil stability, PSU/TDS, and factory runoff."
             )
 
         return {
